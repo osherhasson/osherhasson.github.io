@@ -178,17 +178,17 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent('אושר, אני נכנס לאתגר 7 ימים.\n\nשם: ' + name + '\nמייל: ' + email);
 
-    status.className = 'form-status show';
-    status.textContent = 'רושם אתכם לאתגר… זה יכול לקחת עד שתי דקות, אל תסגרו את הדף.';
+    /* Immediate confirmation: FormSubmit answers slowly (~76-78s), so
+       the visitor gets "נכנסת!" right away and the send continues in
+       the background (keepalive lets it finish even if they leave the
+       page). If the background send fails, it retries once; only if
+       both attempts fail does the mail fallback appear. */
     fallback.classList.remove('show');
     submit.disabled = true;
-    submit.textContent = 'רושם…';
+    submit.textContent = 'נכנסת ✓';
+    status.className = 'form-status show ok';
+    status.textContent = 'נכנסת! מחר בבוקר המשימה הראשונה.';
 
-    function sent(){
-      status.className = 'form-status show ok';
-      status.textContent = 'נכנסת. מחר בבוקר המשימה הראשונה.';
-      submit.textContent = 'נכנסת ✓';
-    }
     function notSent(){
       status.className = 'form-status show';
       status.textContent = 'רגע — ההרשמה עוד לא נשלחה. השליחה האוטומטית לא עברה, אז שלחו אותה במייל כאן למטה, אחרת היא לא מגיעה לאושר.';
@@ -197,39 +197,43 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
       submit.textContent = 'ניסיון הרשמה נוסף';
     }
 
-    var controller = ('AbortController' in window) ? new AbortController() : null;
-    /* FormSubmit's AJAX endpoint is slow to answer — a verified test
-       submission took over a minute to confirm — so wait up to two
-       minutes before giving up. Aborting early is what made the send
-       look failed and kept the test out of the inbox. The activated
-       endpoint is the email one below: the random-string alias
-       FormSubmit issued for this form answers AJAX posts with a
-       server error, while this address confirms success. AJAX posts
-       also need the reCAPTCHA check turned off explicitly. */
-    var timer = controller ? setTimeout(function(){ controller.abort(); }, 120000) : null;
-    fetch('https://formsubmit.co/ajax/osherhasson997@gmail.com', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      signal: controller ? controller.signal : undefined,
-      body: JSON.stringify({
-        _subject: subject,
-        _template: 'table',
-        _captcha: 'false',
-        'שם': name,
-        'מייל': email,
-        'מקור': 'דף אתגר 7 ימים (etgar.html)'
-      })
-    }).then(function(res){
-      if (timer) clearTimeout(timer);
-      if (!res.ok) throw new Error('send failed');
-      return res.json();
-    }).then(function(data){
-      if (data && (data.success === true || data.success === 'true')) sent();
-      else notSent();
-    }).catch(function(){
-      if (timer) clearTimeout(timer);
-      notSent();
+    var payload = JSON.stringify({
+      _subject: subject,
+      _template: 'table',
+      _captcha: 'false',
+      'שם': name,
+      'מייל': email,
+      'מקור': 'דף אתגר 7 ימים (etgar.html)'
     });
+    function attempt(left){
+      var controller = ('AbortController' in window) ? new AbortController() : null;
+      /* FormSubmit's AJAX endpoint is slow to answer — a verified test
+         submission took over a minute to confirm — so wait up to two
+         minutes before giving up. The activated endpoint is the email
+         one below: the random-string alias FormSubmit issued for this
+         form answers AJAX posts with a server error, while this
+         address confirms success. AJAX posts also need the reCAPTCHA
+         check turned off explicitly. */
+      var timer = controller ? setTimeout(function(){ controller.abort(); }, 120000) : null;
+      fetch('https://formsubmit.co/ajax/osherhasson997@gmail.com', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        signal: controller ? controller.signal : undefined,
+        keepalive: true,
+        body: payload
+      }).then(function(res){
+        if (timer) clearTimeout(timer);
+        if (!res.ok) throw new Error('send failed');
+        return res.json();
+      }).then(function(data){
+        if (data && (data.success === true || data.success === 'true')) return;
+        if (left > 0) attempt(left - 1); else notSent();
+      }).catch(function(){
+        if (timer) clearTimeout(timer);
+        if (left > 0) attempt(left - 1); else notSent();
+      });
+    }
+    attempt(1);
   });
 })();
 </script>

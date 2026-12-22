@@ -2314,18 +2314,18 @@
       '&su=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(body);
 
-    testStatus.className = 'test-status show';
-    testStatus.textContent = 'שולח את המבחן לאושר… זה יכול לקחת עד שתי דקות, אל תסגרו את הדף.';
+    /* Immediate confirmation: FormSubmit answers slowly (~76-78s), so
+       the visitor sees the test was received right away and the send
+       continues in the background (keepalive lets it finish even if
+       they leave the page). If the background send fails, it retries
+       once; only if both attempts fail do the fallback links appear. */
     fallbackActions.classList.remove('show');
     testSubmit.disabled = true;
-    testSubmit.textContent = 'שולח…';
+    testSubmit.textContent = 'המבחן נשלח ✓';
+    testStatus.className = 'test-status show ok';
+    testStatus.textContent = 'המבחן התקבל ✓ אושר יחזור אליכם אישית.';
     document.getElementById('testResult').scrollIntoView({behavior:'smooth', block:'center'});
 
-    function sent(){
-      testStatus.className = 'test-status show ok';
-      testStatus.textContent = 'המבחן נשלח ✓ הוא כבר במייל של אושר. הוא יחזור אליכם אישית.';
-      testSubmit.textContent = 'המבחן נשלח ✓';
-    }
     function notSent(){
       testStatus.className = 'test-status show warn';
       testStatus.textContent = 'רגע — המבחן עוד לא נשלח. השליחה האוטומטית לא עברה, אז שלחו אותו באחת הדרכים כאן למטה, אחרת הוא לא מגיע לאושר.';
@@ -2334,44 +2334,48 @@
       testSubmit.textContent = 'ניסיון שליחה נוסף';
     }
 
-    var controller = ('AbortController' in window) ? new AbortController() : null;
-    /* FormSubmit's AJAX endpoint is slow to answer — a verified test
-       submission took over a minute to confirm — so wait up to two
-       minutes before giving up. Aborting early is what made the send
-       look failed and kept the test out of the inbox. The activated
-       endpoint is the email one below: the random-string alias
-       FormSubmit issued for this form answers AJAX posts with a
-       server error, while this address confirms success. AJAX posts
-       also need the reCAPTCHA check turned off explicitly. */
-    var timer = controller ? setTimeout(function(){ controller.abort(); }, 120000) : null;
-    fetch('https://formsubmit.co/ajax/osherhasson997@gmail.com', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      signal: controller ? controller.signal : undefined,
-      body: JSON.stringify({
-        _subject: subject,
-        _template: 'table',
-        _captcha: 'false',
-        'שם': name,
-        'חזרה אליי': contact,
-        'איפה אני היום': status.value,
-        'מה הכי עוצר אותי': block.value,
-        'שעות בשבוע שאשקיע': hours.value,
-        'מוכנות (מתוך 5)': ready.value,
-        'מטרה ל-90 יום': goal || 'לא צוין',
-        'ציון התאמה': score + '%'
-      })
-    }).then(function(res){
-      if (timer) clearTimeout(timer);
-      if (!res.ok) throw new Error('send failed');
-      return res.json();
-    }).then(function(data){
-      if (data && (data.success === true || data.success === 'true')) sent();
-      else notSent();
-    }).catch(function(){
-      if (timer) clearTimeout(timer);
-      notSent();
+    var payload = JSON.stringify({
+      _subject: subject,
+      _template: 'table',
+      _captcha: 'false',
+      'שם': name,
+      'חזרה אליי': contact,
+      'איפה אני היום': status.value,
+      'מה הכי עוצר אותי': block.value,
+      'שעות בשבוע שאשקיע': hours.value,
+      'מוכנות (מתוך 5)': ready.value,
+      'מטרה ל-90 יום': goal || 'לא צוין',
+      'ציון התאמה': score + '%'
     });
+    function attempt(left){
+      var controller = ('AbortController' in window) ? new AbortController() : null;
+      /* FormSubmit's AJAX endpoint is slow to answer — a verified test
+         submission took over a minute to confirm — so wait up to two
+         minutes before giving up. The activated endpoint is the email
+         one below: the random-string alias FormSubmit issued for this
+         form answers AJAX posts with a server error, while this
+         address confirms success. AJAX posts also need the reCAPTCHA
+         check turned off explicitly. */
+      var timer = controller ? setTimeout(function(){ controller.abort(); }, 120000) : null;
+      fetch('https://formsubmit.co/ajax/osherhasson997@gmail.com', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        signal: controller ? controller.signal : undefined,
+        keepalive: true,
+        body: payload
+      }).then(function(res){
+        if (timer) clearTimeout(timer);
+        if (!res.ok) throw new Error('send failed');
+        return res.json();
+      }).then(function(data){
+        if (data && (data.success === true || data.success === 'true')) return;
+        if (left > 0) attempt(left - 1); else notSent();
+      }).catch(function(){
+        if (timer) clearTimeout(timer);
+        if (left > 0) attempt(left - 1); else notSent();
+      });
+    }
+    attempt(1);
   });
 </script>
 <!-- PWA: התקנה כאפליקציה -->
