@@ -249,877 +249,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#fdfdfc;
-    --panel:#f7f7f4;
-    --ink:#141412;
-    --ink-2:#55554f;
-    --ink-3:#8a8a83;
-    --line:#e5e3dc;
-    --line-strong:#cfccc2;
-    --bronze:#97784a;
-    --bronze-dark:#7d6238;
-    --black:#111110;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0; color:var(--ink); background:var(--bg);
-    font-family:"Heebo",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
-    font-weight:300; line-height:1.7;
-    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-  ::selection{background:var(--bronze); color:#fff}
-  a{color:inherit}
-  button{font-family:inherit; cursor:pointer; min-height:2.75rem}
-  a:focus-visible,button:focus-visible,summary:focus-visible{
-    outline:1px solid var(--bronze); outline-offset:4px;
-  }
-  .serif{font-family:"Frank Ruhl Libre","Heebo",serif}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 24px}
-
-  /* ---------- logo ---------- */
-  .logo-mark{display:block; flex:0 0 auto; color:var(--ink); --logo-accent:var(--bronze)}
-  .brand{display:flex; align-items:center; gap:16px; min-width:0}
-  .brand .logo-mark{width:52px; height:52px}
-  .brand-text{display:flex; flex-direction:column; gap:1px; min-width:0}
-
-  /* ---------- header ---------- */
-  .topbar{
-    position:sticky; top:0; z-index:60;
-    background:rgba(253,253,252,.9);
-    -webkit-backdrop-filter:blur(12px);
-    backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line);
-  }
-  .topbar-inner{
-    display:flex; justify-content:space-between; align-items:center; gap:20px;
-    padding-top:16px; padding-bottom:16px;
-  }
-  .topbar .name{
-    font-family:"Frank Ruhl Libre",serif; font-weight:500;
-    font-size:1.35rem; letter-spacing:.01em; line-height:1.25; white-space:nowrap;
-  }
-  .topbar .desc{
-    font-size:.78rem; font-weight:400; color:var(--bronze-dark);
-    letter-spacing:.16em; line-height:1.4; white-space:nowrap;
-  }
-  .topbar a{
-    text-decoration:none; font-size:.92rem; font-weight:400; letter-spacing:.08em;
-    white-space:nowrap; flex:0 0 auto; min-height:44px;
-    display:inline-flex; align-items:center;
-    padding:10px 26px; border:1px solid var(--ink);
-    transition:background .25s, color .25s;
-  }
-  .topbar a:hover{background:var(--ink); color:#fff}
-
-  /* ---------- hero ---------- */
-  .hero{text-align:center; padding:84px 0 96px}
-  .hero-logo{display:flex; flex-direction:column; align-items:center; gap:20px}
-  .hero-logo .logo-mark{width:104px; height:104px}
-  .hero-logo .wordmark{
-    font-size:.92rem; font-weight:400; letter-spacing:.46em; text-indent:.46em;
-    color:var(--ink); line-height:1.6;
-  }
-  .hero-logo .wordmark-sub{
-    font-size:.8rem; font-weight:400; letter-spacing:.3em; text-indent:.3em;
-    color:var(--bronze-dark); line-height:1.6; margin-top:-12px;
-  }
-  h1{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:clamp(3.2rem,10vw,6.6rem); line-height:1.1;
-    margin:38px 0 0;
-  }
-  h1 .thin{
-    display:block; font-weight:300; color:var(--ink-2);
-    font-size:.58em; margin-top:18px;
-  }
-  .hero-rule{width:52px; height:1px; background:var(--bronze); margin:44px auto 0}
-  .hero-sub{
-    font-size:clamp(1.12rem,3vw,1.32rem); line-height:1.85;
-    max-width:640px; margin:40px auto 0; color:var(--ink-2);
-  }
-  .hero-sub strong{color:var(--ink); font-weight:500}
-  .cta-row{display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-top:48px}
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center;
-    text-decoration:none; font-size:1rem; font-weight:400; letter-spacing:.1em;
-    padding:17px 44px; min-height:56px; border:1px solid var(--ink);
-    transition:background .25s, color .25s, border-color .25s;
-  }
-  .btn-dark{background:var(--ink); color:#fff}
-  .btn-dark:hover{background:var(--bronze-dark); border-color:var(--bronze-dark)}
-  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line-strong)}
-  .btn-ghost:hover{border-color:var(--ink)}
-  .hero-note{margin-top:30px; color:var(--ink-3); font-size:.94rem; letter-spacing:.02em}
-  .hero-note a{
-    color:var(--bronze-dark); font-weight:400; text-decoration:none;
-    border-bottom:1px solid var(--bronze); padding-bottom:2px;
-  }
-  .hero-note a:hover{color:var(--ink)}
-  h1{transition:opacity .25s ease, transform .25s ease}
-  h1.swap{opacity:0; transform:translateY(8px)}
-  .hero-refresh{
-    margin-top:14px; background:none; border:0; padding:8px 4px;
-    color:var(--bronze-dark); font-size:.92rem; font-weight:400; letter-spacing:.06em;
-    border-bottom:1px solid var(--bronze);
-  }
-  .hero-refresh:hover{color:var(--ink)}
-
-  /* ---------- WhatsApp channel invitation ---------- */
-  .wa-channel{
-    display:flex; align-items:center; gap:24px;
-    max-width:720px; margin:44px auto 0; padding:28px 32px;
-    background:var(--black); color:#f4f3ef; text-decoration:none; text-align:right;
-    transition:background .25s;
-  }
-  .wa-channel:hover{background:#1d1d1a}
-  .wa-icon{
-    flex:0 0 auto; width:58px; height:58px; border-radius:50%;
-    background:#25d366; color:#fff;
-    display:inline-flex; align-items:center; justify-content:center;
-  }
-  .wa-icon svg{width:32px; height:32px}
-  .wa-text{flex:1 1 auto; min-width:0}
-  .wa-title{
-    display:block; font-family:"Frank Ruhl Libre",serif; font-weight:500;
-    font-size:clamp(1.45rem,4vw,1.8rem); line-height:1.35; color:#fff;
-  }
-  .wa-sub{display:block; margin-top:6px; color:rgba(244,243,239,.72); line-height:1.75}
-  .wa-sub strong{color:#c9a876; font-weight:500}
-  .wa-action{
-    flex:0 0 auto; background:#25d366; color:#08351b;
-    font-weight:500; letter-spacing:.04em; line-height:1.4;
-    padding:14px 24px; border-radius:999px; white-space:nowrap;
-    transition:background .25s;
-  }
-  .wa-channel:hover .wa-action{background:#3ee07d}
-  .wa-channel.on-dark{
-    background:rgba(255,255,255,.05);
-    border:1px solid rgba(201,168,118,.45);
-    margin-top:52px;
-  }
-  .wa-channel.on-dark:hover{background:rgba(255,255,255,.09)}
-
-  /* ---------- quiet strip ---------- */
-  .strip{
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-    padding:26px 24px;
-    display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
-    gap:14px 34px;
-    font-family:"Frank Ruhl Libre",serif; font-size:1.08rem; color:var(--ink-2);
-  }
-  .strip .sep{color:var(--bronze); font-size:.55rem}
-
-  /* ---------- sections ---------- */
-  section{padding:112px 0 0; scroll-margin-top:88px}
-  .sec-label{
-    display:flex; align-items:center; gap:18px;
-    margin:0 0 26px;
-    font-size:.86rem; font-weight:400; letter-spacing:.24em; color:var(--bronze-dark);
-  }
-  .sec-label::before{content:""; width:40px; height:1px; background:var(--bronze); opacity:.65}
-  h2{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:clamp(2.3rem,6vw,3.6rem); line-height:1.22; margin:0 0 22px;
-  }
-  .lead{color:var(--ink-2); font-size:1.14rem; line-height:1.85; max-width:660px; margin:0}
-
-  /* pain list: editorial rows */
-  .pain-list{margin:60px 0 0; padding:0; list-style:none; border-top:1px solid var(--line)}
-  .pain-list li{
-    display:flex; gap:36px; align-items:baseline;
-    padding:36px 0; border-bottom:1px solid var(--line);
-  }
-  .pain-list .num{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    color:var(--bronze); font-size:1.05rem; letter-spacing:.14em;
-    flex:0 0 auto; min-width:2.4ch;
-  }
-  .pain-list .pain-title{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:clamp(1.35rem,3.6vw,1.65rem); line-height:1.45;
-  }
-  .pain-list small{
-    display:block; color:var(--ink-3); font-size:1rem; line-height:1.8; margin-top:8px;
-  }
-
-  /* price calculator: every dot is one week until 80 */
-  .price-calc{background:var(--panel); padding:56px; margin-top:60px}
-  .price-top{
-    display:grid; grid-template-columns:1.25fr .75fr; gap:56px; align-items:end;
-    padding-bottom:40px; border-bottom:1px solid var(--line);
-  }
-  .price-control label{
-    display:block; font-size:.86rem; font-weight:400;
-    letter-spacing:.24em; color:var(--bronze-dark); margin-bottom:6px;
-  }
-  .age-display{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:2.4rem; line-height:1.15; margin-bottom:18px;
-  }
-  .age-display .age-unit{font-size:1.15rem; color:var(--ink-2)}
-  .age-slider{--fill:19.7%}
-  .age-range{
-    -webkit-appearance:none; appearance:none;
-    width:100%; height:44px; margin:0; cursor:pointer; background:transparent;
-    background-image:linear-gradient(to right, var(--bronze) var(--fill), var(--line-strong) var(--fill));
-    background-size:100% 2px; background-position:center; background-repeat:no-repeat;
-  }
-  .age-range::-webkit-slider-thumb{
-    -webkit-appearance:none; appearance:none;
-    width:28px; height:28px; border-radius:50%;
-    background:var(--ink); border:3px solid var(--bg);
-    box-shadow:0 2px 10px rgba(20,20,18,.28); cursor:grab;
-  }
-  .age-range::-webkit-slider-thumb:active{cursor:grabbing; background:var(--bronze-dark)}
-  .age-range::-moz-range-thumb{
-    width:22px; height:22px; border-radius:50%;
-    background:var(--ink); border:3px solid var(--bg);
-    box-shadow:0 2px 10px rgba(20,20,18,.28); cursor:grab;
-  }
-  .age-range::-moz-range-track{background:transparent}
-  .age-range:focus-visible{outline:1px solid var(--bronze); outline-offset:4px}
-  .age-scale{position:relative; height:1.5em; margin-top:2px}
-  .age-scale span{
-    position:absolute; transform:translateX(-50%);
-    font-size:.82rem; color:var(--ink-3); letter-spacing:.04em;
-  }
-  .age-scale span:first-child{transform:none}
-  .age-scale span:last-child{transform:translateX(-100%)}
-  .price-remaining{text-align:left}
-  .price-big{
-    display:block; font-family:"Frank Ruhl Libre",serif; font-weight:300;
-    font-size:clamp(3.4rem,8vw,5rem); line-height:1; color:var(--bronze-dark);
-  }
-  .price-big-label{
-    display:block; margin-top:12px;
-    font-size:.95rem; font-weight:400; letter-spacing:.1em; color:var(--ink-2);
-  }
-  .dots-wrap{margin-top:40px}
-  #weeksCanvas{display:block; width:100%}
-  .dots-legend{
-    display:flex; flex-wrap:wrap; gap:10px 34px; margin-top:26px;
-    font-size:.92rem; color:var(--ink-2);
-  }
-  .dots-legend span{display:inline-flex; align-items:center; gap:9px}
-  .dots-legend .dot{
-    width:9px; height:9px; border-radius:50%; flex:0 0 auto; display:inline-block;
-  }
-  .dot-left{background:var(--ink)}
-  .dot-now{background:var(--bronze); box-shadow:0 0 0 3px rgba(151,120,74,.25)}
-  .dot-gone{background:#d8d5cb}
-  .price-stats{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:40px;
-    margin-top:44px; padding-top:36px; border-top:1px solid var(--line);
-  }
-  .price-stats .stat-num{
-    display:block; font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:2.1rem; line-height:1.1; color:var(--ink);
-  }
-  .price-stats .stat-label{
-    display:block; margin-top:8px; color:var(--ink-3);
-    font-size:.9rem; line-height:1.6; letter-spacing:.03em;
-  }
-  .price-verdict{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:clamp(1.3rem,3.6vw,1.6rem); line-height:1.6;
-    text-align:center; max-width:620px; margin:48px auto 0;
-  }
-  .price-cta{text-align:center; margin-top:34px}
-
-  /* steps: numbered columns, hairline above */
-  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:52px; margin-top:64px}
-  .step{border-top:1px solid var(--ink); padding-top:30px}
-  .step .big{
-    font-family:"Frank Ruhl Libre",serif; font-weight:300;
-    font-size:2.9rem; line-height:1; color:var(--bronze);
-  }
-  .step h3{
-    font-family:"Frank Ruhl Libre",serif; font-weight:500;
-    font-size:1.55rem; margin:20px 0 12px;
-  }
-  .step p{margin:0; color:var(--ink-2); line-height:1.85}
-  .step .tool{
-    display:block; margin-top:22px; padding-top:16px;
-    border-top:1px solid var(--line);
-    font-size:.82rem; font-weight:400; letter-spacing:.14em; color:var(--bronze-dark);
-  }
-
-  /* NLP presuppositions */
-  .principles{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:52px;
-    margin-top:72px; padding:44px 48px; background:var(--panel);
-  }
-  .principle .p-title{
-    font-family:"Frank Ruhl Libre",serif; font-weight:500;
-    font-size:1.28rem; line-height:1.5; margin:0 0 8px;
-  }
-  .principle p{margin:0; color:var(--ink-2); font-size:.98rem; line-height:1.8}
-
-  /* love / money / health — editorial chapters, hairlines not cards */
-  .topics{margin-top:64px; border-top:1px solid var(--line)}
-  .topic{
-    display:grid; grid-template-columns:210px 1fr; gap:56px;
-    padding:54px 0; border-bottom:1px solid var(--line);
-  }
-  .topic-head .num{
-    display:block; font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    color:var(--bronze); font-size:1.05rem; letter-spacing:.14em; margin-bottom:10px;
-  }
-  .topic-word{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:clamp(2.6rem,6vw,3.6rem); line-height:1.1; margin:0;
-  }
-  .topic-word::after{
-    content:""; display:block; width:44px; height:1px;
-    background:var(--bronze); margin-top:22px;
-  }
-  .topic h3{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:clamp(1.4rem,3.6vw,1.75rem); line-height:1.45; margin:6px 0 14px;
-  }
-  .topic .topic-body{margin:0; color:var(--ink-2); line-height:1.9; max-width:640px}
-  .topic-nlp{
-    margin-top:32px; padding-top:26px; border-top:1px solid var(--line);
-    display:grid; grid-template-columns:150px 1fr; gap:36px; align-items:start;
-  }
-  .topic-nlp .nlp-label{
-    font-size:.84rem; font-weight:400; letter-spacing:.2em;
-    color:var(--bronze-dark); line-height:1.7; padding-top:4px;
-  }
-  .topic-nlp p{margin:0; color:var(--ink-2); line-height:1.9}
-  .topic-nlp strong{color:var(--ink); font-weight:500}
-  .topic-q{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:1.28rem; line-height:1.6; color:var(--ink);
-    margin:30px 0 0;
-  }
-  .topic-q::before{content:"—  "; color:var(--bronze)}
-  .topics-close{
-    text-align:center; margin:56px auto 0; max-width:640px;
-  }
-  .topics-close p{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:clamp(1.35rem,3.6vw,1.65rem); line-height:1.6; margin:0 0 30px;
-  }
-  .topics-close .accent{color:var(--bronze-dark)}
-
-  /* for whom */
-  .split{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:60px}
-  .split .col{padding:48px 44px}
-  .split .yes{background:var(--black); color:#f4f3ef}
-  .split .no{border:1px solid var(--line); color:var(--ink-2)}
-  .split h3{
-    font-family:"Frank Ruhl Libre",serif; font-weight:500;
-    margin:0 0 14px; font-size:1.5rem;
-  }
-  .split .yes h3{color:#c9a876}
-  .split ul{margin:0; padding:0; list-style:none}
-  .split li{padding:17px 0; font-size:1.04rem; line-height:1.75}
-  .split .yes li{border-bottom:1px solid rgba(255,255,255,.13)}
-  .split .no li{border-bottom:1px solid var(--line)}
-  .split li:last-child{border-bottom:0; padding-bottom:4px}
-  .split .yes li::before{content:"—  "; color:#c9a876}
-  .split .no li::before{content:"✕  "; color:var(--ink-3); font-size:.82em}
-
-  /* quote */
-  .quote-card{text-align:center; max-width:840px; margin:0 auto; padding:16px 12px 0}
-  .quote-mark{
-    font-family:"Frank Ruhl Libre",serif; font-weight:300;
-    font-size:3.4rem; line-height:.6; color:var(--bronze); display:block; margin-bottom:30px;
-  }
-  .quote{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:clamp(1.65rem,4.6vw,2.45rem); line-height:1.6; margin:0;
-  }
-  .quote .accent{color:var(--bronze-dark)}
-  .quote-by{
-    margin-top:38px; color:var(--ink-3);
-    font-size:.88rem; letter-spacing:.18em;
-  }
-  .quote-by::before{
-    content:""; display:block; width:44px; height:1px;
-    background:var(--bronze); opacity:.65; margin:0 auto 22px;
-  }
-
-  /* ---------- about: who I am ---------- */
-  .about-grid{
-    display:grid; grid-template-columns:300px 1fr; gap:64px;
-    margin-top:60px; align-items:start;
-  }
-  .about-aside{
-    background:var(--panel); padding:44px 36px; text-align:center;
-    position:sticky; top:112px;
-  }
-  .about-aside .logo-mark{width:96px; height:96px; margin:0 auto; color:var(--ink)}
-  .about-photo{margin:0 0 8px; padding:10px; background:#fdfdfc; border:1px solid var(--bronze); border-radius:22px; box-shadow:0 18px 44px rgba(17,17,16,.14)}
-  .about-photo img{display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:center top; border-radius:14px}
-  @media(max-width:760px){.about-photo{max-width:360px; margin-inline:auto}}
-  .about-name{
-    font-family:"Frank Ruhl Libre",serif; font-weight:500;
-    font-size:2rem; line-height:1.2; margin:26px 0 6px;
-  }
-  .about-role{
-    color:var(--bronze-dark); font-size:.9rem; font-weight:400;
-    letter-spacing:.14em; line-height:1.7; margin:0;
-  }
-  .about-rule{width:44px; height:1px; background:var(--bronze); margin:26px auto}
-  .about-aside .about-credo{margin:0; color:var(--ink-2); line-height:1.85; font-size:.98rem}
-  .about-aside .social{margin-top:30px}
-  .about-body p{
-    margin:0 0 26px; color:var(--ink-2);
-    font-size:1.1rem; line-height:1.95; max-width:680px;
-  }
-  .about-body p strong{color:var(--ink); font-weight:500}
-  .about-body p.about-open{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:clamp(1.45rem,3.8vw,1.85rem); line-height:1.55; color:var(--ink);
-  }
-  .about-facts{margin:44px 0 0; border-top:1px solid var(--line)}
-  .about-fact{
-    display:grid; grid-template-columns:170px 1fr; gap:36px;
-    padding:22px 0; border-bottom:1px solid var(--line);
-  }
-  .about-fact dt{
-    font-size:.84rem; font-weight:400; letter-spacing:.2em;
-    color:var(--bronze-dark); line-height:1.7; padding-top:4px;
-  }
-  .about-fact dd{margin:0; color:var(--ink); line-height:1.8}
-  .about-body p.about-close{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:1.35rem; line-height:1.65; color:var(--ink); margin:40px 0 0;
-  }
-  .about-close .accent{color:var(--bronze-dark)}
-
-  /* ---------- free intro call ---------- */
-  .call-offer{background:var(--black); color:#f4f3ef; padding:56px; margin-top:60px}
-  .call-grid{
-    display:grid; grid-template-columns:.85fr 1.15fr; gap:56px; align-items:start;
-  }
-  .call-minutes{
-    display:block; font-family:"Frank Ruhl Libre",serif; font-weight:300;
-    font-size:clamp(4.2rem,10vw,6.4rem); line-height:1; color:#c9a876;
-  }
-  .call-unit{
-    display:block; margin-top:16px; color:#fff;
-    font-size:1.05rem; font-weight:400; letter-spacing:.12em; line-height:1.6;
-  }
-  .call-note{
-    margin:22px 0 0; color:rgba(244,243,239,.66);
-    line-height:1.85; max-width:380px;
-  }
-  .call-steps{margin:0; padding:0; list-style:none; border-top:1px solid rgba(255,255,255,.16)}
-  .call-steps li{
-    display:flex; gap:28px; align-items:baseline;
-    padding:24px 0; border-bottom:1px solid rgba(255,255,255,.16);
-  }
-  .call-steps .num{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    color:#c9a876; font-size:1.05rem; letter-spacing:.14em;
-    flex:0 0 auto; min-width:2.4ch;
-  }
-  .call-steps h3{
-    font-family:"Frank Ruhl Libre",serif; font-weight:500;
-    font-size:1.35rem; line-height:1.4; margin:0 0 6px; color:#fff;
-  }
-  .call-steps p{margin:0; color:rgba(244,243,239,.66); line-height:1.8}
-  .call-actions{display:flex; flex-wrap:wrap; gap:16px; margin-top:40px}
-  .call-offer .btn-light{background:#fff; color:var(--ink); border-color:#fff}
-  .call-offer .btn-light:hover{background:#c9a876; border-color:#c9a876; color:var(--ink)}
-  .call-offer .btn-outline-light{background:transparent; color:#fff; border-color:rgba(255,255,255,.38)}
-  .call-offer .btn-outline-light:hover{border-color:#fff}
-
-  /* ---------- message builder ---------- */
-  .builder{background:var(--panel); padding:56px; margin-top:60px}
-  .builder h3{
-    font-family:"Frank Ruhl Libre",serif; font-weight:500;
-    margin:0 0 10px; font-size:1.7rem;
-  }
-  .builder p{margin:0 0 32px; color:var(--ink-2)}
-  .chips{display:flex; flex-wrap:wrap; gap:12px}
-  .chip{
-    background:transparent; color:var(--ink);
-    border:1px solid var(--line-strong); border-radius:999px;
-    padding:12px 26px; font-size:.98rem; font-weight:400; min-height:48px;
-    transition:background .25s, color .25s, border-color .25s;
-  }
-  .chip:hover{border-color:var(--ink)}
-  .chip[aria-pressed="true"]{
-    background:var(--ink); color:#fff; border-color:var(--ink);
-  }
-  .preview{
-    margin-top:36px; background:var(--bg); border:1px solid var(--line);
-    padding:30px 32px; min-height:112px;
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:1.28rem; line-height:1.8; white-space:pre-wrap;
-  }
-  .builder-actions{display:flex; flex-wrap:wrap; gap:20px; margin-top:32px; align-items:center}
-  .copied{color:var(--bronze-dark); font-weight:400; letter-spacing:.04em; opacity:0; transition:opacity .25s}
-  .copied.show{opacity:1}
-
-
-  /* ---------- social ---------- */
-  .social{display:flex; flex-direction:column; align-items:center; gap:18px; margin-top:52px}
-  .social-label{font-size:.82rem; font-weight:400; letter-spacing:.24em; color:var(--ink-3)}
-  .social-row{display:flex; gap:16px; justify-content:center; align-items:center}
-  .social-row a{
-    width:52px; height:52px; border-radius:50%;
-    border:1px solid var(--line-strong); color:var(--ink);
-    display:inline-flex; align-items:center; justify-content:center;
-    text-decoration:none; transition:background .25s, color .25s, border-color .25s;
-  }
-  .social-row a:hover{background:var(--ink); color:#fff; border-color:var(--ink)}
-  .social-row svg{width:22px; height:22px; fill:currentColor}
-  .social-row.on-dark a{border-color:rgba(255,255,255,.38); color:#fff}
-  .social-row.on-dark a:hover{background:#c9a876; border-color:#c9a876; color:var(--ink)}
-  footer .social-row a{width:44px; height:44px}
-  footer .social-row svg{width:19px; height:19px}
-  .final .social{margin-top:52px}
-  .final .social-label{color:rgba(244,243,239,.55)}
-
-  /* ---------- suitability test ---------- */
-  .test{background:var(--panel); padding:56px; margin-top:60px}
-  .test-grid{display:grid; grid-template-columns:1fr 1fr; gap:34px 44px}
-  .field{display:flex; flex-direction:column; gap:10px}
-  .field.full{grid-column:1 / -1}
-  .field label,.field legend{
-    font-family:"Frank Ruhl Libre",serif; font-weight:500; font-size:1.18rem; line-height:1.5;
-  }
-  .field .hint{color:var(--ink-3); font-size:.92rem; line-height:1.6}
-  .field input[type="text"],.field input[type="tel"],.field textarea{
-    font-family:inherit; font-size:1.02rem; font-weight:300; color:var(--ink);
-    background:transparent; border:0; border-bottom:1px solid var(--line-strong);
-    border-radius:0; padding:10px 2px 12px; min-height:48px; width:100%;
-  }
-  .field textarea{resize:vertical; min-height:76px; line-height:1.7}
-  .field input:focus,.field textarea:focus{outline:none; border-bottom-color:var(--bronze)}
-  fieldset.field{border:0; margin:0; padding:0}
-  .opts{display:flex; flex-wrap:wrap; gap:10px}
-  .opt{position:relative}
-  .opt input{position:absolute; inset:0; margin:0; cursor:pointer; appearance:none; -webkit-appearance:none; background:transparent; border:0; border-radius:999px}
-  .opt span{
-    display:inline-flex; align-items:center; min-height:48px;
-    border:1px solid var(--line-strong); border-radius:999px;
-    padding:11px 22px; font-size:.98rem; font-weight:400; color:var(--ink);
-    transition:background .25s, color .25s, border-color .25s;
-  }
-  .opt:hover span{border-color:var(--ink)}
-  .opt input:checked + span{background:var(--ink); color:#fff; border-color:var(--ink)}
-  .opt input:focus-visible + span{outline:1px solid var(--bronze); outline-offset:3px}
-  .test-actions{display:flex; flex-wrap:wrap; gap:20px; align-items:center; margin-top:44px}
-  .test-error{color:#9a3b2e; font-weight:400; display:none}
-  .test-error.show{display:block}
-  .test-result{
-    display:none; margin-top:40px; background:var(--bg);
-    border:1px solid var(--line); padding:34px 36px;
-  }
-  .test-result.show{display:block}
-  .test-result .score{
-    font-family:"Frank Ruhl Libre",serif; font-weight:300;
-    font-size:2.6rem; line-height:1; color:var(--bronze-dark);
-  }
-  .test-result h3{font-family:"Frank Ruhl Libre",serif; font-weight:500; font-size:1.5rem; margin:14px 0 8px}
-  .test-result p{margin:0; color:var(--ink-2); line-height:1.85; max-width:640px}
-  .test-note{margin-top:26px; color:var(--ink-3); font-size:.94rem; line-height:1.7}
-  .test-status{margin-top:22px; font-weight:500; font-size:1.06rem; line-height:1.7; display:none}
-  .test-status.show{display:block}
-  .test-status.ok{color:var(--bronze-dark)}
-  .test-status.warn{color:#9a3b2e}
-  .fallback-actions{display:none; flex-wrap:wrap; gap:14px; margin-top:20px}
-  .fallback-actions.show{display:flex}
-  .fallback-actions .btn{padding:14px 30px; min-height:52px; font-size:.98rem}
-  .field.invalid > label,.field.invalid > legend{color:#9a3b2e}
-
-  /* ---------- escape room: three doors, one honest answer ---------- */
-  .escape-room{
-    background:var(--black); color:#f4f3ef;
-    padding:56px; margin-top:60px; overflow:hidden;
-  }
-  .escape-steps{
-    display:flex; flex-wrap:wrap; gap:10px 26px; margin:0 0 40px; padding:0;
-    list-style:none; font-size:.84rem; font-weight:400;
-    letter-spacing:.18em; color:rgba(244,243,239,.5);
-  }
-  .escape-steps li{display:inline-flex; align-items:center; gap:10px}
-  .escape-steps .step-dot{
-    width:8px; height:8px; border-radius:50%; flex:0 0 auto;
-    border:1px solid rgba(244,243,239,.45);
-  }
-  .escape-steps li.active{color:#c9a876}
-  .escape-steps li.active .step-dot{background:#c9a876; border-color:#c9a876}
-  .escape-steps li.done{color:rgba(244,243,239,.85)}
-  .escape-steps li.done .step-dot{background:#f4f3ef; border-color:#f4f3ef}
-  .doors{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px}
-  .door{
-    background:none; border:0; padding:0; color:inherit; text-align:center;
-    transition:opacity .5s ease;
-  }
-  .door-frame{
-    position:relative; display:block; height:340px;
-    border:1px solid rgba(201,168,118,.55);
-    outline:1px solid rgba(244,243,239,.14); outline-offset:7px;
-    background:#000; perspective:900px;
-  }
-  .door-inside{
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    font-family:"Frank Ruhl Libre",serif; font-weight:300; font-size:4.6rem;
-    color:#c9a876;
-    background:radial-gradient(ellipse at 50% 62%, rgba(201,168,118,.34), rgba(0,0,0,0) 68%);
-  }
-  .door-leaf{
-    position:absolute; inset:0; display:block;
-    background:linear-gradient(160deg,#23231f 0%,#171714 55%,#10100f 100%);
-    transform-origin:100% 50%;
-    transition:transform 1s cubic-bezier(.22,.8,.3,1), box-shadow 1s ease;
-    backface-visibility:hidden;
-  }
-  .door:hover .door-leaf,.door:focus-visible .door-leaf{
-    box-shadow:inset 0 0 0 1px rgba(201,168,118,.65);
-  }
-  .door-panel{
-    position:absolute; right:16%; left:16%;
-    border:1px solid rgba(244,243,239,.16);
-  }
-  .door-panel.p-top{top:7%; height:34%}
-  .door-panel.p-bottom{bottom:7%; height:30%}
-  .door-name{
-    position:absolute; top:46%; right:0; left:0;
-    transform:translateY(-50%);
-    font-family:"Frank Ruhl Libre",serif; font-weight:500;
-    font-size:clamp(1.5rem,4vw,2.15rem); line-height:1.25; color:#f4f3ef;
-    padding:0 8px;
-  }
-  .door-knob{
-    position:absolute; top:50%; left:13px; width:13px; height:13px;
-    border-radius:50%; background:#c9a876;
-    box-shadow:0 0 0 4px rgba(201,168,118,.18);
-    transform:translateY(-50%);
-  }
-  .door-hint{
-    display:block; margin-top:24px; padding:0 4px;
-    color:rgba(244,243,239,.58); font-size:.94rem; line-height:1.65;
-  }
-  .door.open .door-leaf{
-    transform:rotateY(72deg);
-    box-shadow:-24px 0 44px rgba(0,0,0,.55);
-  }
-  .door.open .door-hint{color:#c9a876}
-  .door.dim{opacity:.32}
-  .door:disabled{cursor:default}
-  .escape-stage{
-    margin-top:48px; padding-top:40px;
-    border-top:1px solid rgba(244,243,239,.16);
-  }
-  .escape-wait{
-    margin:0; text-align:center; color:rgba(244,243,239,.62);
-    font-family:"Frank Ruhl Libre",serif; font-size:1.3rem; line-height:1.7;
-  }
-  .escape-door-tag{
-    margin:0 0 12px; font-size:.84rem; font-weight:400;
-    letter-spacing:.22em; color:#c9a876;
-  }
-  .escape-q{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:clamp(1.6rem,4.6vw,2.3rem); line-height:1.45;
-    margin:0 0 30px; max-width:720px;
-  }
-  .escape-q:focus,.escape-exit-title:focus{outline:none}
-  .escape-opts{display:flex; flex-direction:column; gap:12px; max-width:720px}
-  .escape-opt{
-    background:transparent; color:#f4f3ef; text-align:right;
-    border:1px solid rgba(244,243,239,.28);
-    padding:16px 22px; font-size:1.04rem; font-weight:300; line-height:1.65;
-    transition:border-color .25s, background .25s, opacity .25s;
-  }
-  .escape-opt:hover{border-color:#c9a876; background:rgba(201,168,118,.08)}
-  .escape-opt.chosen{border-color:#c9a876; background:rgba(201,168,118,.16)}
-  .escape-opt.wrong{
-    opacity:.45; border-color:#c96a5a; text-decoration:line-through;
-    text-decoration-color:#c96a5a;
-  }
-  .escape-opt:disabled{cursor:default}
-  .escape-locked{
-    display:none; margin:26px 0 0; max-width:720px;
-    padding-top:22px; border-top:1px solid rgba(201,106,90,.5);
-    color:#eda894; font-size:1.05rem; line-height:1.8;
-  }
-  .escape-locked.show{display:block}
-  @keyframes escapeShake{
-    0%,100%{transform:translateX(0)}
-    20%{transform:translateX(7px)}
-    40%{transform:translateX(-7px)}
-    60%{transform:translateX(5px)}
-    80%{transform:translateX(-5px)}
-  }
-  .escape-stage.shake{animation:escapeShake .45s ease}
-  .escape-exit{text-align:center}
-  .escape-exit .escape-door-tag{margin-bottom:16px}
-  .escape-exit-title{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:clamp(2.6rem,7vw,4rem); line-height:1.15; margin:0 0 20px; color:#fff;
-  }
-  .escape-truth{
-    font-family:"Frank Ruhl Libre",serif; font-weight:400;
-    font-size:clamp(1.3rem,3.8vw,1.65rem); line-height:1.65;
-    margin:0 auto; max-width:640px; color:#f4f3ef;
-  }
-  .escape-next{
-    margin:24px auto 0; max-width:560px;
-    color:rgba(244,243,239,.66); line-height:1.85;
-  }
-  .escape-actions{
-    display:flex; flex-wrap:wrap; gap:18px 26px;
-    justify-content:center; align-items:center; margin-top:38px;
-  }
-  .escape-actions .btn-light{background:#fff; color:var(--ink); border-color:#fff}
-  .escape-actions .btn-light:hover{background:#c9a876; border-color:#c9a876; color:var(--ink)}
-  .escape-again{
-    background:none; border:0; padding:10px 4px;
-    color:#c9a876; font-size:.98rem; font-weight:400; letter-spacing:.05em;
-    border-bottom:1px solid rgba(201,168,118,.6);
-  }
-  .escape-again:hover{color:#fff}
-
-  /* ---------- faq ---------- */
-  .faq{margin-top:56px; border-top:1px solid var(--line)}
-  details{border-bottom:1px solid var(--line)}
-  summary{
-    cursor:pointer; list-style:none;
-    font-family:"Frank Ruhl Libre",serif; font-weight:500; font-size:1.32rem;
-    padding:28px 0; min-height:52px;
-    display:flex; justify-content:space-between; align-items:center; gap:20px;
-  }
-  summary::-webkit-details-marker{display:none}
-  summary::after{
-    content:"+"; flex:0 0 auto;
-    font-family:"Heebo",sans-serif; font-weight:300; font-size:1.5rem; line-height:1;
-    color:var(--bronze); transition:transform .3s;
-  }
-  details[open] summary::after{transform:rotate(45deg)}
-  details p{margin:0; padding:0 0 32px; color:var(--ink-2); line-height:1.9; max-width:720px}
-
-  /* ---------- final ---------- */
-  .final{
-    background:var(--black); color:#f4f3ef; text-align:center;
-    margin-top:128px; padding:104px 36px 96px;
-  }
-  .final .final-rule{width:52px; height:1px; background:#c9a876; margin:36px auto 44px}
-  .final .logo-mark{width:84px; height:84px; margin:0 auto; color:#f4f3ef; --logo-accent:#c9a876}
-  .final h2{color:#fff; font-size:clamp(2.5rem,7.5vw,4.3rem); margin-bottom:26px}
-  .final .lead{margin:0 auto; color:rgba(244,243,239,.66)}
-  .final .btn-light{background:#fff; color:var(--ink); border-color:#fff}
-  .final .btn-light:hover{background:#c9a876; border-color:#c9a876; color:var(--ink)}
-  .final .btn-outline-light{background:transparent; color:#fff; border-color:rgba(255,255,255,.38)}
-  .final .btn-outline-light:hover{border-color:#fff}
-  .final-note{margin-top:30px; color:rgba(244,243,239,.6); font-size:.98rem; letter-spacing:.04em}
-  .final-note strong{color:#c9a876; font-weight:500}
-
-  footer{
-    margin-top:0; padding:38px 0 132px;
-    color:var(--ink-3); font-size:.92rem; letter-spacing:.03em;
-    display:flex; flex-wrap:wrap; gap:14px 32px;
-    justify-content:space-between; align-items:center;
-  }
-  footer a{
-    color:var(--ink-2); text-decoration:none;
-    border-bottom:1px solid var(--bronze); padding-bottom:2px;
-    transition:color .25s;
-  }
-  footer a:hover{color:var(--ink)}
-  footer .brand{gap:12px}
-  footer .brand .logo-mark{width:40px; height:40px}
-  footer .brand .name{
-    font-family:"Frank Ruhl Libre",serif; font-weight:500;
-    font-size:1.08rem; color:var(--ink); line-height:1.3;
-  }
-  footer .brand .desc{font-size:.74rem; letter-spacing:.14em; color:var(--bronze-dark); line-height:1.4}
-
-  /* ---------- sticky call to action (mobile) ---------- */
-  .sticky-cta{
-    position:fixed; z-index:70; right:16px; left:16px;
-    bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    display:none;
-    box-shadow:0 14px 36px rgba(20,20,18,.22);
-  }
-  .sticky-cta a{
-    display:flex; align-items:center; justify-content:center;
-    background:var(--ink); color:#fff; text-decoration:none;
-    font-size:1.02rem; font-weight:400; letter-spacing:.1em;
-    padding:18px; min-height:58px;
-  }
-  .sticky-cta a:active{background:var(--bronze-dark)}
-
-  @media (max-width:820px){
-    .hero{padding:60px 0 72px}
-    .hero-logo .logo-mark{width:88px; height:88px}
-    .brand{gap:12px}
-    .brand .logo-mark{width:46px; height:46px}
-    .topbar .name{font-size:1.18rem}
-    .topbar .desc{font-size:.7rem; letter-spacing:.1em}
-    .chips{justify-content:center}
-    .chip{padding:11px 20px}
-    section{padding:76px 0 0}
-    .steps{grid-template-columns:1fr; gap:44px; margin-top:52px}
-    .principles{grid-template-columns:1fr; gap:36px; padding:36px 28px; margin-top:56px}
-    .topics{margin-top:48px}
-    .topic{grid-template-columns:1fr; gap:20px; padding:42px 0}
-    .topic-word::after{margin-top:16px}
-    .topic-nlp{grid-template-columns:1fr; gap:10px; margin-top:26px; padding-top:22px}
-    .split{grid-template-columns:1fr}
-    .split .col{padding:38px 30px}
-    .price-calc{padding:36px 24px; margin-top:48px}
-    .price-top{grid-template-columns:1fr; gap:34px; padding-bottom:32px}
-    .price-remaining{text-align:center}
-    .price-stats{gap:18px; margin-top:36px; padding-top:28px}
-    .price-stats .stat-num{font-size:1.55rem}
-    .price-stats .stat-label{font-size:.82rem}
-    .dots-legend{gap:8px 20px}
-    .about-grid{grid-template-columns:1fr; gap:40px; margin-top:48px}
-    .about-aside{position:static; padding:36px 28px}
-    .about-aside .logo-mark{width:80px; height:80px}
-    .about-fact{grid-template-columns:1fr; gap:6px; padding:18px 0}
-    .call-offer{padding:36px 24px; margin-top:48px}
-    .call-grid{grid-template-columns:1fr; gap:36px}
-    .call-steps li{gap:18px; padding:20px 0}
-    .call-actions{flex-direction:column; align-items:stretch}
-    .builder{padding:36px 24px; margin-top:48px}
-    .escape-room{padding:36px 22px; margin-top:48px}
-    .escape-steps{gap:8px 18px; margin-bottom:32px; letter-spacing:.1em}
-    .doors{gap:14px}
-    .door-frame{height:238px; outline-offset:5px}
-    .door-inside{font-size:3rem}
-    .door-name{font-size:1.22rem}
-    .door-knob{left:8px; width:10px; height:10px}
-    .door-hint{margin-top:18px; font-size:.82rem}
-    .escape-stage{margin-top:38px; padding-top:32px}
-    .escape-actions{flex-direction:column}
-    .test{padding:36px 24px; margin-top:48px}
-    .test-grid{grid-template-columns:1fr; gap:30px}
-    .test-result{padding:28px 24px}
-    .preview{padding:24px}
-    .pain-list{margin-top:44px}
-    .pain-list li{gap:20px; padding:28px 0}
-    .final{padding:76px 24px 68px; margin-top:88px}
-    .wa-channel{flex-direction:column; text-align:center; gap:18px; padding:30px 24px; margin-top:38px}
-    .wa-action{width:100%; text-align:center; padding:16px 24px}
-    .cta-row{flex-direction:column; align-items:stretch; max-width:420px; margin-inline:auto}
-    .final .cta-row{margin-top:44px}
-    .topbar a{padding:10px 18px}
-    .sticky-cta{display:block}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .btn,.chip,.topbar a,summary::after,.copied,footer a,.social-row a,.opt span,h1,.wa-channel,.wa-action,
-    .door,.door-leaf,.escape-opt{transition:none}
-    .escape-stage.shake{animation:none}
-  }
-</style>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
+<style>:root{--bg:#fdfdfc;--panel:#f7f7f4;--ink:#141412;--ink-2:#55554f;--ink-3:#8a8a83;--line:#e5e3dc;--line-strong:#cfccc2;--bronze:#97784a;--bronze-dark:#7d6238;--black:#111110}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font-family:"Heebo",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;font-weight:300;line-height:1.7;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}::selection{background:var(--bronze);color:#fff}a{color:inherit}button{font-family:inherit;cursor:pointer;min-height:2.75rem}a:focus-visible,button:focus-visible,summary:focus-visible{outline:1px solid var(--bronze);outline-offset:4px}.serif{font-family:"Frank Ruhl Libre","Heebo",serif}.wrap{max-width:1080px;margin:0 auto;padding:0 24px}.logo-mark{display:block;flex:0 0 auto;color:var(--ink);--logo-accent:var(--bronze)}.brand{display:flex;align-items:center;gap:16px;min-width:0}.brand .logo-mark{width:52px;height:52px}.brand-text{display:flex;flex-direction:column;gap:1px;min-width:0}.topbar{position:sticky;top:0;z-index:60;background:rgba(253,253,252,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.topbar-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:16px;padding-bottom:16px}.topbar .name{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.35rem;letter-spacing:.01em;line-height:1.25;white-space:nowrap}.topbar .desc{font-size:.78rem;font-weight:400;color:var(--bronze-dark);letter-spacing:.16em;line-height:1.4;white-space:nowrap}.topbar a{text-decoration:none;font-size:.92rem;font-weight:400;letter-spacing:.08em;white-space:nowrap;flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:10px 26px;border:1px solid var(--ink);transition:background .25s,color .25s}.topbar a:hover{background:var(--ink);color:#fff}.hero{text-align:center;padding:84px 0 96px}.hero-logo{display:flex;flex-direction:column;align-items:center;gap:20px}.hero-logo .logo-mark{width:104px;height:104px}.hero-logo .wordmark{font-size:.92rem;font-weight:400;letter-spacing:.46em;text-indent:.46em;color:var(--ink);line-height:1.6}.hero-logo .wordmark-sub{font-size:.8rem;font-weight:400;letter-spacing:.3em;text-indent:.3em;color:var(--bronze-dark);line-height:1.6;margin-top:-12px}h1{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:clamp(3.2rem,10vw,6.6rem);line-height:1.1;margin:38px 0 0}h1 .thin{display:block;font-weight:300;color:var(--ink-2);font-size:.58em;margin-top:18px}.hero-rule{width:52px;height:1px;background:var(--bronze);margin:44px auto 0}.hero-sub{font-size:clamp(1.12rem,3vw,1.32rem);line-height:1.85;max-width:640px;margin:40px auto 0;color:var(--ink-2)}.hero-sub strong{color:var(--ink);font-weight:500}.cta-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:48px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:1rem;font-weight:400;letter-spacing:.1em;padding:17px 44px;min-height:56px;border:1px solid var(--ink);transition:background .25s,color .25s,border-color .25s}.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:var(--bronze-dark);border-color:var(--bronze-dark)}.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}.btn-ghost:hover{border-color:var(--ink)}.hero-note{margin-top:30px;color:var(--ink-3);font-size:.94rem;letter-spacing:.02em}.hero-note a{color:var(--bronze-dark);font-weight:400;text-decoration:none;border-bottom:1px solid var(--bronze);padding-bottom:2px}.hero-note a:hover{color:var(--ink)}h1{transition:opacity .25s ease,transform .25s ease}h1.swap{opacity:0;transform:translateY(8px)}.hero-refresh{margin-top:14px;background:none;border:0;padding:8px 4px;color:var(--bronze-dark);font-size:.92rem;font-weight:400;letter-spacing:.06em;border-bottom:1px solid var(--bronze)}.hero-refresh:hover{color:var(--ink)}.wa-channel{display:flex;align-items:center;gap:24px;max-width:720px;margin:44px auto 0;padding:28px 32px;background:var(--black);color:#f4f3ef;text-decoration:none;text-align:right;transition:background .25s}.wa-channel:hover{background:#1d1d1a}.wa-icon{flex:0 0 auto;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:inline-flex;align-items:center;justify-content:center}.wa-icon svg{width:32px;height:32px}.wa-text{flex:1 1 auto;min-width:0}.wa-title{display:block;font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:clamp(1.45rem,4vw,1.8rem);line-height:1.35;color:#fff}.wa-sub{display:block;margin-top:6px;color:rgba(244,243,239,.72);line-height:1.75}.wa-sub strong{color:#c9a876;font-weight:500}.wa-action{flex:0 0 auto;background:#25d366;color:#08351b;font-weight:500;letter-spacing:.04em;line-height:1.4;padding:14px 24px;border-radius:999px;white-space:nowrap;transition:background .25s}.wa-channel:hover .wa-action{background:#3ee07d}.wa-channel.on-dark{background:rgba(255,255,255,.05);border:1px solid rgba(201,168,118,.45);margin-top:52px}.wa-channel.on-dark:hover{background:rgba(255,255,255,.09)}.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 24px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 34px;font-family:"Frank Ruhl Libre",serif;font-size:1.08rem;color:var(--ink-2)}.strip .sep{color:var(--bronze);font-size:.55rem}section{padding:112px 0 0;scroll-margin-top:88px}.sec-label{display:flex;align-items:center;gap:18px;margin:0 0 26px;font-size:.86rem;font-weight:400;letter-spacing:.24em;color:var(--bronze-dark)}.sec-label::before{content:"";width:40px;height:1px;background:var(--bronze);opacity:.65}h2{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.22;margin:0 0 22px}.lead{color:var(--ink-2);font-size:1.14rem;line-height:1.85;max-width:660px;margin:0}.pain-list{margin:60px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}.pain-list li{display:flex;gap:36px;align-items:baseline;padding:36px 0;border-bottom:1px solid var(--line)}.pain-list .num{font-family:"Frank Ruhl Libre",serif;font-weight:400;color:var(--bronze);font-size:1.05rem;letter-spacing:.14em;flex:0 0 auto;min-width:2.4ch}.pain-list .pain-title{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:clamp(1.35rem,3.6vw,1.65rem);line-height:1.45}.pain-list small{display:block;color:var(--ink-3);font-size:1rem;line-height:1.8;margin-top:8px}.price-calc{background:var(--panel);padding:56px;margin-top:60px}.price-top{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end;padding-bottom:40px;border-bottom:1px solid var(--line)}.price-control label{display:block;font-size:.86rem;font-weight:400;letter-spacing:.24em;color:var(--bronze-dark);margin-bottom:6px}.age-display{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:2.4rem;line-height:1.15;margin-bottom:18px}.age-display .age-unit{font-size:1.15rem;color:var(--ink-2)}.age-slider{--fill:19.7%}.age-range{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;cursor:pointer;background:transparent;background-image:linear-gradient(to right,var(--bronze) var(--fill),var(--line-strong) var(--fill));background-size:100% 2px;background-position:center;background-repeat:no-repeat}.age-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 2px 10px rgba(20,20,18,.28);cursor:grab}.age-range::-webkit-slider-thumb:active{cursor:grabbing;background:var(--bronze-dark)}.age-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 2px 10px rgba(20,20,18,.28);cursor:grab}.age-range::-moz-range-track{background:transparent}.age-range:focus-visible{outline:1px solid var(--bronze);outline-offset:4px}.age-scale{position:relative;height:1.5em;margin-top:2px}.age-scale span{position:absolute;transform:translateX(-50%);font-size:.82rem;color:var(--ink-3);letter-spacing:.04em}.age-scale span:first-child{transform:none}.age-scale span:last-child{transform:translateX(-100%)}.price-remaining{text-align:left}.price-big{display:block;font-family:"Frank Ruhl Libre",serif;font-weight:300;font-size:clamp(3.4rem,8vw,5rem);line-height:1;color:var(--bronze-dark)}.price-big-label{display:block;margin-top:12px;font-size:.95rem;font-weight:400;letter-spacing:.1em;color:var(--ink-2)}.dots-wrap{margin-top:40px}#weeksCanvas{display:block;width:100%}.dots-legend{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:26px;font-size:.92rem;color:var(--ink-2)}.dots-legend span{display:inline-flex;align-items:center;gap:9px}.dots-legend .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;display:inline-block}.dot-left{background:var(--ink)}.dot-now{background:var(--bronze);box-shadow:0 0 0 3px rgba(151,120,74,.25)}.dot-gone{background:#d8d5cb}.price-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px;padding-top:36px;border-top:1px solid var(--line)}.price-stats .stat-num{display:block;font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:2.1rem;line-height:1.1;color:var(--ink)}.price-stats .stat-label{display:block;margin-top:8px;color:var(--ink-3);font-size:.9rem;line-height:1.6;letter-spacing:.03em}.price-verdict{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:clamp(1.3rem,3.6vw,1.6rem);line-height:1.6;text-align:center;max-width:620px;margin:48px auto 0}.price-cta{text-align:center;margin-top:34px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:52px;margin-top:64px}.step{border-top:1px solid var(--ink);padding-top:30px}.step .big{font-family:"Frank Ruhl Libre",serif;font-weight:300;font-size:2.9rem;line-height:1;color:var(--bronze)}.step h3{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.55rem;margin:20px 0 12px}.step p{margin:0;color:var(--ink-2);line-height:1.85}.step .tool{display:block;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;font-weight:400;letter-spacing:.14em;color:var(--bronze-dark)}.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:52px;margin-top:72px;padding:44px 48px;background:var(--panel)}.principle .p-title{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.28rem;line-height:1.5;margin:0 0 8px}.principle p{margin:0;color:var(--ink-2);font-size:.98rem;line-height:1.8}.topics{margin-top:64px;border-top:1px solid var(--line)}.topic{display:grid;grid-template-columns:210px 1fr;gap:56px;padding:54px 0;border-bottom:1px solid var(--line)}.topic-head .num{display:block;font-family:"Frank Ruhl Libre",serif;font-weight:400;color:var(--bronze);font-size:1.05rem;letter-spacing:.14em;margin-bottom:10px}.topic-word{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:clamp(2.6rem,6vw,3.6rem);line-height:1.1;margin:0}.topic-word::after{content:"";display:block;width:44px;height:1px;background:var(--bronze);margin-top:22px}.topic h3{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:clamp(1.4rem,3.6vw,1.75rem);line-height:1.45;margin:6px 0 14px}.topic .topic-body{margin:0;color:var(--ink-2);line-height:1.9;max-width:640px}.topic-nlp{margin-top:32px;padding-top:26px;border-top:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:36px;align-items:start}.topic-nlp .nlp-label{font-size:.84rem;font-weight:400;letter-spacing:.2em;color:var(--bronze-dark);line-height:1.7;padding-top:4px}.topic-nlp p{margin:0;color:var(--ink-2);line-height:1.9}.topic-nlp strong{color:var(--ink);font-weight:500}.topic-q{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:1.28rem;line-height:1.6;color:var(--ink);margin:30px 0 0}.topic-q::before{content:"—  ";color:var(--bronze)}.topics-close{text-align:center;margin:56px auto 0;max-width:640px}.topics-close p{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:clamp(1.35rem,3.6vw,1.65rem);line-height:1.6;margin:0 0 30px}.topics-close .accent{color:var(--bronze-dark)}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px}.split .col{padding:48px 44px}.split .yes{background:var(--black);color:#f4f3ef}.split .no{border:1px solid var(--line);color:var(--ink-2)}.split h3{font-family:"Frank Ruhl Libre",serif;font-weight:500;margin:0 0 14px;font-size:1.5rem}.split .yes h3{color:#c9a876}.split ul{margin:0;padding:0;list-style:none}.split li{padding:17px 0;font-size:1.04rem;line-height:1.75}.split .yes li{border-bottom:1px solid rgba(255,255,255,.13)}.split .no li{border-bottom:1px solid var(--line)}.split li:last-child{border-bottom:0;padding-bottom:4px}.split .yes li::before{content:"—  ";color:#c9a876}.split .no li::before{content:"✕  ";color:var(--ink-3);font-size:.82em}.quote-card{text-align:center;max-width:840px;margin:0 auto;padding:16px 12px 0}.quote-mark{font-family:"Frank Ruhl Libre",serif;font-weight:300;font-size:3.4rem;line-height:.6;color:var(--bronze);display:block;margin-bottom:30px}.quote{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:clamp(1.65rem,4.6vw,2.45rem);line-height:1.6;margin:0}.quote .accent{color:var(--bronze-dark)}.quote-by{margin-top:38px;color:var(--ink-3);font-size:.88rem;letter-spacing:.18em}.quote-by::before{content:"";display:block;width:44px;height:1px;background:var(--bronze);opacity:.65;margin:0 auto 22px}.about-grid{display:grid;grid-template-columns:300px 1fr;gap:64px;margin-top:60px;align-items:start}.about-aside{background:var(--panel);padding:44px 36px;text-align:center;position:sticky;top:112px}.about-aside .logo-mark{width:96px;height:96px;margin:0 auto;color:var(--ink)}.about-photo{margin:0 0 8px;padding:10px;background:#fdfdfc;border:1px solid var(--bronze);border-radius:22px;box-shadow:0 18px 44px rgba(17,17,16,.14)}.about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:14px}@media(max-width:760px){.about-photo{max-width:360px;margin-inline:auto}}.about-name{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:2rem;line-height:1.2;margin:26px 0 6px}.about-role{color:var(--bronze-dark);font-size:.9rem;font-weight:400;letter-spacing:.14em;line-height:1.7;margin:0}.about-rule{width:44px;height:1px;background:var(--bronze);margin:26px auto}.about-aside .about-credo{margin:0;color:var(--ink-2);line-height:1.85;font-size:.98rem}.about-aside .social{margin-top:30px}.about-body p{margin:0 0 26px;color:var(--ink-2);font-size:1.1rem;line-height:1.95;max-width:680px}.about-body p strong{color:var(--ink);font-weight:500}.about-body p.about-open{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:clamp(1.45rem,3.8vw,1.85rem);line-height:1.55;color:var(--ink)}.about-facts{margin:44px 0 0;border-top:1px solid var(--line)}.about-fact{display:grid;grid-template-columns:170px 1fr;gap:36px;padding:22px 0;border-bottom:1px solid var(--line)}.about-fact dt{font-size:.84rem;font-weight:400;letter-spacing:.2em;color:var(--bronze-dark);line-height:1.7;padding-top:4px}.about-fact dd{margin:0;color:var(--ink);line-height:1.8}.about-body p.about-close{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:1.35rem;line-height:1.65;color:var(--ink);margin:40px 0 0}.about-close .accent{color:var(--bronze-dark)}.call-offer{background:var(--black);color:#f4f3ef;padding:56px;margin-top:60px}.call-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}.call-minutes{display:block;font-family:"Frank Ruhl Libre",serif;font-weight:300;font-size:clamp(4.2rem,10vw,6.4rem);line-height:1;color:#c9a876}.call-unit{display:block;margin-top:16px;color:#fff;font-size:1.05rem;font-weight:400;letter-spacing:.12em;line-height:1.6}.call-note{margin:22px 0 0;color:rgba(244,243,239,.66);line-height:1.85;max-width:380px}.call-steps{margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.16)}.call-steps li{display:flex;gap:28px;align-items:baseline;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.16)}.call-steps .num{font-family:"Frank Ruhl Libre",serif;font-weight:400;color:#c9a876;font-size:1.05rem;letter-spacing:.14em;flex:0 0 auto;min-width:2.4ch}.call-steps h3{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.35rem;line-height:1.4;margin:0 0 6px;color:#fff}.call-steps p{margin:0;color:rgba(244,243,239,.66);line-height:1.8}.call-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}.call-offer .btn-light{background:#fff;color:var(--ink);border-color:#fff}.call-offer .btn-light:hover{background:#c9a876;border-color:#c9a876;color:var(--ink)}.call-offer .btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.38)}.call-offer .btn-outline-light:hover{border-color:#fff}.builder{background:var(--panel);padding:56px;margin-top:60px}.builder h3{font-family:"Frank Ruhl Libre",serif;font-weight:500;margin:0 0 10px;font-size:1.7rem}.builder p{margin:0 0 32px;color:var(--ink-2)}.chips{display:flex;flex-wrap:wrap;gap:12px}.chip{background:transparent;color:var(--ink);border:1px solid var(--line-strong);border-radius:999px;padding:12px 26px;font-size:.98rem;font-weight:400;min-height:48px;transition:background .25s,color .25s,border-color .25s}.chip:hover{border-color:var(--ink)}.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}.preview{margin-top:36px;background:var(--bg);border:1px solid var(--line);padding:30px 32px;min-height:112px;font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:1.28rem;line-height:1.8;white-space:pre-wrap}.builder-actions{display:flex;flex-wrap:wrap;gap:20px;margin-top:32px;align-items:center}.copied{color:var(--bronze-dark);font-weight:400;letter-spacing:.04em;opacity:0;transition:opacity .25s}.copied.show{opacity:1}.social{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:52px}.social-label{font-size:.82rem;font-weight:400;letter-spacing:.24em;color:var(--ink-3)}.social-row{display:flex;gap:16px;justify-content:center;align-items:center}.social-row a{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-strong);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s,color .25s,border-color .25s}.social-row a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}.social-row svg{width:22px;height:22px;fill:currentColor}.social-row.on-dark a{border-color:rgba(255,255,255,.38);color:#fff}.social-row.on-dark a:hover{background:#c9a876;border-color:#c9a876;color:var(--ink)}footer .social-row a{width:44px;height:44px}footer .social-row svg{width:19px;height:19px}.final .social{margin-top:52px}.final .social-label{color:rgba(244,243,239,.55)}.test{background:var(--panel);padding:56px;margin-top:60px}.test-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 44px}.field{display:flex;flex-direction:column;gap:10px}.field.full{grid-column:1 / -1}.field label,.field legend{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.18rem;line-height:1.5}.field .hint{color:var(--ink-3);font-size:.92rem;line-height:1.6}.field input[type="text"],.field input[type="tel"],.field textarea{font-family:inherit;font-size:1.02rem;font-weight:300;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;padding:10px 2px 12px;min-height:48px;width:100%}.field textarea{resize:vertical;min-height:76px;line-height:1.7}.field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--bronze)}fieldset.field{border:0;margin:0;padding:0}.opts{display:flex;flex-wrap:wrap;gap:10px}.opt{position:relative}.opt input{position:absolute;inset:0;margin:0;cursor:pointer;appearance:none;-webkit-appearance:none;background:transparent;border:0;border-radius:999px}.opt span{display:inline-flex;align-items:center;min-height:48px;border:1px solid var(--line-strong);border-radius:999px;padding:11px 22px;font-size:.98rem;font-weight:400;color:var(--ink);transition:background .25s,color .25s,border-color .25s}.opt:hover span{border-color:var(--ink)}.opt input:checked + span{background:var(--ink);color:#fff;border-color:var(--ink)}.opt input:focus-visible + span{outline:1px solid var(--bronze);outline-offset:3px}.test-actions{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:44px}.test-error{color:#9a3b2e;font-weight:400;display:none}.test-error.show{display:block}.test-result{display:none;margin-top:40px;background:var(--bg);border:1px solid var(--line);padding:34px 36px}.test-result.show{display:block}.test-result .score{font-family:"Frank Ruhl Libre",serif;font-weight:300;font-size:2.6rem;line-height:1;color:var(--bronze-dark)}.test-result h3{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.5rem;margin:14px 0 8px}.test-result p{margin:0;color:var(--ink-2);line-height:1.85;max-width:640px}.test-note{margin-top:26px;color:var(--ink-3);font-size:.94rem;line-height:1.7}.test-status{margin-top:22px;font-weight:500;font-size:1.06rem;line-height:1.7;display:none}.test-status.show{display:block}.test-status.ok{color:var(--bronze-dark)}.test-status.warn{color:#9a3b2e}.fallback-actions{display:none;flex-wrap:wrap;gap:14px;margin-top:20px}.fallback-actions.show{display:flex}.fallback-actions .btn{padding:14px 30px;min-height:52px;font-size:.98rem}.field.invalid>label,.field.invalid>legend{color:#9a3b2e}.escape-room{background:var(--black);color:#f4f3ef;padding:56px;margin-top:60px;overflow:hidden}.escape-steps{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 40px;padding:0;list-style:none;font-size:.84rem;font-weight:400;letter-spacing:.18em;color:rgba(244,243,239,.5)}.escape-steps li{display:inline-flex;align-items:center;gap:10px}.escape-steps .step-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(244,243,239,.45)}.escape-steps li.active{color:#c9a876}.escape-steps li.active .step-dot{background:#c9a876;border-color:#c9a876}.escape-steps li.done{color:rgba(244,243,239,.85)}.escape-steps li.done .step-dot{background:#f4f3ef;border-color:#f4f3ef}.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.door{background:none;border:0;padding:0;color:inherit;text-align:center;transition:opacity .5s ease}.door-frame{position:relative;display:block;height:340px;border:1px solid rgba(201,168,118,.55);outline:1px solid rgba(244,243,239,.14);outline-offset:7px;background:#000;perspective:900px}.door-inside{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Frank Ruhl Libre",serif;font-weight:300;font-size:4.6rem;color:#c9a876;background:radial-gradient(ellipse at 50% 62%,rgba(201,168,118,.34),rgba(0,0,0,0) 68%)}.door-leaf{position:absolute;inset:0;display:block;background:linear-gradient(160deg,#23231f 0%,#171714 55%,#10100f 100%);transform-origin:100% 50%;transition:transform 1s cubic-bezier(.22,.8,.3,1),box-shadow 1s ease;backface-visibility:hidden}.door:hover .door-leaf,.door:focus-visible .door-leaf{box-shadow:inset 0 0 0 1px rgba(201,168,118,.65)}.door-panel{position:absolute;right:16%;left:16%;border:1px solid rgba(244,243,239,.16)}.door-panel.p-top{top:7%;height:34%}.door-panel.p-bottom{bottom:7%;height:30%}.door-name{position:absolute;top:46%;right:0;left:0;transform:translateY(-50%);font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:clamp(1.5rem,4vw,2.15rem);line-height:1.25;color:#f4f3ef;padding:0 8px}.door-knob{position:absolute;top:50%;left:13px;width:13px;height:13px;border-radius:50%;background:#c9a876;box-shadow:0 0 0 4px rgba(201,168,118,.18);transform:translateY(-50%)}.door-hint{display:block;margin-top:24px;padding:0 4px;color:rgba(244,243,239,.58);font-size:.94rem;line-height:1.65}.door.open .door-leaf{transform:rotateY(72deg);box-shadow:-24px 0 44px rgba(0,0,0,.55)}.door.open .door-hint{color:#c9a876}.door.dim{opacity:.32}.door:disabled{cursor:default}.escape-stage{margin-top:48px;padding-top:40px;border-top:1px solid rgba(244,243,239,.16)}.escape-wait{margin:0;text-align:center;color:rgba(244,243,239,.62);font-family:"Frank Ruhl Libre",serif;font-size:1.3rem;line-height:1.7}.escape-door-tag{margin:0 0 12px;font-size:.84rem;font-weight:400;letter-spacing:.22em;color:#c9a876}.escape-q{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:clamp(1.6rem,4.6vw,2.3rem);line-height:1.45;margin:0 0 30px;max-width:720px}.escape-q:focus,.escape-exit-title:focus{outline:none}.escape-opts{display:flex;flex-direction:column;gap:12px;max-width:720px}.escape-opt{background:transparent;color:#f4f3ef;text-align:right;border:1px solid rgba(244,243,239,.28);padding:16px 22px;font-size:1.04rem;font-weight:300;line-height:1.65;transition:border-color .25s,background .25s,opacity .25s}.escape-opt:hover{border-color:#c9a876;background:rgba(201,168,118,.08)}.escape-opt.chosen{border-color:#c9a876;background:rgba(201,168,118,.16)}.escape-opt.wrong{opacity:.45;border-color:#c96a5a;text-decoration:line-through;text-decoration-color:#c96a5a}.escape-opt:disabled{cursor:default}.escape-locked{display:none;margin:26px 0 0;max-width:720px;padding-top:22px;border-top:1px solid rgba(201,106,90,.5);color:#eda894;font-size:1.05rem;line-height:1.8}.escape-locked.show{display:block}@keyframes escapeShake{0%,100%{transform:translateX(0)}20%{transform:translateX(7px)}40%{transform:translateX(-7px)}60%{transform:translateX(5px)}80%{transform:translateX(-5px)}}.escape-stage.shake{animation:escapeShake .45s ease}.escape-exit{text-align:center}.escape-exit .escape-door-tag{margin-bottom:16px}.escape-exit-title{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:clamp(2.6rem,7vw,4rem);line-height:1.15;margin:0 0 20px;color:#fff}.escape-truth{font-family:"Frank Ruhl Libre",serif;font-weight:400;font-size:clamp(1.3rem,3.8vw,1.65rem);line-height:1.65;margin:0 auto;max-width:640px;color:#f4f3ef}.escape-next{margin:24px auto 0;max-width:560px;color:rgba(244,243,239,.66);line-height:1.85}.escape-actions{display:flex;flex-wrap:wrap;gap:18px 26px;justify-content:center;align-items:center;margin-top:38px}.escape-actions .btn-light{background:#fff;color:var(--ink);border-color:#fff}.escape-actions .btn-light:hover{background:#c9a876;border-color:#c9a876;color:var(--ink)}.escape-again{background:none;border:0;padding:10px 4px;color:#c9a876;font-size:.98rem;font-weight:400;letter-spacing:.05em;border-bottom:1px solid rgba(201,168,118,.6)}.escape-again:hover{color:#fff}.faq{margin-top:56px;border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.32rem;padding:28px 0;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:20px}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:0 0 auto;font-family:"Heebo",sans-serif;font-weight:300;font-size:1.5rem;line-height:1;color:var(--bronze);transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}details p{margin:0;padding:0 0 32px;color:var(--ink-2);line-height:1.9;max-width:720px}.final{background:var(--black);color:#f4f3ef;text-align:center;margin-top:128px;padding:104px 36px 96px}.final .final-rule{width:52px;height:1px;background:#c9a876;margin:36px auto 44px}.final .logo-mark{width:84px;height:84px;margin:0 auto;color:#f4f3ef;--logo-accent:#c9a876}.final h2{color:#fff;font-size:clamp(2.5rem,7.5vw,4.3rem);margin-bottom:26px}.final .lead{margin:0 auto;color:rgba(244,243,239,.66)}.final .btn-light{background:#fff;color:var(--ink);border-color:#fff}.final .btn-light:hover{background:#c9a876;border-color:#c9a876;color:var(--ink)}.final .btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.38)}.final .btn-outline-light:hover{border-color:#fff}.final-note{margin-top:30px;color:rgba(244,243,239,.6);font-size:.98rem;letter-spacing:.04em}.final-note strong{color:#c9a876;font-weight:500}footer{margin-top:0;padding:38px 0 132px;color:var(--ink-3);font-size:.92rem;letter-spacing:.03em;display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center}footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--bronze);padding-bottom:2px;transition:color .25s}footer a:hover{color:var(--ink)}footer .brand{gap:12px}footer .brand .logo-mark{width:40px;height:40px}footer .brand .name{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.08rem;color:var(--ink);line-height:1.3}footer .brand .desc{font-size:.74rem;letter-spacing:.14em;color:var(--bronze-dark);line-height:1.4}.sticky-cta{position:fixed;z-index:70;right:16px;left:16px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;box-shadow:0 14px 36px rgba(20,20,18,.22)}.sticky-cta a{display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;text-decoration:none;font-size:1.02rem;font-weight:400;letter-spacing:.1em;padding:18px;min-height:58px}.sticky-cta a:active{background:var(--bronze-dark)}@media (max-width:820px){.hero{padding:60px 0 72px}.hero-logo .logo-mark{width:88px;height:88px}.brand{gap:12px}.brand .logo-mark{width:46px;height:46px}.topbar .name{font-size:1.18rem}.topbar .desc{font-size:.7rem;letter-spacing:.1em}.chips{justify-content:center}.chip{padding:11px 20px}section{padding:76px 0 0}.steps{grid-template-columns:1fr;gap:44px;margin-top:52px}.principles{grid-template-columns:1fr;gap:36px;padding:36px 28px;margin-top:56px}.topics{margin-top:48px}.topic{grid-template-columns:1fr;gap:20px;padding:42px 0}.topic-word::after{margin-top:16px}.topic-nlp{grid-template-columns:1fr;gap:10px;margin-top:26px;padding-top:22px}.split{grid-template-columns:1fr}.split .col{padding:38px 30px}.price-calc{padding:36px 24px;margin-top:48px}.price-top{grid-template-columns:1fr;gap:34px;padding-bottom:32px}.price-remaining{text-align:center}.price-stats{gap:18px;margin-top:36px;padding-top:28px}.price-stats .stat-num{font-size:1.55rem}.price-stats .stat-label{font-size:.82rem}.dots-legend{gap:8px 20px}.about-grid{grid-template-columns:1fr;gap:40px;margin-top:48px}.about-aside{position:static;padding:36px 28px}.about-aside .logo-mark{width:80px;height:80px}.about-fact{grid-template-columns:1fr;gap:6px;padding:18px 0}.call-offer{padding:36px 24px;margin-top:48px}.call-grid{grid-template-columns:1fr;gap:36px}.call-steps li{gap:18px;padding:20px 0}.call-actions{flex-direction:column;align-items:stretch}.builder{padding:36px 24px;margin-top:48px}.escape-room{padding:36px 22px;margin-top:48px}.escape-steps{gap:8px 18px;margin-bottom:32px;letter-spacing:.1em}.doors{gap:14px}.door-frame{height:238px;outline-offset:5px}.door-inside{font-size:3rem}.door-name{font-size:1.22rem}.door-knob{left:8px;width:10px;height:10px}.door-hint{margin-top:18px;font-size:.82rem}.escape-stage{margin-top:38px;padding-top:32px}.escape-actions{flex-direction:column}.test{padding:36px 24px;margin-top:48px}.test-grid{grid-template-columns:1fr;gap:30px}.test-result{padding:28px 24px}.preview{padding:24px}.pain-list{margin-top:44px}.pain-list li{gap:20px;padding:28px 0}.final{padding:76px 24px 68px;margin-top:88px}.wa-channel{flex-direction:column;text-align:center;gap:18px;padding:30px 24px;margin-top:38px}.wa-action{width:100%;text-align:center;padding:16px 24px}.cta-row{flex-direction:column;align-items:stretch;max-width:420px;margin-inline:auto}.final .cta-row{margin-top:44px}.topbar a{padding:10px 18px}.sticky-cta{display:block}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.chip,.topbar a,summary::after,.copied,footer a,.social-row a,.opt span,h1,.wa-channel,.wa-action,.door,.door-leaf,.escape-opt{transition:none}.escape-stage.shake{animation:none}}</style>
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#111110" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -1128,12 +259,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="apple-touch-icon" href="https://osherhasson.github.io/Buda-/assets/logo.png" />
 
-<style>
-  .topnav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .topbar .topnav a{border-color:transparent;padding:10px 16px;color:var(--ink-2,#3d3d38)}
-  .topbar .topnav a:hover{background:transparent;border-color:var(--ink);color:var(--ink)}
-  @media(max-width:640px){.topbar-inner{flex-wrap:wrap}.topnav{width:100%}}
-</style>
+<style>.topnav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.topbar .topnav a{border-color:transparent;padding:10px 16px;color:var(--ink-2,#3d3d38)}.topbar .topnav a:hover{background:transparent;border-color:var(--ink);color:var(--ink)}@media(max-width:640px){.topbar-inner{flex-wrap:wrap}.topnav{width:100%}}</style>
 </head>
 <body>
 
@@ -1186,26 +312,21 @@
     <h1 id="heroTitle"><span id="heroLine1">אתם כבר מתים.</span>
       <span class="thin" id="heroLine2">ואתם אלה שקוברים את עצמכם.</span>
     </h1>
-    <script>
-      /* A different opening line on every entry. Runs inline, right
-         after the headline, so the swap happens before first paint
-         and visitors never see the default line flash. */
-      window.HERO_LINES = [
-        ['אתם כבר מתים.', 'ואתם אלה שקוברים את עצמכם.'],
-        ['אתם לא תקועים.', 'אתם מפחדים.'],
-        ['הבוס לא יזכור.', 'הילדים כן.'],
-        ['החיים לא מחכים לכם.', 'אתם אלה שמחכים.'],
-        ['אף אחד לא ייתן לכם רשות.', 'לחיות את החיים שלכם.'],
-        ['אתם לא צריכים עוד מוטיבציה.', 'אתם צריכים להפסיק לשקר לעצמכם.'],
-        ['עוד יום ראשון עבר.', 'כמה עוד תבזבזו?'],
-        ['אתם לא עייפים מהחיים.', 'אתם עייפים מלחיות בשביל אחרים.'],
-        ['מחר לא ישתנה כלום.', 'אם היום לא תזוזו.'],
-        ['הפחד לא שומר עליכם.', 'הוא קובר אתכם לאט.']
-      ];
-      window.HERO_INDEX = Math.floor(Math.random() * window.HERO_LINES.length);
-      document.getElementById('heroLine1').textContent = window.HERO_LINES[window.HERO_INDEX][0];
-      document.getElementById('heroLine2').textContent = window.HERO_LINES[window.HERO_INDEX][1];
-    </script>
+    <script>window.HERO_LINES = [
+['אתם כבר מתים.', 'ואתם אלה שקוברים את עצמכם.'],
+['אתם לא תקועים.', 'אתם מפחדים.'],
+['הבוס לא יזכור.', 'הילדים כן.'],
+['החיים לא מחכים לכם.', 'אתם אלה שמחכים.'],
+['אף אחד לא ייתן לכם רשות.', 'לחיות את החיים שלכם.'],
+['אתם לא צריכים עוד מוטיבציה.', 'אתם צריכים להפסיק לשקר לעצמכם.'],
+['עוד יום ראשון עבר.', 'כמה עוד תבזבזו?'],
+['אתם לא עייפים מהחיים.', 'אתם עייפים מלחיות בשביל אחרים.'],
+['מחר לא ישתנה כלום.', 'אם היום לא תזוזו.'],
+['הפחד לא שומר עליכם.', 'הוא קובר אתכם לאט.']
+];
+window.HERO_INDEX = Math.floor(Math.random() * window.HERO_LINES.length);
+document.getElementById('heroLine1').textContent = window.HERO_LINES[window.HERO_INDEX][0];
+document.getElementById('heroLine2').textContent = window.HERO_LINES[window.HERO_INDEX][1];</script>
     <div class="hero-rule" aria-hidden="true"></div>
     <p class="hero-sub">
       קמים בבוקר, גוללים, מתלוננים, הולכים לישון. וחוזר חלילה.
@@ -1854,586 +975,527 @@
 
 <div class="sticky-cta"><a href="#start">שיחת היכרות חינם · 30 דקות</a></div>
 
-<script>
-  var reduceMotion = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* rotating opening line: the inline script by the headline already
-     picked this visit's line; from there it cycles to the next line
-     automatically every 5 seconds, and the button jumps ahead */
-  (function(){
-    var btn = document.getElementById('heroRefresh');
-    var title = document.getElementById('heroTitle');
-    if (!title || !window.HERO_LINES) return;
-    var timer = null;
-    var swapping = false;
-
-    function show(next){
-      if (swapping) return;
-      swapping = true;
-      window.HERO_INDEX = next;
-      function apply(){
-        document.getElementById('heroLine1').textContent = window.HERO_LINES[next][0];
-        document.getElementById('heroLine2').textContent = window.HERO_LINES[next][1];
-        title.classList.remove('swap');
-        swapping = false;
-      }
-      if (reduceMotion) { apply(); return; }
-      title.classList.add('swap');
-      setTimeout(apply, 260);
-    }
-
-    function advance(){
-      show((window.HERO_INDEX + 1) % window.HERO_LINES.length);
-    }
-
-    function start(){
-      if (timer) clearInterval(timer);
-      timer = setInterval(function(){
-        if (!document.hidden) advance();
-      }, 5000);
-    }
-
-    if (btn) btn.addEventListener('click', function(){
-      advance();
-      start(); /* a manual jump restarts the 5-second clock */
-    });
-    start();
-  })();
-
-  /* price calculator: one dot per week of an 80-year life.
-     Lived weeks are erased; the bronze dot is this week. */
-  (function(){
-    var WEEKS_PER_YEAR = 52, LIFE_YEARS = 80;
-    var TOTAL_WEEKS = WEEKS_PER_YEAR * LIFE_YEARS;
-    var range = document.getElementById('ageRange');
-    var slider = document.getElementById('ageSlider');
-    var canvas = document.getElementById('weeksCanvas');
-    if (!range || !canvas) return;
-    var ctx = canvas.getContext('2d');
-    var displayLived = 0;   /* dots erased so far, animated */
-    var rafId = null;
-
-    function fmt(n){ return n.toLocaleString('he-IL'); }
-
-    function draw(){
-      var width = canvas.clientWidth;
-      if (!width) return;
-      var cols = width >= 640 ? 104 : 52;
-      var rows = Math.ceil(TOTAL_WEEKS / cols);
-      var spacing = width / cols;
-      var height = rows * spacing;
-      var dpr = window.devicePixelRatio || 1;
-      canvas.style.height = height + 'px';
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, width, height);
-      var erased = Math.floor(displayLived);
-      var r = Math.max(1.5, spacing * 0.31);
-      for (var i = 0; i < TOTAL_WEEKS; i++) {
-        var x = (i % cols) * spacing + spacing / 2;
-        var y = Math.floor(i / cols) * spacing + spacing / 2;
-        ctx.beginPath();
-        if (i < erased) {
-          ctx.fillStyle = '#d8d5cb';
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-        } else if (i === erased) {
-          ctx.fillStyle = '#97784a';
-          ctx.arc(x, y, r * 1.45, 0, Math.PI * 2);
-        } else {
-          ctx.fillStyle = '#141412';
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-        }
-        ctx.fill();
-      }
-    }
-
-    function animateTo(target, duration){
-      if (rafId) cancelAnimationFrame(rafId);
-      if (reduceMotion || !duration) {
-        displayLived = target; draw(); return;
-      }
-      var from = displayLived;
-      var start = null;
-      function step(ts){
-        if (!start) start = ts;
-        var t = Math.min(1, (ts - start) / duration);
-        var eased = 1 - Math.pow(1 - t, 3);
-        displayLived = from + (target - from) * eased;
-        draw();
-        if (t < 1) rafId = requestAnimationFrame(step);
-        else rafId = null;
-      }
-      rafId = requestAnimationFrame(step);
-    }
-
-    function verdict(age){
-      if (age < 35) return 'זה נשמע הרבה — עד שמבינים כמה מהר נמחקו אלה שלפניהם.';
-      if (age < 50) return 'השעון כבר לא לוחש. הוא צועק. כמה מהשבועות שנשארו עוד תתנו לפחד?';
-      if (age < 65) return 'אין זמן לעוד ״אחרי החגים״. כל שבוע שנשאר הוא החלטה.';
-      return 'זה הזמן שנשאר. לא מחר, לא ביום ראשון — עכשיו.';
-    }
-
-    function update(duration){
-      var age = parseInt(range.value, 10);
-      var lived = age * WEEKS_PER_YEAR;
-      var left = TOTAL_WEEKS - lived;
-      document.getElementById('ageValue').textContent = age;
-      document.getElementById('weeksLeft').textContent = fmt(left);
-      document.getElementById('yearsLeft').textContent = LIFE_YEARS - age;
-      document.getElementById('weeksGone').textContent = fmt(lived);
-      document.getElementById('percentLeft').textContent =
-        Math.round(left / TOTAL_WEEKS * 100) + '%';
-      document.getElementById('priceVerdict').textContent = verdict(age);
-      canvas.setAttribute('aria-label',
-        'מפת שבועות: בגיל ' + age + ' נמחקו ' + fmt(lived) +
-        ' שבועות ונשארו ' + fmt(left) + ' שבועות עד גיל 80');
-      var pct = (age - range.min) / (range.max - range.min) * 100;
-      slider.style.setProperty('--fill', pct + '%');
-      animateTo(lived, duration);
-    }
-
-    range.addEventListener('input', function(){
-      update(320);
-    });
-
-    var resizeTimer = null;
-    window.addEventListener('resize', function(){
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(draw, 120);
-    });
-
-    /* the erased state is correct from the first paint; moving the
-       slider animates the dots erasing (or coming back) */
-    update(0);
-  })();
-
-  /* escape room: pick a door, answer its one question honestly to
-     get out. An excuse keeps the door locked; an honest answer opens
-     the way to the suitability test. Nothing is stored or sent. */
-  (function(){
-    var room = document.getElementById('escapeRoom');
-    if (!room) return;
-    var doors = Array.prototype.slice.call(room.querySelectorAll('.door'));
-    var steps = room.querySelectorAll('#escapeSteps li');
-    var stage = document.getElementById('escapeStage');
-    var wait = document.getElementById('escapeWait');
-    var qBox = document.getElementById('escapeQuestion');
-    var qTag = document.getElementById('escapeDoorTag');
-    var qTitle = document.getElementById('escapeQ');
-    var optsBox = document.getElementById('escapeOpts');
-    var locked = document.getElementById('escapeLocked');
-    var exitBox = document.getElementById('escapeExit');
-    var exitTag = document.getElementById('escapeExitTag');
-    var exitTitle = document.getElementById('escapeExitTitle');
-    var truth = document.getElementById('escapeTruth');
-    var again = document.getElementById('escapeAgain');
-    var busy = false;
-
-    var DOORS = {
-      fear: {
-        name: 'דלת הפחד',
-        question: 'אם הפחד לא היה מנהל אתכם — מה הייתם עושים כבר השבוע?',
-        options: [
-          { text: 'לצאת עם הרעיון שלי לאור, גם אם הוא עוד לא מושלם', honest: true },
-          { text: 'לבקש את המחיר שמגיע לי, בלי להתנצל', honest: true },
-          { text: 'לחכות שארגיש מוכן/ה לגמרי', honest: false }
-        ],
-        locked: 'הדלת לא נפתחת עם ״כשאהיה מוכנים״. מוכנות לא מגיעה לפני התנועה — היא מגיעה ממנה. בחרו שוב, בכנות.',
-        truth: 'שימו לב: ידעתם את התשובה מיד. הפחד לא הסתיר אותה מכם — הוא רק דחה אותה, שבוע אחרי שבוע.'
-      },
-      money: {
-        name: 'דלת הכסף',
-        question: 'מה באמת עוצר אתכם מלהרוויח יותר?',
-        options: [
-          { text: 'אני מפחד/ת למכור ולבקש', honest: true },
-          { text: 'לימדו אותי שכסף זה מלוכלך, או שזה לא בשביל אנשים כמוני', honest: true },
-          { text: 'אין כסף בחוץ. לכולם קשה עכשיו', honest: false }
-        ],
-        locked: '״לכולם קשה״ זה משפט ששומר עליכם קטנים. יש אנשים שמרוויחים גם עכשיו. מה באמת עוצר אתכם?',
-        truth: 'זו לא בעיית שוק. זו אמונה שהבאתם מהבית — ואמונות אפשר להחליף. בדיוק שם NLP נכנס.'
-      },
-      judgment: {
-        name: 'דלת מה יגידו',
-        question: 'של מי הקול בראש שלכם כשאתם עוצרים את עצמכם?',
-        options: [
-          { text: 'של ההורים והמשפחה', honest: true },
-          { text: 'של חברים שיצחקו אם אכשל', honest: true },
-          { text: 'אף אחד לא שופט אותי. אני פשוט לא רוצה', honest: false }
-        ],
-        locked: 'אם באמת לא אכפת לכם מה יגידו — למה עוד לא זזתם? בחרו שוב, בלי לייפות.',
-        truth: 'האנשים האלה לא יחיו את החיים שלכם ולא ישלמו את המחיר עליהם. אז למה הם אלה שמחליטים?'
-      }
-    };
-
-    function setStep(index){
-      steps.forEach(function(li, i){
-        li.classList.toggle('active', i === index);
-        li.classList.toggle('done', i < index);
-      });
-    }
-
-    function scrollToStage(){
-      stage.scrollIntoView({
-        behavior: reduceMotion ? 'auto' : 'smooth',
-        block: 'center'
-      });
-    }
-
-    function openDoor(doorBtn){
-      if (busy) return;
-      busy = true;
-      var data = DOORS[doorBtn.getAttribute('data-door')];
-      doors.forEach(function(d){
-        d.disabled = true;
-        d.classList.toggle('open', d === doorBtn);
-        d.classList.toggle('dim', d !== doorBtn);
-      });
-      setStep(1);
-      wait.hidden = true;
-      exitBox.hidden = true;
-      qTag.textContent = data.name + ' · שאלה אחת כדי לצאת';
-      qTitle.textContent = data.question;
-      locked.textContent = '';
-      locked.classList.remove('show');
-      optsBox.innerHTML = '';
-      data.options.forEach(function(opt){
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'escape-opt';
-        btn.textContent = opt.text;
-        btn.addEventListener('click', function(){
-          answer(data, opt, btn);
-        });
-        optsBox.appendChild(btn);
-      });
-      /* let the door swing open before the question lands */
-      setTimeout(function(){
-        qBox.hidden = false;
-        busy = false;
-        scrollToStage();
-        qTitle.focus({ preventScroll: true });
-      }, reduceMotion ? 60 : 950);
-    }
-
-    function answer(data, opt, btn){
-      if (busy || btn.disabled) return;
-      if (!opt.honest) {
-        btn.disabled = true;
-        btn.classList.add('wrong');
-        locked.textContent = 'עדיין נעול. ' + data.locked;
-        locked.classList.add('show');
-        if (!reduceMotion) {
-          stage.classList.remove('shake');
-          void stage.offsetWidth; /* restart the shake */
-          stage.classList.add('shake');
-        }
-        return;
-      }
-      busy = true;
-      btn.classList.add('chosen');
-      optsBox.querySelectorAll('.escape-opt').forEach(function(b){
-        b.disabled = true;
-      });
-      locked.classList.remove('show');
-      setTimeout(function(){
-        qBox.hidden = true;
-        exitTag.textContent = data.name + ' · עניתם בכנות';
-        truth.textContent = data.truth;
-        exitBox.hidden = false;
-        setStep(2);
-        busy = false;
-        scrollToStage();
-        exitTitle.focus({ preventScroll: true });
-      }, reduceMotion ? 60 : 650);
-    }
-
-    function reset(){
-      if (busy) return;
-      doors.forEach(function(d){
-        d.disabled = false;
-        d.classList.remove('open', 'dim');
-      });
-      qBox.hidden = true;
-      exitBox.hidden = true;
-      wait.hidden = false;
-      setStep(0);
-      document.getElementById('escapeDoors').scrollIntoView({
-        behavior: reduceMotion ? 'auto' : 'smooth',
-        block: 'center'
-      });
-    }
-
-    doors.forEach(function(d){
-      d.addEventListener('click', function(){ openDoor(d); });
-    });
-    again.addEventListener('click', reset);
-  })();
-
-  var chips = document.querySelectorAll('#chips .chip');
-  var preview = document.getElementById('preview');
-  var copied = document.getElementById('copied');
-
-  function setMessage(chip){
-    chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
-    chip.setAttribute('aria-pressed','true');
-    preview.textContent = chip.getAttribute('data-msg');
-    copied.classList.remove('show');
-  }
-  chips.forEach(function(chip){
-    chip.addEventListener('click', function(){ setMessage(chip); });
-  });
-  setMessage(chips[0]);
-
-  document.getElementById('copyBtn').addEventListener('click', function(){
-    var text = preview.textContent;
-    function done(){ copied.classList.add('show'); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
-    } else { fallback(); }
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch(e) {}
-      document.body.removeChild(ta);
-    }
-  });
-
-  /* suitability test -> delivered straight to Osher's inbox.
-     A mailto alone loses leads: inside the Facebook app's browser it often
-     opens nothing, and visitors think they sent when they did not. So the
-     form posts to a form-to-email endpoint and only claims success when
-     the endpoint confirms; otherwise it says plainly that nothing was
-     sent yet and offers direct mail / Gmail / copy fallbacks. */
-  var testForm = document.getElementById('testForm');
-  var testSubmit = document.getElementById('testSubmit');
-  var testStatus = document.getElementById('testStatus');
-  var fallbackActions = document.getElementById('fallbackActions');
-  var lastAnswersText = '';
-  function picked(name){
-    var el = testForm.querySelector('input[name="' + name + '"]:checked');
-    return el || null;
-  }
-  function copyText(text, done){
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
-    } else { fallback(); }
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch(e) {}
-      document.body.removeChild(ta);
-    }
-  }
-  document.getElementById('fallbackCopy').addEventListener('click', function(){
-    var btn = this;
-    copyText(lastAnswersText, function(){
-      btn.textContent = 'הועתק ✓ שלחו לאושר במסנג׳ר';
-    });
-  });
-  testForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    var nameEl = document.getElementById('tName');
-    var contactEl = document.getElementById('tContact');
-    var name = nameEl.value.trim();
-    var contact = contactEl.value.trim();
-    var goal = document.getElementById('tGoal').value.trim();
-    var status = picked('status'), block = picked('block'),
-        hours = picked('hours'), ready = picked('ready');
-    var error = document.getElementById('testError');
-    testForm.querySelectorAll('.field.invalid').forEach(function(f){
-      f.classList.remove('invalid');
-    });
-    var missing = [];
-    if (!name) missing.push(nameEl);
-    if (!contact) missing.push(contactEl);
-    [['status', status], ['block', block], ['hours', hours], ['ready', ready]]
-      .forEach(function(pair){
-        if (!pair[1]) {
-          missing.push(testForm.querySelector('input[name="' + pair[0] + '"]'));
-        }
-      });
-    if (missing.length) {
-      error.classList.add('show');
-      missing.forEach(function(el){
-        var field = el.closest('.field');
-        if (field) field.classList.add('invalid');
-      });
-      var firstField = missing[0].closest('.field') || missing[0];
-      firstField.scrollIntoView({behavior:'smooth', block:'center'});
-      if (missing[0] === nameEl || missing[0] === contactEl) missing[0].focus();
-      return;
-    }
-    error.classList.remove('show');
-    var points = parseInt(hours.getAttribute('data-points'), 10) +
-                 parseInt(ready.getAttribute('data-points'), 10);
-    var score = Math.round(points / 9 * 100);
-    var title, verdict;
-    if (score >= 75) {
-      title = 'אתם מוכנים. עכשיו רק לזוז.';
-      verdict = 'המוכנות והזמן שאתם מוכנים להשקיע אומרים דבר אחד: נמאס לכם באמת. זה בדיוק החומר שממנו בונים שינוי. שלחו את המבחן — ונתחיל לעבוד.';
-    } else if (score >= 45) {
-      title = 'יש בסיס. עכשיו צריך החלטה.';
-      verdict = 'אתם באמצע: רוצים, אבל עוד מחזיקים בבלם. בליווי נזהה בדיוק מה מחזיק אתכם שם — ונשחרר אותו. שלחו את המבחן ונדבר בכנות.';
-    } else {
-      title = 'עוד לא. וזה בסדר להגיד את זה.';
-      verdict = 'כרגע המוכנות או הזמן לא שם, וליווי בלי מחויבות הוא בזבוז כסף. שלחו בכל זאת את המבחן — אחזור אליכם ואגיד לכם בדיוק מה צריך להשתנות כדי שזה יעבוד.';
-    }
-    document.getElementById('testScore').textContent = score + '% התאמה';
-    document.getElementById('testVerdictTitle').textContent = title;
-    document.getElementById('testVerdict').textContent = verdict;
-    document.getElementById('testResult').classList.add('show');
-
-    var subject = 'מבחן התאמה לליווי NLP — ' + name + ' (' + score + '% התאמה)';
-    var body = [
-      'אושר, מילאתי את מבחן ההתאמה.',
-      '',
-      'שם: ' + name,
-      'חזרה אליי: ' + contact,
-      'איפה אני היום: ' + status.value,
-      'מה הכי עוצר אותי: ' + block.value,
-      'שעות בשבוע שאשקיע: ' + hours.value,
-      'מוכנות לשמוע אמת קשה ולעבוד בלי חשק: ' + ready.value + ' מתוך 5',
-      'מטרה ל-90 יום: ' + (goal || 'לא צוין'),
-      'ציון התאמה: ' + score + '%'
-    ].join('\n');
-    lastAnswersText = subject + '\n\n' + body;
-
-    /* Fallbacks are real links the visitor taps directly — a synthetic
-       click on a mailto is exactly what in-app browsers swallow. */
-    document.getElementById('fallbackMail').href =
-      'mailto:osherhasson997@gmail.com' +
-      '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(body);
-    document.getElementById('fallbackGmail').href =
-      'https://mail.google.com/mail/?view=cm&fs=1' +
-      '&to=' + encodeURIComponent('osherhasson997@gmail.com') +
-      '&su=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(body);
-
-    /* Immediate confirmation: FormSubmit answers slowly (~76-78s), so
-       the visitor sees the test was received right away and the send
-       continues in the background (keepalive lets it finish even if
-       they leave the page). If the background send fails, it retries
-       once; only if both attempts fail do the fallback links appear. */
-    fallbackActions.classList.remove('show');
-    testSubmit.disabled = true;
-    testSubmit.textContent = 'המבחן נשלח ✓';
-    testStatus.className = 'test-status show ok';
-    testStatus.textContent = 'המבחן התקבל ✓ אושר יחזור אליכם אישית.';
-    document.getElementById('testResult').scrollIntoView({behavior:'smooth', block:'center'});
-
-    function notSent(){
-      testStatus.className = 'test-status show warn';
-      testStatus.textContent = 'רגע — המבחן עוד לא נשלח. השליחה האוטומטית לא עברה, אז שלחו אותו באחת הדרכים כאן למטה, אחרת הוא לא מגיע לאושר.';
-      fallbackActions.classList.add('show');
-      testSubmit.disabled = false;
-      testSubmit.textContent = 'ניסיון שליחה נוסף';
-    }
-
-    var payload = JSON.stringify({
-      _subject: subject,
-      _template: 'table',
-      _captcha: 'false',
-      'שם': name,
-      'חזרה אליי': contact,
-      'איפה אני היום': status.value,
-      'מה הכי עוצר אותי': block.value,
-      'שעות בשבוע שאשקיע': hours.value,
-      'מוכנות (מתוך 5)': ready.value,
-      'מטרה ל-90 יום': goal || 'לא צוין',
-      'ציון התאמה': score + '%'
-    });
-    function attempt(left){
-      var controller = ('AbortController' in window) ? new AbortController() : null;
-      /* FormSubmit's AJAX endpoint is slow to answer — a verified test
-         submission took over a minute to confirm — so wait up to two
-         minutes before giving up. The activated endpoint is the email
-         one below: the random-string alias FormSubmit issued for this
-         form answers AJAX posts with a server error, while this
-         address confirms success. AJAX posts also need the reCAPTCHA
-         check turned off explicitly. */
-      var timer = controller ? setTimeout(function(){ controller.abort(); }, 120000) : null;
-      fetch('https://formsubmit.co/ajax/osherhasson997@gmail.com', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        signal: controller ? controller.signal : undefined,
-        keepalive: true,
-        body: payload
-      }).then(function(res){
-        if (timer) clearTimeout(timer);
-        if (!res.ok) throw new Error('send failed');
-        return res.json();
-      }).then(function(data){
-        if (data && (data.success === true || data.success === 'true')) return;
-        if (left > 0) attempt(left - 1); else notSent();
-      }).catch(function(){
-        if (timer) clearTimeout(timer);
-        if (left > 0) attempt(left - 1); else notSent();
-      });
-    }
-    attempt(1);
-  });
-</script>
-<!-- PWA: התקנה כאפליקציה -->
-<style>
-  #pwa-install{position:fixed;z-index:80;inset-inline-start:50%;transform:translateX(50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:8px;background:#111110;color:#f4f3ef;border:1px solid #c9a876;border-radius:999px;padding:12px 22px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px rgba(17,17,16,.28)}
-  #pwa-install.show{display:inline-flex}
-  @media (min-width:761px){#pwa-install{bottom:24px}}
-</style>
-<button id="pwa-install" type="button" aria-label="התקן אפליקציה">התקן אפליקציה</button>
-<script>
+<script>var reduceMotion = window.matchMedia &&
+window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* rotating opening line: the inline script by the headline already
+picked this visit's line; from there it cycles to the next line
+automatically every 5 seconds, and the button jumps ahead */
 (function(){
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function(){
-      navigator.serviceWorker.register('sw.js').catch(function(){});
-    });
-  }
-  var deferred = null;
-  var btn = document.getElementById('pwa-install');
-  window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault();
-    deferred = e;
-    if (btn) btn.classList.add('show');
-  });
-  if (btn) btn.addEventListener('click', function(){
-    if (!deferred) return;
-    btn.classList.remove('show');
-    deferred.prompt();
-    deferred.userChoice.then(function(){ deferred = null; });
-  });
-  window.addEventListener('appinstalled', function(){
-    deferred = null;
-    if (btn) btn.classList.remove('show');
-  });
+var btn = document.getElementById('heroRefresh');
+var title = document.getElementById('heroTitle');
+if (!title || !window.HERO_LINES) return;
+var timer = null;
+var swapping = false;
+function show(next){
+if (swapping) return;
+swapping = true;
+window.HERO_INDEX = next;
+function apply(){
+document.getElementById('heroLine1').textContent = window.HERO_LINES[next][0];
+document.getElementById('heroLine2').textContent = window.HERO_LINES[next][1];
+title.classList.remove('swap');
+swapping = false;
+}
+if (reduceMotion) { apply(); return; }
+title.classList.add('swap');
+setTimeout(apply, 260);
+}
+function advance(){
+show((window.HERO_INDEX + 1) % window.HERO_LINES.length);
+}
+function start(){
+if (timer) clearInterval(timer);
+timer = setInterval(function(){
+if (!document.hidden) advance();
+}, 5000);
+}
+if (btn) btn.addEventListener('click', function(){
+advance();
+start(); /* a manual jump restarts the 5-second clock */
+});
+start();
 })();
-</script>
+/* price calculator: one dot per week of an 80-year life.
+Lived weeks are erased; the bronze dot is this week. */
+(function(){
+var WEEKS_PER_YEAR = 52, LIFE_YEARS = 80;
+var TOTAL_WEEKS = WEEKS_PER_YEAR * LIFE_YEARS;
+var range = document.getElementById('ageRange');
+var slider = document.getElementById('ageSlider');
+var canvas = document.getElementById('weeksCanvas');
+if (!range || !canvas) return;
+var ctx = canvas.getContext('2d');
+var displayLived = 0;   /* dots erased so far, animated */
+var rafId = null;
+function fmt(n){ return n.toLocaleString('he-IL'); }
+function draw(){
+var width = canvas.clientWidth;
+if (!width) return;
+var cols = width >= 640 ? 104 : 52;
+var rows = Math.ceil(TOTAL_WEEKS / cols);
+var spacing = width / cols;
+var height = rows * spacing;
+var dpr = window.devicePixelRatio || 1;
+canvas.style.height = height + 'px';
+canvas.width = Math.round(width * dpr);
+canvas.height = Math.round(height * dpr);
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ctx.clearRect(0, 0, width, height);
+var erased = Math.floor(displayLived);
+var r = Math.max(1.5, spacing * 0.31);
+for (var i = 0; i < TOTAL_WEEKS; i++) {
+var x = (i % cols) * spacing + spacing / 2;
+var y = Math.floor(i / cols) * spacing + spacing / 2;
+ctx.beginPath();
+if (i < erased) {
+ctx.fillStyle = '#d8d5cb';
+ctx.arc(x, y, r, 0, Math.PI * 2);
+} else if (i === erased) {
+ctx.fillStyle = '#97784a';
+ctx.arc(x, y, r * 1.45, 0, Math.PI * 2);
+} else {
+ctx.fillStyle = '#141412';
+ctx.arc(x, y, r, 0, Math.PI * 2);
+}
+ctx.fill();
+}
+}
+function animateTo(target, duration){
+if (rafId) cancelAnimationFrame(rafId);
+if (reduceMotion || !duration) {
+displayLived = target; draw(); return;
+}
+var from = displayLived;
+var start = null;
+function step(ts){
+if (!start) start = ts;
+var t = Math.min(1, (ts - start) / duration);
+var eased = 1 - Math.pow(1 - t, 3);
+displayLived = from + (target - from) * eased;
+draw();
+if (t < 1) rafId = requestAnimationFrame(step);
+else rafId = null;
+}
+rafId = requestAnimationFrame(step);
+}
+function verdict(age){
+if (age < 35) return 'זה נשמע הרבה — עד שמבינים כמה מהר נמחקו אלה שלפניהם.';
+if (age < 50) return 'השעון כבר לא לוחש. הוא צועק. כמה מהשבועות שנשארו עוד תתנו לפחד?';
+if (age < 65) return 'אין זמן לעוד ״אחרי החגים״. כל שבוע שנשאר הוא החלטה.';
+return 'זה הזמן שנשאר. לא מחר, לא ביום ראשון — עכשיו.';
+}
+function update(duration){
+var age = parseInt(range.value, 10);
+var lived = age * WEEKS_PER_YEAR;
+var left = TOTAL_WEEKS - lived;
+document.getElementById('ageValue').textContent = age;
+document.getElementById('weeksLeft').textContent = fmt(left);
+document.getElementById('yearsLeft').textContent = LIFE_YEARS - age;
+document.getElementById('weeksGone').textContent = fmt(lived);
+document.getElementById('percentLeft').textContent =
+Math.round(left / TOTAL_WEEKS * 100) + '%';
+document.getElementById('priceVerdict').textContent = verdict(age);
+canvas.setAttribute('aria-label',
+'מפת שבועות: בגיל ' + age + ' נמחקו ' + fmt(lived) +
+' שבועות ונשארו ' + fmt(left) + ' שבועות עד גיל 80');
+var pct = (age - range.min) / (range.max - range.min) * 100;
+slider.style.setProperty('--fill', pct + '%');
+animateTo(lived, duration);
+}
+range.addEventListener('input', function(){
+update(320);
+});
+var resizeTimer = null;
+window.addEventListener('resize', function(){
+clearTimeout(resizeTimer);
+resizeTimer = setTimeout(draw, 120);
+});
+/* the erased state is correct from the first paint; moving the
+slider animates the dots erasing (or coming back) */
+update(0);
+})();
+/* escape room: pick a door, answer its one question honestly to
+get out. An excuse keeps the door locked; an honest answer opens
+the way to the suitability test. Nothing is stored or sent. */
+(function(){
+var room = document.getElementById('escapeRoom');
+if (!room) return;
+var doors = Array.prototype.slice.call(room.querySelectorAll('.door'));
+var steps = room.querySelectorAll('#escapeSteps li');
+var stage = document.getElementById('escapeStage');
+var wait = document.getElementById('escapeWait');
+var qBox = document.getElementById('escapeQuestion');
+var qTag = document.getElementById('escapeDoorTag');
+var qTitle = document.getElementById('escapeQ');
+var optsBox = document.getElementById('escapeOpts');
+var locked = document.getElementById('escapeLocked');
+var exitBox = document.getElementById('escapeExit');
+var exitTag = document.getElementById('escapeExitTag');
+var exitTitle = document.getElementById('escapeExitTitle');
+var truth = document.getElementById('escapeTruth');
+var again = document.getElementById('escapeAgain');
+var busy = false;
+var DOORS = {
+fear: {
+name: 'דלת הפחד',
+question: 'אם הפחד לא היה מנהל אתכם — מה הייתם עושים כבר השבוע?',
+options: [
+{ text: 'לצאת עם הרעיון שלי לאור, גם אם הוא עוד לא מושלם', honest: true },
+{ text: 'לבקש את המחיר שמגיע לי, בלי להתנצל', honest: true },
+{ text: 'לחכות שארגיש מוכן/ה לגמרי', honest: false }
+],
+locked: 'הדלת לא נפתחת עם ״כשאהיה מוכנים״. מוכנות לא מגיעה לפני התנועה — היא מגיעה ממנה. בחרו שוב, בכנות.',
+truth: 'שימו לב: ידעתם את התשובה מיד. הפחד לא הסתיר אותה מכם — הוא רק דחה אותה, שבוע אחרי שבוע.'
+},
+money: {
+name: 'דלת הכסף',
+question: 'מה באמת עוצר אתכם מלהרוויח יותר?',
+options: [
+{ text: 'אני מפחד/ת למכור ולבקש', honest: true },
+{ text: 'לימדו אותי שכסף זה מלוכלך, או שזה לא בשביל אנשים כמוני', honest: true },
+{ text: 'אין כסף בחוץ. לכולם קשה עכשיו', honest: false }
+],
+locked: '״לכולם קשה״ זה משפט ששומר עליכם קטנים. יש אנשים שמרוויחים גם עכשיו. מה באמת עוצר אתכם?',
+truth: 'זו לא בעיית שוק. זו אמונה שהבאתם מהבית — ואמונות אפשר להחליף. בדיוק שם NLP נכנס.'
+},
+judgment: {
+name: 'דלת מה יגידו',
+question: 'של מי הקול בראש שלכם כשאתם עוצרים את עצמכם?',
+options: [
+{ text: 'של ההורים והמשפחה', honest: true },
+{ text: 'של חברים שיצחקו אם אכשל', honest: true },
+{ text: 'אף אחד לא שופט אותי. אני פשוט לא רוצה', honest: false }
+],
+locked: 'אם באמת לא אכפת לכם מה יגידו — למה עוד לא זזתם? בחרו שוב, בלי לייפות.',
+truth: 'האנשים האלה לא יחיו את החיים שלכם ולא ישלמו את המחיר עליהם. אז למה הם אלה שמחליטים?'
+}
+};
+function setStep(index){
+steps.forEach(function(li, i){
+li.classList.toggle('active', i === index);
+li.classList.toggle('done', i < index);
+});
+}
+function scrollToStage(){
+stage.scrollIntoView({
+behavior: reduceMotion ? 'auto' : 'smooth',
+block: 'center'
+});
+}
+function openDoor(doorBtn){
+if (busy) return;
+busy = true;
+var data = DOORS[doorBtn.getAttribute('data-door')];
+doors.forEach(function(d){
+d.disabled = true;
+d.classList.toggle('open', d === doorBtn);
+d.classList.toggle('dim', d !== doorBtn);
+});
+setStep(1);
+wait.hidden = true;
+exitBox.hidden = true;
+qTag.textContent = data.name + ' · שאלה אחת כדי לצאת';
+qTitle.textContent = data.question;
+locked.textContent = '';
+locked.classList.remove('show');
+optsBox.innerHTML = '';
+data.options.forEach(function(opt){
+var btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'escape-opt';
+btn.textContent = opt.text;
+btn.addEventListener('click', function(){
+answer(data, opt, btn);
+});
+optsBox.appendChild(btn);
+});
+/* let the door swing open before the question lands */
+setTimeout(function(){
+qBox.hidden = false;
+busy = false;
+scrollToStage();
+qTitle.focus({ preventScroll: true });
+}, reduceMotion ? 60 : 950);
+}
+function answer(data, opt, btn){
+if (busy || btn.disabled) return;
+if (!opt.honest) {
+btn.disabled = true;
+btn.classList.add('wrong');
+locked.textContent = 'עדיין נעול. ' + data.locked;
+locked.classList.add('show');
+if (!reduceMotion) {
+stage.classList.remove('shake');
+void stage.offsetWidth; /* restart the shake */
+stage.classList.add('shake');
+}
+return;
+}
+busy = true;
+btn.classList.add('chosen');
+optsBox.querySelectorAll('.escape-opt').forEach(function(b){
+b.disabled = true;
+});
+locked.classList.remove('show');
+setTimeout(function(){
+qBox.hidden = true;
+exitTag.textContent = data.name + ' · עניתם בכנות';
+truth.textContent = data.truth;
+exitBox.hidden = false;
+setStep(2);
+busy = false;
+scrollToStage();
+exitTitle.focus({ preventScroll: true });
+}, reduceMotion ? 60 : 650);
+}
+function reset(){
+if (busy) return;
+doors.forEach(function(d){
+d.disabled = false;
+d.classList.remove('open', 'dim');
+});
+qBox.hidden = true;
+exitBox.hidden = true;
+wait.hidden = false;
+setStep(0);
+document.getElementById('escapeDoors').scrollIntoView({
+behavior: reduceMotion ? 'auto' : 'smooth',
+block: 'center'
+});
+}
+doors.forEach(function(d){
+d.addEventListener('click', function(){ openDoor(d); });
+});
+again.addEventListener('click', reset);
+})();
+var chips = document.querySelectorAll('#chips .chip');
+var preview = document.getElementById('preview');
+var copied = document.getElementById('copied');
+function setMessage(chip){
+chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+chip.setAttribute('aria-pressed','true');
+preview.textContent = chip.getAttribute('data-msg');
+copied.classList.remove('show');
+}
+chips.forEach(function(chip){
+chip.addEventListener('click', function(){ setMessage(chip); });
+});
+setMessage(chips[0]);
+document.getElementById('copyBtn').addEventListener('click', function(){
+var text = preview.textContent;
+function done(){ copied.classList.add('show'); }
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+} else { fallback(); }
+function fallback(){
+var ta = document.createElement('textarea');
+ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+document.body.appendChild(ta); ta.select();
+try { document.execCommand('copy'); done(); } catch(e) {}
+document.body.removeChild(ta);
+}
+});
+/* suitability test -> delivered straight to Osher's inbox.
+A mailto alone loses leads: inside the Facebook app's browser it often
+opens nothing, and visitors think they sent when they did not. So the
+form posts to a form-to-email endpoint and only claims success when
+the endpoint confirms; otherwise it says plainly that nothing was
+sent yet and offers direct mail / Gmail / copy fallbacks. */
+var testForm = document.getElementById('testForm');
+var testSubmit = document.getElementById('testSubmit');
+var testStatus = document.getElementById('testStatus');
+var fallbackActions = document.getElementById('fallbackActions');
+var lastAnswersText = '';
+function picked(name){
+var el = testForm.querySelector('input[name="' + name + '"]:checked');
+return el || null;
+}
+function copyText(text, done){
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+} else { fallback(); }
+function fallback(){
+var ta = document.createElement('textarea');
+ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+document.body.appendChild(ta); ta.select();
+try { document.execCommand('copy'); done(); } catch(e) {}
+document.body.removeChild(ta);
+}
+}
+document.getElementById('fallbackCopy').addEventListener('click', function(){
+var btn = this;
+copyText(lastAnswersText, function(){
+btn.textContent = 'הועתק ✓ שלחו לאושר במסנג׳ר';
+});
+});
+testForm.addEventListener('submit', function(e){
+e.preventDefault();
+var nameEl = document.getElementById('tName');
+var contactEl = document.getElementById('tContact');
+var name = nameEl.value.trim();
+var contact = contactEl.value.trim();
+var goal = document.getElementById('tGoal').value.trim();
+var status = picked('status'), block = picked('block'),
+hours = picked('hours'), ready = picked('ready');
+var error = document.getElementById('testError');
+testForm.querySelectorAll('.field.invalid').forEach(function(f){
+f.classList.remove('invalid');
+});
+var missing = [];
+if (!name) missing.push(nameEl);
+if (!contact) missing.push(contactEl);
+[['status', status], ['block', block], ['hours', hours], ['ready', ready]]
+.forEach(function(pair){
+if (!pair[1]) {
+missing.push(testForm.querySelector('input[name="' + pair[0] + '"]'));
+}
+});
+if (missing.length) {
+error.classList.add('show');
+missing.forEach(function(el){
+var field = el.closest('.field');
+if (field) field.classList.add('invalid');
+});
+var firstField = missing[0].closest('.field') || missing[0];
+firstField.scrollIntoView({behavior:'smooth', block:'center'});
+if (missing[0] === nameEl || missing[0] === contactEl) missing[0].focus();
+return;
+}
+error.classList.remove('show');
+var points = parseInt(hours.getAttribute('data-points'), 10) +
+parseInt(ready.getAttribute('data-points'), 10);
+var score = Math.round(points / 9 * 100);
+var title, verdict;
+if (score >= 75) {
+title = 'אתם מוכנים. עכשיו רק לזוז.';
+verdict = 'המוכנות והזמן שאתם מוכנים להשקיע אומרים דבר אחד: נמאס לכם באמת. זה בדיוק החומר שממנו בונים שינוי. שלחו את המבחן — ונתחיל לעבוד.';
+} else if (score >= 45) {
+title = 'יש בסיס. עכשיו צריך החלטה.';
+verdict = 'אתם באמצע: רוצים, אבל עוד מחזיקים בבלם. בליווי נזהה בדיוק מה מחזיק אתכם שם — ונשחרר אותו. שלחו את המבחן ונדבר בכנות.';
+} else {
+title = 'עוד לא. וזה בסדר להגיד את זה.';
+verdict = 'כרגע המוכנות או הזמן לא שם, וליווי בלי מחויבות הוא בזבוז כסף. שלחו בכל זאת את המבחן — אחזור אליכם ואגיד לכם בדיוק מה צריך להשתנות כדי שזה יעבוד.';
+}
+document.getElementById('testScore').textContent = score + '% התאמה';
+document.getElementById('testVerdictTitle').textContent = title;
+document.getElementById('testVerdict').textContent = verdict;
+document.getElementById('testResult').classList.add('show');
+var subject = 'מבחן התאמה לליווי NLP — ' + name + ' (' + score + '% התאמה)';
+var body = [
+'אושר, מילאתי את מבחן ההתאמה.',
+'',
+'שם: ' + name,
+'חזרה אליי: ' + contact,
+'איפה אני היום: ' + status.value,
+'מה הכי עוצר אותי: ' + block.value,
+'שעות בשבוע שאשקיע: ' + hours.value,
+'מוכנות לשמוע אמת קשה ולעבוד בלי חשק: ' + ready.value + ' מתוך 5',
+'מטרה ל-90 יום: ' + (goal || 'לא צוין'),
+'ציון התאמה: ' + score + '%'
+].join('\n');
+lastAnswersText = subject + '\n\n' + body;
+/* Fallbacks are real links the visitor taps directly — a synthetic
+click on a mailto is exactly what in-app browsers swallow. */
+document.getElementById('fallbackMail').href =
+'mailto:osherhasson997@gmail.com' +
+'?subject=' + encodeURIComponent(subject) +
+'&body=' + encodeURIComponent(body);
+document.getElementById('fallbackGmail').href =
+'https://mail.google.com/mail/?view=cm&fs=1' +
+'&to=' + encodeURIComponent('osherhasson997@gmail.com') +
+'&su=' + encodeURIComponent(subject) +
+'&body=' + encodeURIComponent(body);
+/* Immediate confirmation: FormSubmit answers slowly (~76-78s), so
+the visitor sees the test was received right away and the send
+continues in the background (keepalive lets it finish even if
+they leave the page). If the background send fails, it retries
+once; only if both attempts fail do the fallback links appear. */
+fallbackActions.classList.remove('show');
+testSubmit.disabled = true;
+testSubmit.textContent = 'המבחן נשלח ✓';
+testStatus.className = 'test-status show ok';
+testStatus.textContent = 'המבחן התקבל ✓ אושר יחזור אליכם אישית.';
+document.getElementById('testResult').scrollIntoView({behavior:'smooth', block:'center'});
+function notSent(){
+testStatus.className = 'test-status show warn';
+testStatus.textContent = 'רגע — המבחן עוד לא נשלח. השליחה האוטומטית לא עברה, אז שלחו אותו באחת הדרכים כאן למטה, אחרת הוא לא מגיע לאושר.';
+fallbackActions.classList.add('show');
+testSubmit.disabled = false;
+testSubmit.textContent = 'ניסיון שליחה נוסף';
+}
+var payload = JSON.stringify({
+_subject: subject,
+_template: 'table',
+_captcha: 'false',
+'שם': name,
+'חזרה אליי': contact,
+'איפה אני היום': status.value,
+'מה הכי עוצר אותי': block.value,
+'שעות בשבוע שאשקיע': hours.value,
+'מוכנות (מתוך 5)': ready.value,
+'מטרה ל-90 יום': goal || 'לא צוין',
+'ציון התאמה': score + '%'
+});
+function attempt(left){
+var controller = ('AbortController' in window) ? new AbortController() : null;
+/* FormSubmit's AJAX endpoint is slow to answer — a verified test
+submission took over a minute to confirm — so wait up to two
+minutes before giving up. The activated endpoint is the email
+one below: the random-string alias FormSubmit issued for this
+form answers AJAX posts with a server error, while this
+address confirms success. AJAX posts also need the reCAPTCHA
+check turned off explicitly. */
+var timer = controller ? setTimeout(function(){ controller.abort(); }, 120000) : null;
+fetch('https://formsubmit.co/ajax/osherhasson997@gmail.com', {
+method: 'POST',
+headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+signal: controller ? controller.signal : undefined,
+keepalive: true,
+body: payload
+}).then(function(res){
+if (timer) clearTimeout(timer);
+if (!res.ok) throw new Error('send failed');
+return res.json();
+}).then(function(data){
+if (data && (data.success === true || data.success === 'true')) return;
+if (left > 0) attempt(left - 1); else notSent();
+}).catch(function(){
+if (timer) clearTimeout(timer);
+if (left > 0) attempt(left - 1); else notSent();
+});
+}
+attempt(1);
+});</script>
+<!-- PWA: התקנה כאפליקציה -->
+<style>#pwa-install{position:fixed;z-index:80;inset-inline-start:50%;transform:translateX(50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:8px;background:#111110;color:#f4f3ef;border:1px solid #c9a876;border-radius:999px;padding:12px 22px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px rgba(17,17,16,.28)}#pwa-install.show{display:inline-flex}@media (min-width:761px){#pwa-install{bottom:24px}}</style>
+<button id="pwa-install" type="button" aria-label="התקן אפליקציה">התקן אפליקציה</button>
+<script>(function(){
+if ('serviceWorker' in navigator) {
+window.addEventListener('load', function(){
+navigator.serviceWorker.register('sw.js').catch(function(){});
+});
+}
+var deferred = null;
+var btn = document.getElementById('pwa-install');
+window.addEventListener('beforeinstallprompt', function(e){
+e.preventDefault();
+deferred = e;
+if (btn) btn.classList.add('show');
+});
+if (btn) btn.addEventListener('click', function(){
+if (!deferred) return;
+btn.classList.remove('show');
+deferred.prompt();
+deferred.userChoice.then(function(){ deferred = null; });
+});
+window.addEventListener('appinstalled', function(){
+deferred = null;
+if (btn) btn.classList.remove('show');
+});
+})();</script>
 
 <!-- אישור קבצי עוגיות -->
-<style>
-#cookie-banner{position:fixed;z-index:100;bottom:20px;inset-inline:20px;max-width:580px;margin:0 auto;background:#fdfdfc;color:#141412;border:1px solid #e5e3dc;border-top:3px solid #97784a;box-shadow:0 24px 70px rgba(17,17,16,.28);padding:26px 28px 22px;display:none;font-family:Heebo,sans-serif;transform:translateY(24px);opacity:0;transition:transform .45s cubic-bezier(.22,.9,.28,1),opacity .45s}
-#cookie-banner.show{display:block;transform:translateY(0);opacity:1}
-#cookie-banner .cookie-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-#cookie-banner .cookie-icon{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#111110;display:flex;align-items:center;justify-content:center}
-#cookie-banner .cookie-icon svg{width:26px;height:26px}
-#cookie-banner h2{margin:0;font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.45rem;line-height:1.2;color:#141412}
-#cookie-banner p{margin:0 0 6px;font-size:.98rem;font-weight:300;line-height:1.7;color:#3d3d38}
-#cookie-details{display:none;margin:10px 0 4px;padding:14px 16px;background:#f7f7f4;border:1px solid #e5e3dc;font-size:.9rem;line-height:1.7;color:#3d3d38}
-#cookie-details.open{display:block}
-#cookie-details strong{color:#141412;font-weight:500}
-#cookie-banner .cookie-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-#cookie-banner button{font:inherit;cursor:pointer;transition:.25s}
-#cookie-accept{background:#111110;color:#f4f3ef;border:1px solid #111110;font-size:1rem;letter-spacing:.06em;padding:13px 38px}
-#cookie-accept:hover{background:#97784a;border-color:#97784a;color:#111110}
-#cookie-decline{background:transparent;color:#3d3d38;border:1px solid #c9c6bb;font-size:.95rem;padding:12px 26px}
-#cookie-decline:hover{border-color:#141412;color:#141412}
-#cookie-more{background:none;border:0;color:#7d6238;font-size:.92rem;padding:8px 4px;border-bottom:1px solid #c9a876;margin-inline-start:auto}
-#cookie-more:hover{color:#141412}
-@media(max-width:640px){#cookie-banner{bottom:12px;inset-inline:12px;padding:22px 20px 18px}#cookie-accept{flex:1}#cookie-more{margin-inline-start:0}}
-</style>
+<style>#cookie-banner{position:fixed;z-index:100;bottom:20px;inset-inline:20px;max-width:580px;margin:0 auto;background:#fdfdfc;color:#141412;border:1px solid #e5e3dc;border-top:3px solid #97784a;box-shadow:0 24px 70px rgba(17,17,16,.28);padding:26px 28px 22px;display:none;font-family:Heebo,sans-serif;transform:translateY(24px);opacity:0;transition:transform .45s cubic-bezier(.22,.9,.28,1),opacity .45s}#cookie-banner.show{display:block;transform:translateY(0);opacity:1}#cookie-banner .cookie-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}#cookie-banner .cookie-icon{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#111110;display:flex;align-items:center;justify-content:center}#cookie-banner .cookie-icon svg{width:26px;height:26px}#cookie-banner h2{margin:0;font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.45rem;line-height:1.2;color:#141412}#cookie-banner p{margin:0 0 6px;font-size:.98rem;font-weight:300;line-height:1.7;color:#3d3d38}#cookie-details{display:none;margin:10px 0 4px;padding:14px 16px;background:#f7f7f4;border:1px solid #e5e3dc;font-size:.9rem;line-height:1.7;color:#3d3d38}#cookie-details.open{display:block}#cookie-details strong{color:#141412;font-weight:500}#cookie-banner .cookie-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}#cookie-banner button{font:inherit;cursor:pointer;transition:.25s}#cookie-accept{background:#111110;color:#f4f3ef;border:1px solid #111110;font-size:1rem;letter-spacing:.06em;padding:13px 38px}#cookie-accept:hover{background:#97784a;border-color:#97784a;color:#111110}#cookie-decline{background:transparent;color:#3d3d38;border:1px solid #c9c6bb;font-size:.95rem;padding:12px 26px}#cookie-decline:hover{border-color:#141412;color:#141412}#cookie-more{background:none;border:0;color:#7d6238;font-size:.92rem;padding:8px 4px;border-bottom:1px solid #c9a876;margin-inline-start:auto}#cookie-more:hover{color:#141412}@media(max-width:640px){#cookie-banner{bottom:12px;inset-inline:12px;padding:22px 20px 18px}#cookie-accept{flex:1}#cookie-more{margin-inline-start:0}}</style>
 <div id="cookie-banner" role="dialog" aria-modal="false" aria-label="אישור קבצי עוגיות">
   <div class="cookie-top">
     <span class="cookie-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21.2 12.4A9.2 9.2 0 1 1 11.6 2.8a3.6 3.6 0 0 0 3.4 4.6 3.4 3.4 0 0 0 3 3.2c1.7.2 3.2.8 3.2 1.8Z" stroke="#c9a876" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.6" cy="9.4" r="1.15" fill="#c9a876"/><circle cx="13.8" cy="14.6" r="1.15" fill="#c9a876"/><circle cx="8.2" cy="15.8" r="1.15" fill="#c9a876"/><circle cx="15.6" cy="9.8" r=".9" fill="#c9a876"/></svg></span>
@@ -2449,106 +1511,70 @@
     <button id="cookie-more" type="button" aria-expanded="false">פרטים נוספים</button>
   </div>
 </div>
-<script>
-(function(){
-  var KEY='osher-cookie-consent';
-  var banner=document.getElementById('cookie-banner');
-  try{ if(!localStorage.getItem(KEY) && banner) setTimeout(function(){banner.classList.add('show');},600); }catch(e){ if(banner) banner.classList.add('show'); }
-  function choose(v){ try{ localStorage.setItem(KEY,v); }catch(e){} if(banner) banner.classList.remove('show'); }
-  var a=document.getElementById('cookie-accept'), d=document.getElementById('cookie-decline'), m=document.getElementById('cookie-more'), det=document.getElementById('cookie-details');
-  if(a) a.addEventListener('click',function(){choose('accepted');});
-  if(d) d.addEventListener('click',function(){choose('declined');});
-  if(m&&det) m.addEventListener('click',function(){ var open=det.classList.toggle('open'); m.setAttribute('aria-expanded',open?'true':'false'); m.textContent=open?'סגירת פרטים':'פרטים נוספים'; });
-})();
-</script>
+<script>(function(){
+var KEY='osher-cookie-consent';
+var banner=document.getElementById('cookie-banner');
+try{ if(!localStorage.getItem(KEY) && banner) setTimeout(function(){banner.classList.add('show');},600); }catch(e){ if(banner) banner.classList.add('show'); }
+function choose(v){ try{ localStorage.setItem(KEY,v); }catch(e){} if(banner) banner.classList.remove('show'); }
+var a=document.getElementById('cookie-accept'), d=document.getElementById('cookie-decline'), m=document.getElementById('cookie-more'), det=document.getElementById('cookie-details');
+if(a) a.addEventListener('click',function(){choose('accepted');});
+if(d) d.addEventListener('click',function(){choose('declined');});
+if(m&&det) m.addEventListener('click',function(){ var open=det.classList.toggle('open'); m.setAttribute('aria-expanded',open?'true':'false'); m.textContent=open?'סגירת פרטים':'פרטים נוספים'; });
+})();</script>
 
 
 <!-- מדידת מבקרים פרטית, רק אחרי אישור עוגיות -->
-<script>
-(function(){
-  try{
-    var q=new URLSearchParams(location.search);
-    if(q.has('no-count')||q.has('nocount')){
-      var v=q.get('no-count'); if(v===null) v=q.get('nocount');
-      try{ if(v==='0') localStorage.removeItem('osher_no_count'); else localStorage.setItem('osher_no_count','1'); }catch(e){}
-      q.delete('no-count'); q.delete('nocount');
-      var qs=q.toString();
-      try{ history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash); }catch(e){}
-    }
-    if(localStorage.getItem('osher_no_count')==='1') return;
-  }catch(e){}
-  var NS='osherhasson_buda_2026_v2';
-  function pageKey(){
-    var p=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
-    return NS+'_'+p.replace(/[^a-z0-9_-]/gi,'_');
-  }
-  function hit(key){
-    var sk='counted_'+key;
-    try{ if(sessionStorage.getItem(sk)) return; sessionStorage.setItem(sk,'1'); }catch(e){}
-    fetch('https://countapi.mileshilliard.com/api/v1/hit/'+key).catch(function(){
-      fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+key).catch(function(){});
-    });
-  }
-  function sourceKey(){
-    var ref='';
-    try{ ref=document.referrer||''; }catch(e){}
-    if(!ref) return NS+'_src_direct';
-    var host='';
-    try{ host=new URL(ref).hostname.toLowerCase(); }catch(e){ return NS+'_src_other'; }
-    if(host===location.hostname.toLowerCase()) return null;
-    if(/(^|\.)google\./.test(host)) return NS+'_src_google';
-    if(host==='facebook.com'||host==='l.facebook.com'||host==='m.facebook.com'||/(^|\.)facebook\.com$/.test(host)) return NS+'_src_facebook';
-    if(/(^|\.)instagram\.com$/.test(host)) return NS+'_src_instagram';
-    if(/(^|\.)whatsapp\.com$/.test(host)) return NS+'_src_whatsapp';
-    if(/(^|\.)threads\.(net|com)$/.test(host)) return NS+'_src_threads';
-    return NS+'_src_other';
-  }
-  function count(){
-    hit(NS+'_total'); hit(pageKey());
-    var sk=sourceKey(); if(sk) hit(sk);
-  }
-  function consent(){ try{return localStorage.getItem('osher-cookie-consent');}catch(e){return null;} }
-  if(consent()==='accepted') count();
-  var a=document.getElementById('cookie-accept');
-  if(a) a.addEventListener('click',function(){ setTimeout(count,50); });
-})();
-</script>
+<script>(function(){
+try{
+var q=new URLSearchParams(location.search);
+if(q.has('no-count')||q.has('nocount')){
+var v=q.get('no-count'); if(v===null) v=q.get('nocount');
+try{ if(v==='0') localStorage.removeItem('osher_no_count'); else localStorage.setItem('osher_no_count','1'); }catch(e){}
+q.delete('no-count'); q.delete('nocount');
+var qs=q.toString();
+try{ history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash); }catch(e){}
+}
+if(localStorage.getItem('osher_no_count')==='1') return;
+}catch(e){}
+var NS='osherhasson_buda_2026_v2';
+function pageKey(){
+var p=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
+return NS+'_'+p.replace(/[^a-z0-9_-]/gi,'_');
+}
+function hit(key){
+var sk='counted_'+key;
+try{ if(sessionStorage.getItem(sk)) return; sessionStorage.setItem(sk,'1'); }catch(e){}
+fetch('https://countapi.mileshilliard.com/api/v1/hit/'+key).catch(function(){
+fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+key).catch(function(){});
+});
+}
+function sourceKey(){
+var ref='';
+try{ ref=document.referrer||''; }catch(e){}
+if(!ref) return NS+'_src_direct';
+var host='';
+try{ host=new URL(ref).hostname.toLowerCase(); }catch(e){ return NS+'_src_other'; }
+if(host===location.hostname.toLowerCase()) return null;
+if(/(^|\.)google\./.test(host)) return NS+'_src_google';
+if(host==='facebook.com'||host==='l.facebook.com'||host==='m.facebook.com'||/(^|\.)facebook\.com$/.test(host)) return NS+'_src_facebook';
+if(/(^|\.)instagram\.com$/.test(host)) return NS+'_src_instagram';
+if(/(^|\.)whatsapp\.com$/.test(host)) return NS+'_src_whatsapp';
+if(/(^|\.)threads\.(net|com)$/.test(host)) return NS+'_src_threads';
+return NS+'_src_other';
+}
+function count(){
+hit(NS+'_total'); hit(pageKey());
+var sk=sourceKey(); if(sk) hit(sk);
+}
+function consent(){ try{return localStorage.getItem('osher-cookie-consent');}catch(e){return null;} }
+if(consent()==='accepted') count();
+var a=document.getElementById('cookie-accept');
+if(a) a.addEventListener('click',function(){ setTimeout(count,50); });
+})();</script>
 
 
 <!-- תפריט המבורגר -->
-<style>
-.topnav{display:none !important}
-header{position:sticky;top:0;z-index:60;background:rgba(253,253,252,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-#burger-btn{margin-inline-start:auto;flex:0 0 auto;width:52px;height:52px;background:transparent;border:none;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;-webkit-tap-highlight-color:transparent}
-#burger-btn span{display:block;width:26px;height:2px;background:#111110;border-radius:2px;transition:transform .3s,opacity .3s,background .25s}
-#burger-btn:hover span,#burger-btn:focus-visible span{background:#97784a}
-#burger-btn:focus-visible{outline:2px solid #97784a;outline-offset:2px}
-#burger-btn.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
-#burger-btn.open span:nth-child(2){opacity:0}
-#burger-btn.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-#menu-overlay{position:fixed;inset:0;background:rgba(17,17,16,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:110}
-#menu-overlay.show{opacity:1;pointer-events:auto}
-#side-menu{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(360px,88vw);background:#111110;color:#f4f3ef;z-index:120;transform:translateX(-105%);transition:transform .45s cubic-bezier(.22,.9,.28,1);display:flex;flex-direction:column;box-shadow:24px 0 60px rgba(17,17,16,.35);font-family:Heebo,sans-serif;overflow-y:auto}
-#side-menu.show{transform:translateX(0)}
-#side-menu .menu-head{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-bottom:1px solid rgba(201,168,118,.35)}
-#side-menu .menu-head .m-name{font-family:"Frank Ruhl Libre",serif;font-size:1.25rem;line-height:1.2}
-#side-menu .menu-head .m-desc{font-size:.72rem;letter-spacing:.18em;color:#c9a876;margin-top:2px}
-#menu-close{background:none;border:1px solid rgba(244,243,239,.4);color:#f4f3ef;width:42px;height:42px;font-size:1.15rem;cursor:pointer;line-height:1;transition:.25s}
-#menu-close:hover{border-color:#c9a876;color:#c9a876}
-#side-menu nav{padding:14px 0}
-#side-menu .menu-label{padding:18px 26px 6px;font-size:.72rem;letter-spacing:.24em;color:#c9a876}
-#side-menu nav a{display:flex;align-items:center;justify-content:space-between;padding:14px 26px;color:#f4f3ef;text-decoration:none;font-size:1.08rem;font-weight:300;border-inline-start:3px solid transparent;transition:.2s}
-#side-menu nav a::after{content:"←";color:#c9a876;opacity:0;transition:.2s;font-size:.95rem}
-#side-menu nav a:hover{background:rgba(201,168,118,.12);border-inline-start-color:#c9a876;padding-inline-start:32px}
-#side-menu nav a:hover::after{opacity:1}
-#side-menu .menu-foot{margin-top:auto;padding:22px 26px 30px;border-top:1px solid rgba(201,168,118,.35);display:flex;flex-direction:column;gap:12px}
-#side-menu .menu-foot a{display:block;text-align:center;text-decoration:none;padding:14px 20px;letter-spacing:.06em;font-size:.98rem;transition:.25s}
-#side-menu .menu-wa{background:#c9a876;color:#111110}
-#side-menu .menu-wa:hover{background:#f4f3ef}
-#side-menu .menu-msgr{border:1px solid rgba(244,243,239,.5);color:#f4f3ef}
-#side-menu .menu-msgr:hover{border-color:#c9a876;color:#c9a876}
-body.menu-open{overflow:hidden}
-</style>
+<style>.topnav{display:none!important}header{position:sticky;top:0;z-index:60;background:rgba(253,253,252,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}#burger-btn{margin-inline-start:auto;flex:0 0 auto;width:52px;height:52px;background:transparent;border:none;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;-webkit-tap-highlight-color:transparent}#burger-btn span{display:block;width:26px;height:2px;background:#111110;border-radius:2px;transition:transform .3s,opacity .3s,background .25s}#burger-btn:hover span,#burger-btn:focus-visible span{background:#97784a}#burger-btn:focus-visible{outline:2px solid #97784a;outline-offset:2px}#burger-btn.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}#burger-btn.open span:nth-child(2){opacity:0}#burger-btn.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}#menu-overlay{position:fixed;inset:0;background:rgba(17,17,16,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:110}#menu-overlay.show{opacity:1;pointer-events:auto}#side-menu{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(360px,88vw);background:#111110;color:#f4f3ef;z-index:120;transform:translateX(-105%);transition:transform .45s cubic-bezier(.22,.9,.28,1);display:flex;flex-direction:column;box-shadow:24px 0 60px rgba(17,17,16,.35);font-family:Heebo,sans-serif;overflow-y:auto}#side-menu.show{transform:translateX(0)}#side-menu .menu-head{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-bottom:1px solid rgba(201,168,118,.35)}#side-menu .menu-head .m-name{font-family:"Frank Ruhl Libre",serif;font-size:1.25rem;line-height:1.2}#side-menu .menu-head .m-desc{font-size:.72rem;letter-spacing:.18em;color:#c9a876;margin-top:2px}#menu-close{background:none;border:1px solid rgba(244,243,239,.4);color:#f4f3ef;width:42px;height:42px;font-size:1.15rem;cursor:pointer;line-height:1;transition:.25s}#menu-close:hover{border-color:#c9a876;color:#c9a876}#side-menu nav{padding:14px 0}#side-menu .menu-label{padding:18px 26px 6px;font-size:.72rem;letter-spacing:.24em;color:#c9a876}#side-menu nav a{display:flex;align-items:center;justify-content:space-between;padding:14px 26px;color:#f4f3ef;text-decoration:none;font-size:1.08rem;font-weight:300;border-inline-start:3px solid transparent;transition:.2s}#side-menu nav a::after{content:"←";color:#c9a876;opacity:0;transition:.2s;font-size:.95rem}#side-menu nav a:hover{background:rgba(201,168,118,.12);border-inline-start-color:#c9a876;padding-inline-start:32px}#side-menu nav a:hover::after{opacity:1}#side-menu .menu-foot{margin-top:auto;padding:22px 26px 30px;border-top:1px solid rgba(201,168,118,.35);display:flex;flex-direction:column;gap:12px}#side-menu .menu-foot a{display:block;text-align:center;text-decoration:none;padding:14px 20px;letter-spacing:.06em;font-size:.98rem;transition:.25s}#side-menu .menu-wa{background:#c9a876;color:#111110}#side-menu .menu-wa:hover{background:#f4f3ef}#side-menu .menu-msgr{border:1px solid rgba(244,243,239,.5);color:#f4f3ef}#side-menu .menu-msgr:hover{border-color:#c9a876;color:#c9a876}body.menu-open{overflow:hidden}</style>
 <div id="menu-overlay"></div>
 <aside id="side-menu" aria-label="תפריט ראשי" aria-hidden="true">
   <div class="menu-head">
@@ -2588,72 +1614,45 @@ body.menu-open{overflow:hidden}
     <a class="menu-msgr" href="https://m.me/100005741611505" target="_blank" rel="noopener">דברו איתי במסנג׳ר</a>
   </div>
 </aside>
-<script>
-(function(){
-  var btn=document.getElementById('burger-btn'),menu=document.getElementById('side-menu'),
-      ov=document.getElementById('menu-overlay'),close=document.getElementById('menu-close');
-  if(!btn||!menu) return;
-  function set(open){
-    menu.classList.toggle('show',open); ov.classList.toggle('show',open);
-    btn.classList.toggle('open',open); btn.setAttribute('aria-expanded',open?'true':'false');
-    menu.setAttribute('aria-hidden',open?'false':'true');
-    document.body.classList.toggle('menu-open',open);
-  }
-  btn.addEventListener('click',function(){ set(!menu.classList.contains('show')); });
-  if(close) close.addEventListener('click',function(){ set(false); });
-  ov.addEventListener('click',function(){ set(false); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
-  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
-})();
-</script>
+<script>(function(){
+var btn=document.getElementById('burger-btn'),menu=document.getElementById('side-menu'),
+ov=document.getElementById('menu-overlay'),close=document.getElementById('menu-close');
+if(!btn||!menu) return;
+function set(open){
+menu.classList.toggle('show',open); ov.classList.toggle('show',open);
+btn.classList.toggle('open',open); btn.setAttribute('aria-expanded',open?'true':'false');
+menu.setAttribute('aria-hidden',open?'false':'true');
+document.body.classList.toggle('menu-open',open);
+}
+btn.addEventListener('click',function(){ set(!menu.classList.contains('show')); });
+if(close) close.addEventListener('click',function(){ set(false); });
+ov.addEventListener('click',function(){ set(false); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+})();</script>
 
 
 <!-- כפתור וואטסאפ צף -->
-<style>
-#wa-float{position:fixed;z-index:90;inset-inline-end:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(17,17,16,.30);text-decoration:none;transition:bottom .45s cubic-bezier(.22,.9,.28,1),transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
-#wa-float:hover,#wa-float:focus-visible{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 38px rgba(17,17,16,.34);outline:2px solid #97784a;outline-offset:3px}
-#wa-float svg{width:30px;height:30px;fill:currentColor;display:block}
-@media(max-width:760px){#wa-float{inset-inline-end:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:54px;height:54px}#wa-float svg{width:28px;height:28px}}
-</style>
+<style>#wa-float{position:fixed;z-index:90;inset-inline-end:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(17,17,16,.30);text-decoration:none;transition:bottom .45s cubic-bezier(.22,.9,.28,1),transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}#wa-float:hover,#wa-float:focus-visible{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 38px rgba(17,17,16,.34);outline:2px solid #97784a;outline-offset:3px}#wa-float svg{width:30px;height:30px;fill:currentColor;display:block}@media(max-width:760px){#wa-float{inset-inline-end:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:54px;height:54px}#wa-float svg{width:28px;height:28px}}</style>
 <a id="wa-float" href="https://whatsapp.com/channel/0029VbERb2z1iUxbOYqmlR09" target="_blank" rel="noopener" aria-label="לעקוב אחרי ערוץ הוואטסאפ אושר חסון, מאסטר NLP" title="ערוץ הוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28"/></svg></a>
-<script>
-(function(){
-  var btn=document.getElementById('wa-float'),banner=document.getElementById('cookie-banner');
-  if(!btn||!banner)return;
-  function place(){
-    if(banner.classList.contains('show')){
-      btn.style.bottom=(banner.offsetHeight+40)+'px';
-    }else{
-      btn.style.bottom='';
-    }
-  }
-  new MutationObserver(place).observe(banner,{attributes:true,attributeFilter:['class']});
-  window.addEventListener('resize',place);
-  place();setTimeout(place,600);
-})();
-</script>
+<script>(function(){
+var btn=document.getElementById('wa-float'),banner=document.getElementById('cookie-banner');
+if(!btn||!banner)return;
+function place(){
+if(banner.classList.contains('show')){
+btn.style.bottom=(banner.offsetHeight+40)+'px';
+}else{
+btn.style.bottom='';
+}
+}
+new MutationObserver(place).observe(banner,{attributes:true,attributeFilter:['class']});
+window.addEventListener('resize',place);
+place();setTimeout(place,600);
+})();</script>
 
 
 <!-- פופאפ יציאה: מבחן התאמה -->
-<style>
-#exit-popup{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(17,17,16,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s;font-family:Heebo,sans-serif}
-#exit-popup.show{opacity:1;pointer-events:auto}
-#exit-popup .exit-card{position:relative;width:min(520px,100%);background:#fdfdfc;color:#141412;border-top:4px solid #97784a;box-shadow:0 30px 90px rgba(0,0,0,.38);padding:44px 42px 36px;text-align:center;transform:translateY(26px) scale(.98);transition:transform .45s cubic-bezier(.22,.9,.28,1)}
-#exit-popup.show .exit-card{transform:translateY(0) scale(1)}
-#exit-popup .exit-label{font-size:.72rem;letter-spacing:.28em;color:#97784a;margin-bottom:14px}
-#exit-popup h2{margin:0 0 16px;font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:clamp(2rem,7vw,3rem);line-height:1.12}
-#exit-popup p{margin:0 auto 30px;max-width:420px;font-size:1.08rem;font-weight:300;line-height:1.8;color:#3d3d38}
-#exit-popup .exit-actions{display:flex;flex-direction:column;gap:12px}
-#exit-popup .exit-cta{display:block;background:#111110;color:#f4f3ef;text-decoration:none;padding:16px 24px;font-size:1.05rem;letter-spacing:.04em;transition:.25s}
-#exit-popup .exit-cta:hover,#exit-popup .exit-cta:focus-visible{background:#97784a;color:#fff;outline:none}
-#exit-popup .exit-dismiss{background:none;border:1px solid #d8d4ca;color:#55554e;padding:13px 24px;font:inherit;font-size:.98rem;cursor:pointer;transition:.25s}
-#exit-popup .exit-dismiss:hover,#exit-popup .exit-dismiss:focus-visible{border-color:#97784a;color:#141412;outline:none}
-#exit-popup .exit-close{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border:none;background:transparent;color:#55554e;font-size:1.25rem;cursor:pointer;line-height:1}
-#exit-popup .exit-close:hover{color:#97784a}
-body.exit-popup-open{overflow:hidden}
-@media(max-width:640px){#exit-popup{padding:14px}#exit-popup .exit-card{padding:40px 24px 28px}}
-@media(prefers-reduced-motion:reduce){#exit-popup,#exit-popup .exit-card{transition:none}}
-</style>
+<style>#exit-popup{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(17,17,16,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s;font-family:Heebo,sans-serif}#exit-popup.show{opacity:1;pointer-events:auto}#exit-popup .exit-card{position:relative;width:min(520px,100%);background:#fdfdfc;color:#141412;border-top:4px solid #97784a;box-shadow:0 30px 90px rgba(0,0,0,.38);padding:44px 42px 36px;text-align:center;transform:translateY(26px) scale(.98);transition:transform .45s cubic-bezier(.22,.9,.28,1)}#exit-popup.show .exit-card{transform:translateY(0) scale(1)}#exit-popup .exit-label{font-size:.72rem;letter-spacing:.28em;color:#97784a;margin-bottom:14px}#exit-popup h2{margin:0 0 16px;font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:clamp(2rem,7vw,3rem);line-height:1.12}#exit-popup p{margin:0 auto 30px;max-width:420px;font-size:1.08rem;font-weight:300;line-height:1.8;color:#3d3d38}#exit-popup .exit-actions{display:flex;flex-direction:column;gap:12px}#exit-popup .exit-cta{display:block;background:#111110;color:#f4f3ef;text-decoration:none;padding:16px 24px;font-size:1.05rem;letter-spacing:.04em;transition:.25s}#exit-popup .exit-cta:hover,#exit-popup .exit-cta:focus-visible{background:#97784a;color:#fff;outline:none}#exit-popup .exit-dismiss{background:none;border:1px solid #d8d4ca;color:#55554e;padding:13px 24px;font:inherit;font-size:.98rem;cursor:pointer;transition:.25s}#exit-popup .exit-dismiss:hover,#exit-popup .exit-dismiss:focus-visible{border-color:#97784a;color:#141412;outline:none}#exit-popup .exit-close{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border:none;background:transparent;color:#55554e;font-size:1.25rem;cursor:pointer;line-height:1}#exit-popup .exit-close:hover{color:#97784a}body.exit-popup-open{overflow:hidden}@media(max-width:640px){#exit-popup{padding:14px}#exit-popup .exit-card{padding:40px 24px 28px}}@media(prefers-reduced-motion:reduce){#exit-popup,#exit-popup .exit-card{transition:none}}</style>
 <div id="exit-popup" role="dialog" aria-modal="true" aria-labelledby="exit-popup-title" aria-hidden="true">
   <div class="exit-card">
     <button class="exit-close" type="button" aria-label="סגירת החלון">✕</button>
@@ -2666,105 +1665,78 @@ body.exit-popup-open{overflow:hidden}
     </div>
   </div>
 </div>
-<script>
-(function(){
-  var popup=document.getElementById('exit-popup');
-  if(!popup) return;
-  var LAST='osher-exit-popup-last', DONE='osher-test-done', WEEK=7*24*60*60*1000;
-  var started=Date.now(), shown=false, lastFocus=null;
-  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
-  function set(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}
-  function blocked(){
-    if(get(DONE)) return true;
-    var last=parseInt(get(LAST)||'0',10);
-    return !!(last && Date.now()-last<WEEK);
-  }
-  var result=document.getElementById('testResult');
-  if(result){
-    var markDone=function(){ if(result.classList.contains('show')){ set(DONE,Date.now()); close(false); } };
-    new MutationObserver(markDone).observe(result,{attributes:true,attributeFilter:['class']});
-    markDone();
-  }
-  if(blocked()) return;
-  function busy(){
-    var cookie=document.getElementById('cookie-banner');
-    var menu=document.getElementById('side-menu');
-    if(cookie&&cookie.classList.contains('show')) return true;
-    if(menu&&menu.classList.contains('show')) return true;
-    var test=document.getElementById('test');
-    if(test){ var r=test.getBoundingClientRect(); if(r.top<window.innerHeight&&r.bottom>0) return true; }
-    return false;
-  }
-  function show(){
-    if(shown||blocked()||busy()) return false;
-    shown=true; set(LAST,Date.now()); lastFocus=document.activeElement;
-    popup.classList.add('show'); popup.setAttribute('aria-hidden','false');
-    document.body.classList.add('exit-popup-open');
-    var cta=popup.querySelector('.exit-cta'); if(cta) cta.focus({preventScroll:true});
-    return true;
-  }
-  function close(remember){
-    if(!popup.classList.contains('show')) return;
-    if(remember!==false) set(LAST,Date.now());
-    popup.classList.remove('show'); popup.setAttribute('aria-hidden','true');
-    document.body.classList.remove('exit-popup-open');
-    if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
-  }
-  popup.querySelector('.exit-close').addEventListener('click',function(){close(true);});
-  popup.querySelector('.exit-dismiss').addEventListener('click',function(){close(true);});
-  popup.addEventListener('click',function(e){ if(e.target===popup) close(true); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(true); });
-  popup.querySelector('.exit-cta').addEventListener('click',function(e){
-    set(LAST,Date.now()); close(false);
-    var test=document.getElementById('test');
-    if(test){ e.preventDefault(); history.replaceState(null,'','#test'); test.scrollIntoView({behavior:'smooth',block:'start'}); }
-  });
-  document.addEventListener('mouseleave',function(e){
-    if(Date.now()-started>8000 && e.clientY<=8) show();
-  });
-  setTimeout(function(){
-    if(!show()){
-      var retry=setInterval(function(){ if(show()||blocked()) clearInterval(retry); },5000);
-      setTimeout(function(){clearInterval(retry);},120000);
-    }
-  },45000);
-  var lastY=window.scrollY||0,lastT=Date.now();
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY||0,now=Date.now(),dy=lastY-y,dt=now-lastT;
-    if(Date.now()-started>15000 && y>500 && dy>350 && dt<450) show();
-    if(dt>120){ lastY=y; lastT=now; }
-  },{passive:true});
-})();
-</script>
+<script>(function(){
+var popup=document.getElementById('exit-popup');
+if(!popup) return;
+var LAST='osher-exit-popup-last', DONE='osher-test-done', WEEK=7*24*60*60*1000;
+var started=Date.now(), shown=false, lastFocus=null;
+function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function set(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}
+function blocked(){
+if(get(DONE)) return true;
+var last=parseInt(get(LAST)||'0',10);
+return !!(last && Date.now()-last<WEEK);
+}
+var result=document.getElementById('testResult');
+if(result){
+var markDone=function(){ if(result.classList.contains('show')){ set(DONE,Date.now()); close(false); } };
+new MutationObserver(markDone).observe(result,{attributes:true,attributeFilter:['class']});
+markDone();
+}
+if(blocked()) return;
+function busy(){
+var cookie=document.getElementById('cookie-banner');
+var menu=document.getElementById('side-menu');
+if(cookie&&cookie.classList.contains('show')) return true;
+if(menu&&menu.classList.contains('show')) return true;
+var test=document.getElementById('test');
+if(test){ var r=test.getBoundingClientRect(); if(r.top<window.innerHeight&&r.bottom>0) return true; }
+return false;
+}
+function show(){
+if(shown||blocked()||busy()) return false;
+shown=true; set(LAST,Date.now()); lastFocus=document.activeElement;
+popup.classList.add('show'); popup.setAttribute('aria-hidden','false');
+document.body.classList.add('exit-popup-open');
+var cta=popup.querySelector('.exit-cta'); if(cta) cta.focus({preventScroll:true});
+return true;
+}
+function close(remember){
+if(!popup.classList.contains('show')) return;
+if(remember!==false) set(LAST,Date.now());
+popup.classList.remove('show'); popup.setAttribute('aria-hidden','true');
+document.body.classList.remove('exit-popup-open');
+if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+popup.querySelector('.exit-close').addEventListener('click',function(){close(true);});
+popup.querySelector('.exit-dismiss').addEventListener('click',function(){close(true);});
+popup.addEventListener('click',function(e){ if(e.target===popup) close(true); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(true); });
+popup.querySelector('.exit-cta').addEventListener('click',function(e){
+set(LAST,Date.now()); close(false);
+var test=document.getElementById('test');
+if(test){ e.preventDefault(); history.replaceState(null,'','#test'); test.scrollIntoView({behavior:'smooth',block:'start'}); }
+});
+document.addEventListener('mouseleave',function(e){
+if(Date.now()-started>8000 && e.clientY<=8) show();
+});
+setTimeout(function(){
+if(!show()){
+var retry=setInterval(function(){ if(show()||blocked()) clearInterval(retry); },5000);
+setTimeout(function(){clearInterval(retry);},120000);
+}
+},45000);
+var lastY=window.scrollY||0,lastT=Date.now();
+window.addEventListener('scroll',function(){
+var y=window.scrollY||0,now=Date.now(),dy=lastY-y,dt=now-lastT;
+if(Date.now()-started>15000 && y>500 && dy>350 && dt<450) show();
+if(dt>120){ lastY=y; lastT=now; }
+},{passive:true});
+})();</script>
 
 
 <!-- site-search -->
-<style>
-#search-btn{margin-inline-start:auto;flex:0 0 auto;width:52px;height:52px;background:transparent;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#111110;padding:0;-webkit-tap-highlight-color:transparent;transition:color .25s}
-#search-btn:hover,#search-btn:focus-visible{color:#97784a}
-#search-btn:focus-visible{outline:2px solid #97784a;outline-offset:2px}
-#burger-btn{margin-inline-start:0}
-#search-overlay{position:fixed;inset:0;z-index:140;background:rgba(17,17,16,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s;font-family:Heebo,sans-serif}
-#search-overlay.open{opacity:1;pointer-events:auto}
-#search-box{max-width:640px;margin:9vh auto 0;background:#fbfaf7;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden;transform:translateY(-14px);transition:transform .3s;width:calc(100% - 32px)}
-#search-overlay.open #search-box{transform:none}
-#search-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #e7e2d8}
-#search-head svg{flex:0 0 auto;color:#97784a}
-#search-input{flex:1;border:none;background:transparent;font-family:inherit;font-size:19px;color:#111110;outline:none;min-width:0}
-#search-input::placeholder{color:#9a958a}
-#search-close{flex:0 0 auto;width:38px;height:38px;border:none;background:transparent;font-size:22px;line-height:1;color:#6d675c;cursor:pointer;border-radius:50%}
-#search-close:hover{color:#111110;background:#f0ece3}
-#search-results{max-height:58vh;overflow-y:auto;padding:8px}
-#search-results a{display:block;padding:13px 14px;border-radius:14px;text-decoration:none;color:#111110}
-#search-results a:hover,#search-results a.active{background:#f3efe6}
-#search-results .sr-cat{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:#97784a;margin-bottom:3px}
-#search-results .sr-title{display:block;font-size:17px;font-weight:700;line-height:1.35}
-#search-results .sr-desc{display:block;font-size:14px;color:#6d675c;line-height:1.5;margin-top:2px}
-#search-results mark{background:transparent;color:#97784a;font-weight:800}
-#search-empty{padding:26px 18px;text-align:center;color:#6d675c;font-size:16px;line-height:1.6}
-#search-hint{padding:10px 18px 14px;font-size:12px;color:#9a958a;border-top:1px solid #e7e2d8}
-@media (max-width:560px){#search-box{margin-top:5vh}#search-input{font-size:17px}}
-</style>
+<style>#search-btn{margin-inline-start:auto;flex:0 0 auto;width:52px;height:52px;background:transparent;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#111110;padding:0;-webkit-tap-highlight-color:transparent;transition:color .25s}#search-btn:hover,#search-btn:focus-visible{color:#97784a}#search-btn:focus-visible{outline:2px solid #97784a;outline-offset:2px}#burger-btn{margin-inline-start:0}#search-overlay{position:fixed;inset:0;z-index:140;background:rgba(17,17,16,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s;font-family:Heebo,sans-serif}#search-overlay.open{opacity:1;pointer-events:auto}#search-box{max-width:640px;margin:9vh auto 0;background:#fbfaf7;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden;transform:translateY(-14px);transition:transform .3s;width:calc(100% - 32px)}#search-overlay.open #search-box{transform:none}#search-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #e7e2d8}#search-head svg{flex:0 0 auto;color:#97784a}#search-input{flex:1;border:none;background:transparent;font-family:inherit;font-size:19px;color:#111110;outline:none;min-width:0}#search-input::placeholder{color:#9a958a}#search-close{flex:0 0 auto;width:38px;height:38px;border:none;background:transparent;font-size:22px;line-height:1;color:#6d675c;cursor:pointer;border-radius:50%}#search-close:hover{color:#111110;background:#f0ece3}#search-results{max-height:58vh;overflow-y:auto;padding:8px}#search-results a{display:block;padding:13px 14px;border-radius:14px;text-decoration:none;color:#111110}#search-results a:hover,#search-results a.active{background:#f3efe6}#search-results .sr-cat{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:#97784a;margin-bottom:3px}#search-results .sr-title{display:block;font-size:17px;font-weight:700;line-height:1.35}#search-results .sr-desc{display:block;font-size:14px;color:#6d675c;line-height:1.5;margin-top:2px}#search-results mark{background:transparent;color:#97784a;font-weight:800}#search-empty{padding:26px 18px;text-align:center;color:#6d675c;font-size:16px;line-height:1.6}#search-hint{padding:10px 18px 14px;font-size:12px;color:#9a958a;border-top:1px solid #e7e2d8}@media (max-width:560px){#search-box{margin-top:5vh}#search-input{font-size:17px}}</style>
 <div id="search-overlay" role="dialog" aria-modal="true" aria-label="חיפוש באתר" hidden>
   <div id="search-box">
     <div id="search-head">
@@ -2776,190 +1748,128 @@ body.exit-popup-open{overflow:hidden}
     <div id="search-hint">חיפוש בכל עמודי האתר · Enter לפתיחת התוצאה הראשונה · Esc לסגירה</div>
   </div>
 </div>
-<script>
-(function(){
-  var INDEX=[
-    {t:'דף הבית — אתם כבר מתים',c:'בית',u:'./',d:'אתם לא תקועים — אתם מפחדים לחיות. אושר חסון, מנטור NLP ליזמים ויזמיות צעירים.',k:'בית ראשי אושר חסון מנטור מתים חיים'},
-    {t:'מבחן התאמה לליווי',c:'בית',u:'index.html#test',d:'מתאימים לליווי? מבחן קצר של דקה שיגלה אם אתם תקועים, או מפחדים לחיות.',k:'מבחן התאמה טופס שאלון בדיקה ציון אחוזים'},
-    {t:'מי אני — נעים להכיר',c:'בית',u:'index.html#about',d:'אושר חסון, מנטור NLP מחדרה. הסיפור, הדרך והגישה.',k:'מי אני אודות אושר חסון סיפור תמונה'},
-    {t:'חדר הבריחה — שלוש דלתות',c:'בית',u:'index.html#escape',d:'פחד, כסף, מה יגידו. שלוש דלתות, ואחת מהן מובילה החוצה.',k:'חדר בריחה דלתות פחד כסף מה יגידו משחק'},
-    {t:'כמה שנים עוד? מחשבון השבועות',c:'בית',u:'index.html#price',d:'4,160 שבועות עד גיל 80. כמה נשארו לכם, וכמה כבר עברו?',k:'שבועות שנים גיל מחשבון זמן חיים 80'},
-    {t:'אהבה, כסף, בריאות — שלושה תחומים',c:'בית',u:'index.html#topics',d:'שלושת התחומים שבהם אתם מפסידים, מאותה סיבה אחת.',k:'אהבה כסף בריאות זוגיות תחומים'},
-    {t:'שיחת היכרות חינם, 30 דקות',c:'בית',u:'index.html#start',d:'בלי התחייבות ובלי מכירות. בודקים אם אנחנו מתאימים.',k:'שיחה חינם היכרות מסנג׳ר קשר התחלה'},
-    {t:'שאלות נפוצות',c:'בית',u:'index.html#faq',d:'מה שכולם שואלים על הליווי, השיטה והמחיר.',k:'שאלות נפוצות תשובות מחיר איך עובד'},
-    {t:'ליווי אישי 90 יום — אהבה, כסף ובריאות',c:'ליווי',u:'livuy-ishi.html',d:'פגישה שבועית, משימות וזמינות בוואטסאפ. מחיר השקה 1,800 ש״ח + מע״מ כחוק — 20 ש״ח ליום לפני מע״מ.',k:'ליווי אישי מחיר תשלום ביט 1800 תוכנית 90 יום להצטרף'},
-    {t:'הבלוג',c:'בלוג',u:'blog.html',d:'על ההמתנה לרגע הנכון, הפחד ממה יגידו ומירוץ העכברים. בלי נחמה, בלי תירוצים.',k:'בלוג מאמרים פוסטים קריאה'},
-    {t:'למה אתם מחכים לרגע הנכון? הוא לא יבוא',c:'בלוג',u:'blog-rega-nachon.html',d:'״עוד לא הזמן״ קבר יותר חלומות מכל כישלון.',k:'רגע נכון המתנה אחר כך זמן חלומות דחיינות'},
-    {t:'הפחד ממה יגידו: מי מנהל את החיים שלכם?',c:'בלוג',u:'blog-pahad-ma-yagidu.html',d:'אתם לא מפחדים להיכשל, אתם מפחדים שמישהו יראה שניסיתם.',k:'פחד מה יגידו בושה מבטים אנשים שיפוטיות'},
-    {t:'מירוץ העכברים: כמה ימי ראשון עוד תסכימו לחיות?',c:'בלוג',u:'blog-mirutz-haachbarim.html',d:'שוב אותה עבודה, שוב אותה משכורת. איך יוצאים מזה?',k:'מירוץ העכברים עבודה משכורת יום ראשון מטריקס'},
-    {t:'מנטור ליזמים ויזמיות צעירים',c:'נושאים',u:'mentor-leyazamim-tzeirim.html',d:'שוברים אמונות מגבילות, מפסיקים לחכות ומתחילים לזוז.',k:'מנטור יזמים יזמיות צעירים עסק עצמאי'},
-    {t:'איך לצאת ממירוץ העכברים',c:'נושאים',u:'letzet-mimerutz-haachbarim.html',d:'לא בעוד קורס ולא בעוד הבטחה. הצעד הראשון החוצה.',k:'לצאת מירוץ העכברים עבודה שכיר חופש'},
-    {t:'פחד להתחיל עסק: איך מתגברים עליו',c:'נושאים',u:'pahad-lehathil-esek.html',d:'הפחד עוצר יזמים ויזמיות יותר מכל מתחרה.',k:'פחד להתחיל עסק יזמות עצמאי התחלה סיכון'},
-    {t:'אמונות מגבילות על כסף: איך שוברים אותן',c:'נושאים',u:'emunot-magbilot-kesef.html',d:'אמונות כסף מהבית מנהלות אתכם בלי שתרגישו. ככה משנים אותן.',k:'אמונות מגבילות כסף עשירים עוני שפע'},
-    {t:'מנטור NLP בחדרה',c:'נושאים',u:'mentor-nlp-hadera.html',d:'ליווי באהבה, בכסף ובבריאות ליזמים ויזמיות מחדרה והסביבה, וגם מרחוק.',k:'חדרה גבעת אולגה פרדס חנה נתניה קרוב אזור'},
-    {t:'איך למצוא זוגיות',c:'נושאים',u:'zugiyut-nlp.html',d:'הדפוסים והאמונות שמרחיקים אהבה, ואיך משנים אותם מבפנים.',k:'זוגיות אהבה דייטים רווקים רווקות קשר'},
-    {t:'איך לצאת מהמינוס',c:'נושאים',u:'letzet-mehaminus.html',d:'ההרגלים והאמונות שמחזיקים אתכם במינוס, ואיך שוברים אותם.',k:'מינוס חובות בנק כסף הלוואות משכורת'},
-    {t:'חרדה חברתית',c:'נושאים',u:'harda-hevratit.html',d:'הפחד ממבטים ומה יגידו שגורם לכם להיעלם, ואיך משנים את הדפוס.',k:'חרדה חברתית ביישנות פחד אנשים מבטים מה יגידו הסתתרות'},
-    {t:'ביטחון עצמי נמוך',c:'נושאים',u:'bitahon-atzmi-namuch.html',d:'הקול הפנימי שמקטין אתכם בכל בחירה, ואיך בונים ערך עצמי מבפנים.',k:'ביטחון עצמי נמוך ערך עצמי לא מספיק הקטנה דימוי עצמי'},
-    {t:'איך להתחיל עסק מהבית',c:'נושאים',u:'lehathil-esek-mehabayit.html',d:'רעיון יש, התחלה אין. מה באמת עוצר יזמים ויזמיות מלהתחיל מהבית.',k:'להתחיל עסק מהבית עסק ביתי יזמות עצמאי מהבית הכנסה נוספת'},
-    {t:'דחיינות',c:'נושאים',u:'dahyanut.html',d:'אתם לא עצלנים, אתם בורחים. מה הדחיינות מגינה עליכם מפניו.',k:'דחיינות לדחות מחר עצלנות מוטיבציה תקיעות אחר כך'},
-    {t:'פחד מכישלון',c:'נושאים',u:'pahad-mikishalon.html',d:'אתם לא מפחדים להיכשל, אתם מפחדים שיראו. המחיר של לא לנסות.',k:'פחד מכישלון כישלון בושה לנסות פחד להיכשל מה יגידו'},
-    {t:'איך להפסיק לדחות דברים חשובים',c:'נושאים',u:'lehafsik-lidhot.html',d:'אתם דוחים רק את מה שחשוב. הפחד מאחורי ״מחר״ ואיך שוברים אותו.',k:'להפסיק לדחות דברים חשובים דחיינות מחר מוטיבציה עצלנות תקיעות'},
-    {t:'למה אני מפחד ממה שיגידו עליי',c:'נושאים',u:'lama-mefahed-ma-yagidu.html',d:'אתם לא מפחדים להיכשל, אתם מפחדים שיראו. מי מנהל את החיים שלכם?',k:'מפחד מה יגידו עליי בושה מבטים אנשים שיפוטיות חרדה חברתית'},
-    {t:'איך לצאת מהמינוס בלי הלוואה',c:'נושאים',u:'letzet-mehaminus-bli-halvaa.html',d:'הלוואה סוגרת חור ופותחת גדול יותר. הדפוס שמייצר את המינוס כל חודש.',k:'לצאת מהמינוס בלי הלוואה חובות בנק כסף משכורת הוצאות'},
-    {t:'איך להפסיק לחשוב על האקס',c:'נושאים',u:'lehafsik-lahshov-al-haex.html',d:'אתם לא מתגעגעים אליהם, אתם מתגעגעים לתחושה. שחרור הדפוס אחרי פרידה.',k:'להפסיק לחשוב על האקס אקסית פרידה געגוע לב שבור זוגיות'},
-    {t:'איך להתחיל עסק בלי כסף',c:'נושאים',u:'lehathil-esek-bli-kesef.html',d:'רוב העסקים לא נופלים על תקציב, הם נופלים על פחד. ההתחלה האמיתית.',k:'להתחיל עסק בלי כסף יזמות עצמאי עסק מהבית לקוח ראשון'}
-  ];
-  var overlay=document.getElementById('search-overlay'),
-      input=document.getElementById('search-input'),
-      results=document.getElementById('search-results'),
-      openBtn=document.getElementById('search-btn'),
-      closeBtn=document.getElementById('search-close'),
-      activeIdx=-1,current=[];
-  if(!overlay||!openBtn)return;
-  function esc(s){return s.replace(/[&<>"']/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
-  function norm(s){return s.toLowerCase().replace(/[״"׳']/g,'').trim();}
-  function mark(text,q){
-    var i=norm(text).indexOf(q);
-    if(i<0||!q)return esc(text);
-    return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length));
-  }
-  function render(list,q){
-    current=list;activeIdx=list.length?0:-1;
-    if(!list.length){
-      results.innerHTML='<div id="search-empty">לא נמצא כלום על ״'+esc(input.value.trim())+'״.<br>נסו: אהבה, כסף, פחד, ליווי, מבחן.</div>';
-      return;
-    }
-    results.innerHTML=list.map(function(it,i){
-      return '<a href="'+it.u+'" role="option" data-i="'+i+'"'+(i===0?' class="active"':'')+'>'+
-        '<span class="sr-cat">'+esc(it.c)+'</span>'+
-        '<span class="sr-title">'+mark(it.t,q)+'</span>'+
-        '<span class="sr-desc">'+esc(it.d)+'</span></a>';
-    }).join('');
-  }
-  function search(){
-    var q=norm(input.value);
-    if(!q){render(INDEX.slice(0,8),'');return;}
-    var words=q.split(/\s+/);
-    var scored=[];
-    INDEX.forEach(function(it){
-      var title=norm(it.t),keys=norm(it.k),desc=norm(it.d),cat=norm(it.c),score=0,ok=true;
-      words.forEach(function(w){
-        if(title.indexOf(w)>-1)score+=5;
-        else if(keys.indexOf(w)>-1)score+=3;
-        else if(cat.indexOf(w)>-1)score+=2;
-        else if(desc.indexOf(w)>-1)score+=1;
-        else ok=false;
-      });
-      if(ok)scored.push({it:it,score:score});
-    });
-    scored.sort(function(a,b){return b.score-a.score;});
-    render(scored.map(function(s){return s.it;}),words[0]);
-  }
-  function setActive(i){
-    var links=results.querySelectorAll('a');
-    if(!links.length)return;
-    activeIdx=Math.max(0,Math.min(i,links.length-1));
-    links.forEach(function(a,j){a.classList.toggle('active',j===activeIdx);});
-    links[activeIdx].scrollIntoView({block:'nearest'});
-  }
-  function open(){
-    overlay.hidden=false;
-    requestAnimationFrame(function(){overlay.classList.add('open');});
-    document.body.style.overflow='hidden';
-    input.value='';search();
-    setTimeout(function(){input.focus();},60);
-  }
-  function close(){
-    overlay.classList.remove('open');
-    document.body.style.overflow='';
-    setTimeout(function(){overlay.hidden=true;},300);
-    openBtn.focus();
-  }
-  openBtn.addEventListener('click',open);
-  closeBtn.addEventListener('click',close);
-  overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
-  input.addEventListener('input',search);
-  document.addEventListener('keydown',function(e){
-    if(overlay.hidden){
-      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();}
-      return;
-    }
-    if(e.key==='Escape')close();
-    else if(e.key==='ArrowDown'){e.preventDefault();setActive(activeIdx+1);}
-    else if(e.key==='ArrowUp'){e.preventDefault();setActive(activeIdx-1);}
-    else if(e.key==='Enter'&&current.length){
-      e.preventDefault();
-      window.location.href=current[Math.max(0,activeIdx)].u;
-    }
-  });
-})();
-</script>
+<script>(function(){
+var INDEX=[
+{t:'דף הבית — אתם כבר מתים',c:'בית',u:'./',d:'אתם לא תקועים — אתם מפחדים לחיות. אושר חסון, מנטור NLP ליזמים ויזמיות צעירים.',k:'בית ראשי אושר חסון מנטור מתים חיים'},
+{t:'מבחן התאמה לליווי',c:'בית',u:'index.html#test',d:'מתאימים לליווי? מבחן קצר של דקה שיגלה אם אתם תקועים, או מפחדים לחיות.',k:'מבחן התאמה טופס שאלון בדיקה ציון אחוזים'},
+{t:'מי אני — נעים להכיר',c:'בית',u:'index.html#about',d:'אושר חסון, מנטור NLP מחדרה. הסיפור, הדרך והגישה.',k:'מי אני אודות אושר חסון סיפור תמונה'},
+{t:'חדר הבריחה — שלוש דלתות',c:'בית',u:'index.html#escape',d:'פחד, כסף, מה יגידו. שלוש דלתות, ואחת מהן מובילה החוצה.',k:'חדר בריחה דלתות פחד כסף מה יגידו משחק'},
+{t:'כמה שנים עוד? מחשבון השבועות',c:'בית',u:'index.html#price',d:'4,160 שבועות עד גיל 80. כמה נשארו לכם, וכמה כבר עברו?',k:'שבועות שנים גיל מחשבון זמן חיים 80'},
+{t:'אהבה, כסף, בריאות — שלושה תחומים',c:'בית',u:'index.html#topics',d:'שלושת התחומים שבהם אתם מפסידים, מאותה סיבה אחת.',k:'אהבה כסף בריאות זוגיות תחומים'},
+{t:'שיחת היכרות חינם, 30 דקות',c:'בית',u:'index.html#start',d:'בלי התחייבות ובלי מכירות. בודקים אם אנחנו מתאימים.',k:'שיחה חינם היכרות מסנג׳ר קשר התחלה'},
+{t:'שאלות נפוצות',c:'בית',u:'index.html#faq',d:'מה שכולם שואלים על הליווי, השיטה והמחיר.',k:'שאלות נפוצות תשובות מחיר איך עובד'},
+{t:'ליווי אישי 90 יום — אהבה, כסף ובריאות',c:'ליווי',u:'livuy-ishi.html',d:'פגישה שבועית, משימות וזמינות בוואטסאפ. מחיר השקה 1,800 ש״ח + מע״מ כחוק — 20 ש״ח ליום לפני מע״מ.',k:'ליווי אישי מחיר תשלום ביט 1800 תוכנית 90 יום להצטרף'},
+{t:'הבלוג',c:'בלוג',u:'blog.html',d:'על ההמתנה לרגע הנכון, הפחד ממה יגידו ומירוץ העכברים. בלי נחמה, בלי תירוצים.',k:'בלוג מאמרים פוסטים קריאה'},
+{t:'למה אתם מחכים לרגע הנכון? הוא לא יבוא',c:'בלוג',u:'blog-rega-nachon.html',d:'״עוד לא הזמן״ קבר יותר חלומות מכל כישלון.',k:'רגע נכון המתנה אחר כך זמן חלומות דחיינות'},
+{t:'הפחד ממה יגידו: מי מנהל את החיים שלכם?',c:'בלוג',u:'blog-pahad-ma-yagidu.html',d:'אתם לא מפחדים להיכשל, אתם מפחדים שמישהו יראה שניסיתם.',k:'פחד מה יגידו בושה מבטים אנשים שיפוטיות'},
+{t:'מירוץ העכברים: כמה ימי ראשון עוד תסכימו לחיות?',c:'בלוג',u:'blog-mirutz-haachbarim.html',d:'שוב אותה עבודה, שוב אותה משכורת. איך יוצאים מזה?',k:'מירוץ העכברים עבודה משכורת יום ראשון מטריקס'},
+{t:'מנטור ליזמים ויזמיות צעירים',c:'נושאים',u:'mentor-leyazamim-tzeirim.html',d:'שוברים אמונות מגבילות, מפסיקים לחכות ומתחילים לזוז.',k:'מנטור יזמים יזמיות צעירים עסק עצמאי'},
+{t:'איך לצאת ממירוץ העכברים',c:'נושאים',u:'letzet-mimerutz-haachbarim.html',d:'לא בעוד קורס ולא בעוד הבטחה. הצעד הראשון החוצה.',k:'לצאת מירוץ העכברים עבודה שכיר חופש'},
+{t:'פחד להתחיל עסק: איך מתגברים עליו',c:'נושאים',u:'pahad-lehathil-esek.html',d:'הפחד עוצר יזמים ויזמיות יותר מכל מתחרה.',k:'פחד להתחיל עסק יזמות עצמאי התחלה סיכון'},
+{t:'אמונות מגבילות על כסף: איך שוברים אותן',c:'נושאים',u:'emunot-magbilot-kesef.html',d:'אמונות כסף מהבית מנהלות אתכם בלי שתרגישו. ככה משנים אותן.',k:'אמונות מגבילות כסף עשירים עוני שפע'},
+{t:'מנטור NLP בחדרה',c:'נושאים',u:'mentor-nlp-hadera.html',d:'ליווי באהבה, בכסף ובבריאות ליזמים ויזמיות מחדרה והסביבה, וגם מרחוק.',k:'חדרה גבעת אולגה פרדס חנה נתניה קרוב אזור'},
+{t:'איך למצוא זוגיות',c:'נושאים',u:'zugiyut-nlp.html',d:'הדפוסים והאמונות שמרחיקים אהבה, ואיך משנים אותם מבפנים.',k:'זוגיות אהבה דייטים רווקים רווקות קשר'},
+{t:'איך לצאת מהמינוס',c:'נושאים',u:'letzet-mehaminus.html',d:'ההרגלים והאמונות שמחזיקים אתכם במינוס, ואיך שוברים אותם.',k:'מינוס חובות בנק כסף הלוואות משכורת'},
+{t:'חרדה חברתית',c:'נושאים',u:'harda-hevratit.html',d:'הפחד ממבטים ומה יגידו שגורם לכם להיעלם, ואיך משנים את הדפוס.',k:'חרדה חברתית ביישנות פחד אנשים מבטים מה יגידו הסתתרות'},
+{t:'ביטחון עצמי נמוך',c:'נושאים',u:'bitahon-atzmi-namuch.html',d:'הקול הפנימי שמקטין אתכם בכל בחירה, ואיך בונים ערך עצמי מבפנים.',k:'ביטחון עצמי נמוך ערך עצמי לא מספיק הקטנה דימוי עצמי'},
+{t:'איך להתחיל עסק מהבית',c:'נושאים',u:'lehathil-esek-mehabayit.html',d:'רעיון יש, התחלה אין. מה באמת עוצר יזמים ויזמיות מלהתחיל מהבית.',k:'להתחיל עסק מהבית עסק ביתי יזמות עצמאי מהבית הכנסה נוספת'},
+{t:'דחיינות',c:'נושאים',u:'dahyanut.html',d:'אתם לא עצלנים, אתם בורחים. מה הדחיינות מגינה עליכם מפניו.',k:'דחיינות לדחות מחר עצלנות מוטיבציה תקיעות אחר כך'},
+{t:'פחד מכישלון',c:'נושאים',u:'pahad-mikishalon.html',d:'אתם לא מפחדים להיכשל, אתם מפחדים שיראו. המחיר של לא לנסות.',k:'פחד מכישלון כישלון בושה לנסות פחד להיכשל מה יגידו'},
+{t:'איך להפסיק לדחות דברים חשובים',c:'נושאים',u:'lehafsik-lidhot.html',d:'אתם דוחים רק את מה שחשוב. הפחד מאחורי ״מחר״ ואיך שוברים אותו.',k:'להפסיק לדחות דברים חשובים דחיינות מחר מוטיבציה עצלנות תקיעות'},
+{t:'למה אני מפחד ממה שיגידו עליי',c:'נושאים',u:'lama-mefahed-ma-yagidu.html',d:'אתם לא מפחדים להיכשל, אתם מפחדים שיראו. מי מנהל את החיים שלכם?',k:'מפחד מה יגידו עליי בושה מבטים אנשים שיפוטיות חרדה חברתית'},
+{t:'איך לצאת מהמינוס בלי הלוואה',c:'נושאים',u:'letzet-mehaminus-bli-halvaa.html',d:'הלוואה סוגרת חור ופותחת גדול יותר. הדפוס שמייצר את המינוס כל חודש.',k:'לצאת מהמינוס בלי הלוואה חובות בנק כסף משכורת הוצאות'},
+{t:'איך להפסיק לחשוב על האקס',c:'נושאים',u:'lehafsik-lahshov-al-haex.html',d:'אתם לא מתגעגעים אליהם, אתם מתגעגעים לתחושה. שחרור הדפוס אחרי פרידה.',k:'להפסיק לחשוב על האקס אקסית פרידה געגוע לב שבור זוגיות'},
+{t:'איך להתחיל עסק בלי כסף',c:'נושאים',u:'lehathil-esek-bli-kesef.html',d:'רוב העסקים לא נופלים על תקציב, הם נופלים על פחד. ההתחלה האמיתית.',k:'להתחיל עסק בלי כסף יזמות עצמאי עסק מהבית לקוח ראשון'}
+];
+var overlay=document.getElementById('search-overlay'),
+input=document.getElementById('search-input'),
+results=document.getElementById('search-results'),
+openBtn=document.getElementById('search-btn'),
+closeBtn=document.getElementById('search-close'),
+activeIdx=-1,current=[];
+if(!overlay||!openBtn)return;
+function esc(s){return s.replace(/[&<>"']/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
+function norm(s){return s.toLowerCase().replace(/[״"׳']/g,'').trim();}
+function mark(text,q){
+var i=norm(text).indexOf(q);
+if(i<0||!q)return esc(text);
+return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length));
+}
+function render(list,q){
+current=list;activeIdx=list.length?0:-1;
+if(!list.length){
+results.innerHTML='<div id="search-empty">לא נמצא כלום על ״'+esc(input.value.trim())+'״.<br>נסו: אהבה, כסף, פחד, ליווי, מבחן.</div>';
+return;
+}
+results.innerHTML=list.map(function(it,i){
+return '<a href="'+it.u+'" role="option" data-i="'+i+'"'+(i===0?' class="active"':'')+'>'+
+'<span class="sr-cat">'+esc(it.c)+'</span>'+
+'<span class="sr-title">'+mark(it.t,q)+'</span>'+
+'<span class="sr-desc">'+esc(it.d)+'</span></a>';
+}).join('');
+}
+function search(){
+var q=norm(input.value);
+if(!q){render(INDEX.slice(0,8),'');return;}
+var words=q.split(/\s+/);
+var scored=[];
+INDEX.forEach(function(it){
+var title=norm(it.t),keys=norm(it.k),desc=norm(it.d),cat=norm(it.c),score=0,ok=true;
+words.forEach(function(w){
+if(title.indexOf(w)>-1)score+=5;
+else if(keys.indexOf(w)>-1)score+=3;
+else if(cat.indexOf(w)>-1)score+=2;
+else if(desc.indexOf(w)>-1)score+=1;
+else ok=false;
+});
+if(ok)scored.push({it:it,score:score});
+});
+scored.sort(function(a,b){return b.score-a.score;});
+render(scored.map(function(s){return s.it;}),words[0]);
+}
+function setActive(i){
+var links=results.querySelectorAll('a');
+if(!links.length)return;
+activeIdx=Math.max(0,Math.min(i,links.length-1));
+links.forEach(function(a,j){a.classList.toggle('active',j===activeIdx);});
+links[activeIdx].scrollIntoView({block:'nearest'});
+}
+function open(){
+overlay.hidden=false;
+requestAnimationFrame(function(){overlay.classList.add('open');});
+document.body.style.overflow='hidden';
+input.value='';search();
+setTimeout(function(){input.focus();},60);
+}
+function close(){
+overlay.classList.remove('open');
+document.body.style.overflow='';
+setTimeout(function(){overlay.hidden=true;},300);
+openBtn.focus();
+}
+openBtn.addEventListener('click',open);
+closeBtn.addEventListener('click',close);
+overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
+input.addEventListener('input',search);
+document.addEventListener('keydown',function(e){
+if(overlay.hidden){
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();}
+return;
+}
+if(e.key==='Escape')close();
+else if(e.key==='ArrowDown'){e.preventDefault();setActive(activeIdx+1);}
+else if(e.key==='ArrowUp'){e.preventDefault();setActive(activeIdx-1);}
+else if(e.key==='Enter'&&current.length){
+e.preventDefault();
+window.location.href=current[Math.max(0,activeIdx)].u;
+}
+});
+})();</script>
 <!-- /site-search -->
 
 <!-- desktop browsing -->
-<style>
-@media(min-width:1024px){
-  .topnav{display:flex !important;gap:4px;align-items:center;margin-inline-start:auto}
-  .topnav a{font-size:.98rem;letter-spacing:.06em;padding:10px 18px;border:1px solid transparent;color:#3d3d38;text-decoration:none;white-space:nowrap;transition:border-color .25s,color .25s,background .25s}
-  .topnav a:hover{border-color:#141412;color:#141412;background:transparent}
-  .topnav a[aria-current]{color:#7d6238;border-bottom:1px solid #97784a}
-  #search-btn{margin-inline-start:10px}
-  header:not(.topbar){position:sticky;top:0;z-index:60;background:rgba(253,253,252,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-  #search-box{max-width:720px}
-  #cookie-banner{inset-inline:auto 28px;bottom:28px;margin:0}
-  #exit-popup .exit-card{max-width:560px}
-  #side-menu{width:420px}
-}
-@media(min-width:1440px){
-  #search-box{max-width:780px}
-}
-@media(hover:hover) and (min-width:1024px){
-  .btn{transition:background .25s,color .25s,border-color .25s,transform .25s}
-  .btn:hover{transform:translateY(-2px)}
-  footer a{transition:color .25s}
-}
-</style>
+<style>@media(min-width:1024px){.topnav{display:flex!important;gap:4px;align-items:center;margin-inline-start:auto}.topnav a{font-size:.98rem;letter-spacing:.06em;padding:10px 18px;border:1px solid transparent;color:#3d3d38;text-decoration:none;white-space:nowrap;transition:border-color .25s,color .25s,background .25s}.topnav a:hover{border-color:#141412;color:#141412;background:transparent}.topnav a[aria-current]{color:#7d6238;border-bottom:1px solid #97784a}#search-btn{margin-inline-start:10px}header:not(.topbar){position:sticky;top:0;z-index:60;background:rgba(253,253,252,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}#search-box{max-width:720px}#cookie-banner{inset-inline:auto 28px;bottom:28px;margin:0}#exit-popup .exit-card{max-width:560px}#side-menu{width:420px}}@media(min-width:1440px){#search-box{max-width:780px}}@media(hover:hover) and (min-width:1024px){.btn{transition:background .25s,color .25s,border-color .25s,transform .25s}.btn:hover{transform:translateY(-2px)}footer a{transition:color .25s}}</style>
 
-<style>
-@media(min-width:1024px){
-  .wrap{max-width:1220px;padding:0 40px}
-  .hero{padding:120px 0 130px}
-  .hero-logo .logo-mark{width:124px;height:124px}
-  h1{font-size:clamp(5rem,8vw,7.4rem)}
-  .hero-sub{font-size:1.4rem;max-width:720px}
-  section{padding-top:140px}
-  h2{font-size:clamp(2.8rem,4.5vw,4rem)}
-  .lead{font-size:1.22rem;max-width:720px}
-  .pain-list{display:grid;grid-template-columns:1fr 1fr;gap:0 72px}
-  .pain-list li{padding:42px 0}
-  .steps,.principles{gap:72px}
-  .principles{padding:60px 64px}
-  .topic{grid-template-columns:280px 1fr;gap:80px;padding:68px 0}
-  .topic-word{font-size:4.2rem}
-  .split{gap:32px}
-  .split .col{padding:60px 56px}
-  .about-grid{grid-template-columns:360px 1fr;gap:88px}
-  .price-calc,.builder,.call-offer{padding:72px}
-  .wa-channel{max-width:860px;padding:34px 40px}
-  .quote-card{max-width:940px}
-  .test-grid{gap:44px 64px}
-  .doors{gap:36px}
-  details p{max-width:820px}
-  .topbar .topnav a{border:1px solid transparent;padding:10px 18px}
-}
-@media(min-width:1440px){
-  .wrap{max-width:1320px}
-  .hero{padding:140px 0 150px}
-}
-@media(hover:hover) and (min-width:1024px){
-  .pain-list li{transition:background .3s;padding-inline:18px;margin-inline:-18px}
-  .pain-list li:hover{background:#f7f7f4}
-  .step,.principle{transition:transform .3s}
-  .step:hover,.principle:hover{transform:translateY(-4px)}
-  .topic{transition:background .3s}
-  .topic:hover{background:#fbfaf7}
-}
-</style>
+<style>@media(min-width:1024px){.wrap{max-width:1220px;padding:0 40px}.hero{padding:120px 0 130px}.hero-logo .logo-mark{width:124px;height:124px}h1{font-size:clamp(5rem,8vw,7.4rem)}.hero-sub{font-size:1.4rem;max-width:720px}section{padding-top:140px}h2{font-size:clamp(2.8rem,4.5vw,4rem)}.lead{font-size:1.22rem;max-width:720px}.pain-list{display:grid;grid-template-columns:1fr 1fr;gap:0 72px}.pain-list li{padding:42px 0}.steps,.principles{gap:72px}.principles{padding:60px 64px}.topic{grid-template-columns:280px 1fr;gap:80px;padding:68px 0}.topic-word{font-size:4.2rem}.split{gap:32px}.split .col{padding:60px 56px}.about-grid{grid-template-columns:360px 1fr;gap:88px}.price-calc,.builder,.call-offer{padding:72px}.wa-channel{max-width:860px;padding:34px 40px}.quote-card{max-width:940px}.test-grid{gap:44px 64px}.doors{gap:36px}details p{max-width:820px}.topbar .topnav a{border:1px solid transparent;padding:10px 18px}}@media(min-width:1440px){.wrap{max-width:1320px}.hero{padding:140px 0 150px}}@media(hover:hover) and (min-width:1024px){.pain-list li{transition:background .3s;padding-inline:18px;margin-inline:-18px}.pain-list li:hover{background:#f7f7f4}.step,.principle{transition:transform .3s}.step:hover,.principle:hover{transform:translateY(-4px)}.topic{transition:background .3s}.topic:hover{background:#fbfaf7}}</style>
 </body>
 </html>

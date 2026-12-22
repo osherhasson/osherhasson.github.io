@@ -22,74 +22,8 @@
 <title>אתגר 7 ימים חינם — אתם כבר מתים. בואו נחזור לחיים | אושר חסון</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fdfdfc;--panel:#f7f7f4;--ink:#141412;--ink2:#3d3d38;--ink3:#6b6a63;--line:#e5e3dc;--bronze:#97784a;--bronze-dark:#7d6238;--black:#111110}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,sans-serif;font-weight:300;line-height:1.85;font-size:18px}
-.wrap{max-width:780px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line);padding:20px 0;position:sticky;top:0;z-index:60;background:rgba(253,253,252,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-header .wrap{display:flex;align-items:center;gap:14px}
-header img{width:44px;height:44px;border-radius:50%}
-header .name{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.15rem;line-height:1.2}
-header .desc{font-size:.72rem;letter-spacing:.16em;color:var(--bronze-dark)}
-header a{color:inherit;text-decoration:none}
-main{padding:56px 0 20px}
-.kicker{color:var(--bronze-dark);letter-spacing:.18em;font-size:.8rem;margin:0 0 14px}
-h1{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:2.6rem;line-height:1.25;margin:0 0 24px}
-h2{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.7rem;line-height:1.35;margin:48px 0 14px}
-p{margin:0 0 18px;color:var(--ink2)}strong{color:var(--ink);font-weight:500}
-.lead{font-size:1.2rem;color:var(--ink)}
-.days{counter-reset:day;list-style:none;padding:0;margin:0}
-.days li{counter-increment:day;padding:16px 0;border-top:1px solid var(--line);color:var(--ink2)}
-.days li:last-child{border-bottom:1px solid var(--line)}
-.days li::before{content:"יום " counter(day);font-family:"Frank Ruhl Libre",serif;color:var(--bronze-dark);font-size:1.15rem;margin-inline-end:14px}
-.signup{background:var(--black);color:#f4f3ef;padding:44px 36px;margin:56px 0;text-align:center}
-.signup h2{color:#fff;margin-top:0}
-.signup p{color:rgba(244,243,239,.75)}
-.signup form{max-width:440px;margin:26px auto 0;text-align:right}
-.signup label{display:block;font-size:.92rem;color:rgba(244,243,239,.8);margin:0 0 6px}
-.signup input{width:100%;padding:14px 16px;margin:0 0 16px;border:1px solid rgba(201,168,118,.55);background:transparent;color:#fff;font:inherit;font-size:1rem;border-radius:0}
-.signup input::placeholder{color:rgba(244,243,239,.4)}
-.signup input:focus{outline:none;border-color:#c9a876}
-.signup button{width:100%;background:#fff;color:var(--ink);border:0;padding:15px 38px;font:inherit;font-size:1.05rem;letter-spacing:.08em;cursor:pointer;margin-top:6px}
-.signup button:hover:not(:disabled){background:#c9a876}
-.signup button:disabled{opacity:.6;cursor:default}
-.form-status{display:none;margin:20px auto 0;max-width:440px;padding:14px 18px;border:1px solid rgba(201,168,118,.6);color:#f4f3ef;font-size:.98rem;line-height:1.7}
-.form-status.show{display:block}
-.form-status.ok{border-color:#c9a876;color:#fff}
-.fallback{display:none;margin-top:16px;font-size:.95rem}
-.fallback.show{display:block}
-.fallback a{color:#c9a876}
-.privacy-note{font-size:.85rem;color:rgba(244,243,239,.55);margin-top:16px}
-.privacy-note a{color:rgba(244,243,239,.75)}
-.cta-links{margin:56px 0;text-align:center}
-.cta-links p{margin-bottom:22px}
-.btn{display:inline-block;background:var(--black);color:#f4f3ef;text-decoration:none;padding:15px 38px;letter-spacing:.08em;margin:6px}
-.btn:hover{background:var(--bronze);color:#111110}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.btn.ghost:hover{background:var(--black);color:#f4f3ef}
-footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--ink3);font-size:.92rem}
-footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--bronze)}
-@media(max-width:640px){h1{font-size:2rem}body{font-size:17px}.signup{padding:34px 22px}}
-@media(min-width:1024px){
-  .wrap{max-width:1180px;padding:0 40px}
-  header{padding:24px 0}
-  header img{width:52px;height:52px}
-  header .name{font-size:1.35rem}
-  main{padding:84px 0 32px}
-  h1{font-size:3.5rem;line-height:1.18;max-width:980px;margin-bottom:30px}
-  h2{font-size:2rem;margin:60px 0 16px;max-width:820px}
-  .lead{font-size:1.32rem;line-height:1.8;max-width:840px}
-  main p{max-width:780px}
-  .kicker{font-size:.86rem}
-  .days{max-width:820px}
-  .signup{padding:72px 64px;margin:76px 0}
-  .signup p{max-width:640px;margin-inline:auto}
-  footer{padding:44px 0 72px}
-  footer .wrap{line-height:2}
-}
-@media(min-width:1440px){.wrap{max-width:1280px}h1{font-size:3.9rem}}
-</style>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
+<style>:root{--bg:#fdfdfc;--panel:#f7f7f4;--ink:#141412;--ink2:#3d3d38;--ink3:#6b6a63;--line:#e5e3dc;--bronze:#97784a;--bronze-dark:#7d6238;--black:#111110}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,sans-serif;font-weight:300;line-height:1.85;font-size:18px}.wrap{max-width:780px;margin:0 auto;padding:0 24px}header{border-bottom:1px solid var(--line);padding:20px 0;position:sticky;top:0;z-index:60;background:rgba(253,253,252,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}header .wrap{display:flex;align-items:center;gap:14px}header img{width:44px;height:44px;border-radius:50%}header .name{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.15rem;line-height:1.2}header .desc{font-size:.72rem;letter-spacing:.16em;color:var(--bronze-dark)}header a{color:inherit;text-decoration:none}main{padding:56px 0 20px}.kicker{color:var(--bronze-dark);letter-spacing:.18em;font-size:.8rem;margin:0 0 14px}h1{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:2.6rem;line-height:1.25;margin:0 0 24px}h2{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.7rem;line-height:1.35;margin:48px 0 14px}p{margin:0 0 18px;color:var(--ink2)}strong{color:var(--ink);font-weight:500}.lead{font-size:1.2rem;color:var(--ink)}.days{counter-reset:day;list-style:none;padding:0;margin:0}.days li{counter-increment:day;padding:16px 0;border-top:1px solid var(--line);color:var(--ink2)}.days li:last-child{border-bottom:1px solid var(--line)}.days li::before{content:"יום " counter(day);font-family:"Frank Ruhl Libre",serif;color:var(--bronze-dark);font-size:1.15rem;margin-inline-end:14px}.signup{background:var(--black);color:#f4f3ef;padding:44px 36px;margin:56px 0;text-align:center}.signup h2{color:#fff;margin-top:0}.signup p{color:rgba(244,243,239,.75)}.signup form{max-width:440px;margin:26px auto 0;text-align:right}.signup label{display:block;font-size:.92rem;color:rgba(244,243,239,.8);margin:0 0 6px}.signup input{width:100%;padding:14px 16px;margin:0 0 16px;border:1px solid rgba(201,168,118,.55);background:transparent;color:#fff;font:inherit;font-size:1rem;border-radius:0}.signup input::placeholder{color:rgba(244,243,239,.4)}.signup input:focus{outline:none;border-color:#c9a876}.signup button{width:100%;background:#fff;color:var(--ink);border:0;padding:15px 38px;font:inherit;font-size:1.05rem;letter-spacing:.08em;cursor:pointer;margin-top:6px}.signup button:hover:not(:disabled){background:#c9a876}.signup button:disabled{opacity:.6;cursor:default}.form-status{display:none;margin:20px auto 0;max-width:440px;padding:14px 18px;border:1px solid rgba(201,168,118,.6);color:#f4f3ef;font-size:.98rem;line-height:1.7}.form-status.show{display:block}.form-status.ok{border-color:#c9a876;color:#fff}.fallback{display:none;margin-top:16px;font-size:.95rem}.fallback.show{display:block}.fallback a{color:#c9a876}.privacy-note{font-size:.85rem;color:rgba(244,243,239,.55);margin-top:16px}.privacy-note a{color:rgba(244,243,239,.75)}.cta-links{margin:56px 0;text-align:center}.cta-links p{margin-bottom:22px}.btn{display:inline-block;background:var(--black);color:#f4f3ef;text-decoration:none;padding:15px 38px;letter-spacing:.08em;margin:6px}.btn:hover{background:var(--bronze);color:#111110}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}.btn.ghost:hover{background:var(--black);color:#f4f3ef}footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--ink3);font-size:.92rem}footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--bronze)}@media(max-width:640px){h1{font-size:2rem}body{font-size:17px}.signup{padding:34px 22px}}@media(min-width:1024px){.wrap{max-width:1180px;padding:0 40px}header{padding:24px 0}header img{width:52px;height:52px}header .name{font-size:1.35rem}main{padding:84px 0 32px}h1{font-size:3.5rem;line-height:1.18;max-width:980px;margin-bottom:30px}h2{font-size:2rem;margin:60px 0 16px;max-width:820px}.lead{font-size:1.32rem;line-height:1.8;max-width:840px}main p{max-width:780px}.kicker{font-size:.86rem}.days{max-width:820px}.signup{padding:72px 64px;margin:76px 0}.signup p{max-width:640px;margin-inline:auto}footer{padding:44px 0 72px}footer .wrap{line-height:2}}@media(min-width:1440px){.wrap{max-width:1280px}h1{font-size:3.9rem}}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -145,97 +79,90 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
 <a href="privacy.html">פרטיות</a> ·
 <a href="accessibility.html">נגישות</a>
 </div></footer>
-<script>
-(function(){
-  var form = document.getElementById('etgarForm');
-  var nameEl = document.getElementById('etgarName');
-  var emailEl = document.getElementById('etgarEmail');
-  var submit = document.getElementById('etgarSubmit');
-  var status = document.getElementById('etgarStatus');
-  var fallback = document.getElementById('etgarFallback');
-  var fallbackMail = document.getElementById('etgarFallbackMail');
-
-  form.addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var name = nameEl.value.trim();
-    var email = emailEl.value.trim();
-    if (!name) {
-      status.className = 'form-status show';
-      status.textContent = 'חסר שם. בלי שם אין אתגר.';
-      nameEl.focus();
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      status.className = 'form-status show';
-      status.textContent = 'המייל לא תקין. בדקו אותו ונסו שוב.';
-      emailEl.focus();
-      return;
-    }
-
-    var subject = 'הרשמה לאתגר 7 ימים — ' + name;
-    fallbackMail.href =
-      'mailto:osherhasson997@gmail.com' +
-      '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent('אושר, אני נכנס לאתגר 7 ימים.\n\nשם: ' + name + '\nמייל: ' + email);
-
-    /* Immediate confirmation: FormSubmit answers slowly (~76-78s), so
-       the visitor gets "נכנסת!" right away and the send continues in
-       the background (keepalive lets it finish even if they leave the
-       page). If the background send fails, it retries once; only if
-       both attempts fail does the mail fallback appear. */
-    fallback.classList.remove('show');
-    submit.disabled = true;
-    submit.textContent = 'נכנסת ✓';
-    status.className = 'form-status show ok';
-    status.textContent = 'נכנסת! מחר בבוקר המשימה הראשונה.';
-
-    function notSent(){
-      status.className = 'form-status show';
-      status.textContent = 'רגע — ההרשמה עוד לא נשלחה. השליחה האוטומטית לא עברה, אז שלחו אותה במייל כאן למטה, אחרת היא לא מגיעה לאושר.';
-      fallback.classList.add('show');
-      submit.disabled = false;
-      submit.textContent = 'ניסיון הרשמה נוסף';
-    }
-
-    var payload = JSON.stringify({
-      _subject: subject,
-      _template: 'table',
-      _captcha: 'false',
-      'שם': name,
-      'מייל': email,
-      'מקור': 'דף אתגר 7 ימים (etgar.html)'
-    });
-    function attempt(left){
-      var controller = ('AbortController' in window) ? new AbortController() : null;
-      /* FormSubmit's AJAX endpoint is slow to answer — a verified test
-         submission took over a minute to confirm — so wait up to two
-         minutes before giving up. The activated endpoint is the email
-         one below: the random-string alias FormSubmit issued for this
-         form answers AJAX posts with a server error, while this
-         address confirms success. AJAX posts also need the reCAPTCHA
-         check turned off explicitly. */
-      var timer = controller ? setTimeout(function(){ controller.abort(); }, 120000) : null;
-      fetch('https://formsubmit.co/ajax/osherhasson997@gmail.com', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        signal: controller ? controller.signal : undefined,
-        keepalive: true,
-        body: payload
-      }).then(function(res){
-        if (timer) clearTimeout(timer);
-        if (!res.ok) throw new Error('send failed');
-        return res.json();
-      }).then(function(data){
-        if (data && (data.success === true || data.success === 'true')) return;
-        if (left > 0) attempt(left - 1); else notSent();
-      }).catch(function(){
-        if (timer) clearTimeout(timer);
-        if (left > 0) attempt(left - 1); else notSent();
-      });
-    }
-    attempt(1);
-  });
-})();
-</script>
+<script>(function(){
+var form = document.getElementById('etgarForm');
+var nameEl = document.getElementById('etgarName');
+var emailEl = document.getElementById('etgarEmail');
+var submit = document.getElementById('etgarSubmit');
+var status = document.getElementById('etgarStatus');
+var fallback = document.getElementById('etgarFallback');
+var fallbackMail = document.getElementById('etgarFallbackMail');
+form.addEventListener('submit', function(ev){
+ev.preventDefault();
+var name = nameEl.value.trim();
+var email = emailEl.value.trim();
+if (!name) {
+status.className = 'form-status show';
+status.textContent = 'חסר שם. בלי שם אין אתגר.';
+nameEl.focus();
+return;
+}
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+status.className = 'form-status show';
+status.textContent = 'המייל לא תקין. בדקו אותו ונסו שוב.';
+emailEl.focus();
+return;
+}
+var subject = 'הרשמה לאתגר 7 ימים — ' + name;
+fallbackMail.href =
+'mailto:osherhasson997@gmail.com' +
+'?subject=' + encodeURIComponent(subject) +
+'&body=' + encodeURIComponent('אושר, אני נכנס לאתגר 7 ימים.\n\nשם: ' + name + '\nמייל: ' + email);
+/* Immediate confirmation: FormSubmit answers slowly (~76-78s), so
+the visitor gets "נכנסת!" right away and the send continues in
+the background (keepalive lets it finish even if they leave the
+page). If the background send fails, it retries once; only if
+both attempts fail does the mail fallback appear. */
+fallback.classList.remove('show');
+submit.disabled = true;
+submit.textContent = 'נכנסת ✓';
+status.className = 'form-status show ok';
+status.textContent = 'נכנסת! מחר בבוקר המשימה הראשונה.';
+function notSent(){
+status.className = 'form-status show';
+status.textContent = 'רגע — ההרשמה עוד לא נשלחה. השליחה האוטומטית לא עברה, אז שלחו אותה במייל כאן למטה, אחרת היא לא מגיעה לאושר.';
+fallback.classList.add('show');
+submit.disabled = false;
+submit.textContent = 'ניסיון הרשמה נוסף';
+}
+var payload = JSON.stringify({
+_subject: subject,
+_template: 'table',
+_captcha: 'false',
+'שם': name,
+'מייל': email,
+'מקור': 'דף אתגר 7 ימים (etgar.html)'
+});
+function attempt(left){
+var controller = ('AbortController' in window) ? new AbortController() : null;
+/* FormSubmit's AJAX endpoint is slow to answer — a verified test
+submission took over a minute to confirm — so wait up to two
+minutes before giving up. The activated endpoint is the email
+one below: the random-string alias FormSubmit issued for this
+form answers AJAX posts with a server error, while this
+address confirms success. AJAX posts also need the reCAPTCHA
+check turned off explicitly. */
+var timer = controller ? setTimeout(function(){ controller.abort(); }, 120000) : null;
+fetch('https://formsubmit.co/ajax/osherhasson997@gmail.com', {
+method: 'POST',
+headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+signal: controller ? controller.signal : undefined,
+keepalive: true,
+body: payload
+}).then(function(res){
+if (timer) clearTimeout(timer);
+if (!res.ok) throw new Error('send failed');
+return res.json();
+}).then(function(data){
+if (data && (data.success === true || data.success === 'true')) return;
+if (left > 0) attempt(left - 1); else notSent();
+}).catch(function(){
+if (timer) clearTimeout(timer);
+if (left > 0) attempt(left - 1); else notSent();
+});
+}
+attempt(1);
+});
+})();</script>
 </body>
 </html>
