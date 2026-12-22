@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>דשבורד ניהול | אושר חסון</title>
+<link rel="icon" type="image/png" href="https://osherhasson.github.io/Buda-/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111110;color:#f4f3ef;font-family:Heebo,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:48px 20px 80px}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(2rem,6vw,3.2rem);margin:0 0 8px}
+.sub{color:rgba(244,243,239,.65);margin:0 0 36px;line-height:1.7}
+.gold{color:#c9a876}
+.card{border:1px solid rgba(201,168,118,.45);padding:28px;margin:0 0 22px;background:rgba(255,255,255,.02)}
+.card h2{font-family:"Frank Ruhl Libre",serif;margin:0 0 16px;font-size:1.5rem}
+label{display:block;margin:0 0 10px;color:rgba(244,243,239,.8)}
+input{width:100%;max-width:340px;padding:14px 16px;font:inherit;font-size:1.2rem;letter-spacing:.35em;text-align:center;background:#1b1b19;color:#f4f3ef;border:1px solid rgba(201,168,118,.6)}
+button{font:inherit;cursor:pointer;background:#c9a876;color:#111110;border:1px solid #c9a876;padding:13px 34px;font-weight:700}
+button.ghost{background:transparent;color:#f4f3ef}
+.err{color:#e08a7a;min-height:1.6em;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.stat{border:1px solid rgba(244,243,239,.14);padding:20px}
+.stat b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:2.4rem;color:#c9a876;line-height:1.1}
+.stat span{color:rgba(244,243,239,.65);font-size:.92rem}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.links a{display:block;padding:16px 18px;border:1px solid rgba(244,243,239,.16);color:#f4f3ef;text-decoration:none}
+.links a:hover{border-color:#c9a876;color:#c9a876}
+.note{color:rgba(244,243,239,.65);line-height:1.8;font-size:.95rem}
+.hidden{display:none}
+ol{line-height:2;color:rgba(244,243,239,.85)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>דשבורד <span class="gold">ניהול</span></h1>
+  <p class="sub">אושר חסון | מאסטר NLP</p>
+
+  <section id="login" class="card">
+    <h2>כניסה</h2>
+    <form id="login-form">
+      <label for="pw">סיסמה</label>
+      <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required>
+      <p style="margin:18px 0 0"><button type="submit">היכנס</button></p>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </section>
+
+  <main id="dash" class="hidden">
+    <section class="card">
+      <h2>מבקרים באתר</h2>
+      <div class="grid" id="stats"></div>
+      <p class="note">הספירה מתחילה מהיום, ונספר רק מבקר שאישר עוגיות, פעם אחת לביקור בכל עמוד. אין כאן מעקב אישי, רק מספרים.</p>
+      <p><button class="ghost" id="refresh" type="button">רענן מספרים</button></p>
+    </section>
+
+    <section class="card">
+      <h2>מקורות כניסה</h2>
+      <div class="grid" id="sources"></div>
+      <p class="note">מאיפה הגיעו המבקרים, מהרגע שהמעקב חובר (לא רטרואקטיבי). נספר רק מבקר שאישר עוגיות, פעם אחת לביקור. "ישיר / לא ידוע" כולל גם כניסות מוואטסאפ ומאפליקציות שלא מעבירות מקור.</p>
+    </section>
+
+    <section class="card">
+      <h2>קישורים מהירים</h2>
+      <div class="links">
+        <a href="https://osherhasson.github.io/" target="_blank" rel="noopener">האתר הראשי</a>
+        <a href="blog.html" target="_blank" rel="noopener">הבלוג</a>
+        <a href="mentor-leyazamim-tzeirim.html" target="_blank" rel="noopener">מנטור ליזמים ויזמיות צעירים</a>
+        <a href="letzet-mimerutz-haachbarim.html" target="_blank" rel="noopener">איך לצאת ממירוץ העכברים</a>
+        <a href="pahad-lehathil-esek.html" target="_blank" rel="noopener">פחד להתחיל עסק</a>
+        <a href="emunot-magbilot-kesef.html" target="_blank" rel="noopener">אמונות מגבילות על כסף</a>
+        <a href="mentor-nlp-hadera.html" target="_blank" rel="noopener">מנטור NLP בחדרה</a>
+        <a href="https://whatsapp.com/channel/0029VbERb2z1iUxbOYqmlR09" target="_blank" rel="noopener">ערוץ וואטסאפ: מאסטר NLP</a>
+        <a href="https://whatsapp.com/channel/0029VaFIJKC3bbV66jzr9o0l" target="_blank" rel="noopener">ערוץ וואטסאפ: המהדורה הדיגיטלית</a>
+        <a href="https://facebook.com/osher.hassan.3" target="_blank" rel="noopener">פייסבוק</a>
+        <a href="https://instagram.com/_osherhason" target="_blank" rel="noopener">אינסטגרם</a>
+        <a href="https://mail.google.com/mail/u/0/#search/%D7%9E%D7%91%D7%97%D7%9F%20%D7%94%D7%AA%D7%90%D7%9E%D7%94" target="_blank" rel="noopener">מיילים: מבחני התאמה</a>
+        <a href="https://www.google.com/search?q=%D7%90%D7%95%D7%A9%D7%A8+%D7%97%D7%A1%D7%95%D7%9F+%D7%9E%D7%A0%D7%98%D7%95%D7%A8+NLP" target="_blank" rel="noopener">אני בגוגל</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>רוצה סטטיסטיקה מלאה?</h2>
+      <p class="note">המונה כאן נותן מספר מבקרים ומקורות כניסה. לסטטיסטיקה מלאה עוד יותר (זמן שהייה, מכשירים) פותחים חשבון חינמי ב-GoatCounter, דקה אחת:</p>
+      <ol>
+        <li>נכנסים ל-goatcounter.com ולוחצים Sign up</li>
+        <li>בוחרים שם אתר, למשל osherhasson</li>
+        <li>שולחים לי את השם שבחרת, ואני מחבר אותו לאתר</li>
+      </ol>
+    </section>
+
+    <p><button class="ghost" id="logout" type="button">יציאה</button></p>
+  </main>
+</div>
+<script>
+(function(){
+  var HASH='a1e2bd5c65064ebba3b2e01115e719eb8c83551ca71a9bcaf3bfd2e746c783c0';
+  var NS='osherhasson_buda_2026_v2';
+  var PAGES=[
+    ['total','סך הכול'],
+    ['index','דף הבית'],
+    ['blog','בלוג'],
+    ['mentor-leyazamim-tzeirim','מנטור ליזמים צעירים'],
+    ['letzet-mimerutz-haachbarim','מירוץ העכברים'],
+    ['pahad-lehathil-esek','פחד להתחיל עסק'],
+    ['emunot-magbilot-kesef','אמונות על כסף'],
+    ['mentor-nlp-hadera','מנטור NLP בחדרה'],
+    ['harda-hevratit','חרדה חברתית'],
+    ['bitahon-atzmi-namuch','ביטחון עצמי נמוך'],
+    ['lehathil-esek-mehabayit','איך להתחיל עסק מהבית'],
+    ['dahyanut','דחיינות'],
+    ['pahad-mikishalon','פחד מכישלון'],
+    ['lehafsik-lidhot','להפסיק לדחות'],
+    ['lama-mefahed-ma-yagidu','מפחד מה יגידו'],
+    ['letzet-mehaminus-bli-halvaa','מינוס בלי הלוואה'],
+    ['lehafsik-lahshov-al-haex','לחשוב על האקס'],
+    ['lehathil-esek-bli-kesef','עסק בלי כסף']
+  ];
+  var SOURCES=[
+    ['src_google','מגוגל'],
+    ['src_facebook','מפייסבוק'],
+    ['src_instagram','מאינסטגרם'],
+    ['src_whatsapp','מוואטסאפ'],
+    ['src_threads','מת׳רדס'],
+    ['src_direct','ישיר / לא ידוע'],
+    ['src_other','אחר']
+  ];
+  var login=document.getElementById('login'), dash=document.getElementById('dash');
+  function show(){ login.classList.add('hidden'); dash.classList.remove('hidden'); loadStats(); }
+  try{ if(sessionStorage.getItem('osher-admin')==='1') show(); }catch(e){}
+  async function sha256(text){
+    var buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+  }
+  document.getElementById('login-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var pw=document.getElementById('pw').value;
+    var h=await sha256(pw);
+    if(h===HASH){
+      try{ sessionStorage.setItem('osher-admin','1'); }catch(err){}
+      document.getElementById('err').textContent='';
+      show();
+    }else{
+      document.getElementById('err').textContent='סיסמה שגויה. נסה שוב.';
+    }
+  });
+  document.getElementById('logout').addEventListener('click',function(){
+    try{ sessionStorage.removeItem('osher-admin'); }catch(e){}
+    dash.classList.add('hidden'); login.classList.remove('hidden');
+  });
+  document.getElementById('refresh').addEventListener('click',loadStats);
+  function num(data){
+    if(!data) return null;
+    var v=(data.value!==undefined)?data.value:(data.count!==undefined?data.count:data.total);
+    return (typeof v==='number')?v:null;
+  }
+  async function getCount(key){
+    try{
+      var r=await fetch('https://countapi.mileshilliard.com/api/v1/get/'+key);
+      if(r.ok){ var n=num(await r.json()); if(n!==null) return n; }
+    }catch(e){}
+    try{
+      var r2=await fetch('https://abacus.jasoncameron.dev/get/'+NS+'/'+key);
+      if(r2.ok){ var n2=num(await r2.json()); if(n2!==null) return n2; }
+    }catch(e){}
+    return 0;
+  }
+  async function loadStats(){
+    var box=document.getElementById('stats');
+    box.innerHTML=PAGES.map(function(p){
+      return '<div class="stat"><b id="stat-'+p[0]+'">…</b><span>'+p[1]+'</span></div>';
+    }).join('');
+    for(var i=0;i<PAGES.length;i++){
+      var n=await getCount(NS+'_'+PAGES[i][0]);
+      var el=document.getElementById('stat-'+PAGES[i][0]);
+      if(el) el.textContent=n.toLocaleString('he-IL');
+    }
+    var sbox=document.getElementById('sources');
+    if(sbox){
+      sbox.innerHTML=SOURCES.map(function(s){
+        return '<div class="stat"><b id="stat-'+s[0]+'">…</b><span>'+s[1]+'</span></div>';
+      }).join('');
+      for(var j=0;j<SOURCES.length;j++){
+        var m=await getCount(NS+'_'+SOURCES[j][0]);
+        var sel=document.getElementById('stat-'+SOURCES[j][0]);
+        if(sel) sel.textContent=m.toLocaleString('he-IL');
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>
