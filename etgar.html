@@ -88,6 +88,7 @@
 <a href="privacy.html">פרטיות</a> ·
 <a href="accessibility.html">נגישות</a>
 </div></footer>
+<script src="crm-intake.js" defer></script>
 <script>(function(){
 var form = document.getElementById('etgarForm');
 var nameEl = document.getElementById('etgarName');
@@ -171,6 +172,7 @@ if (left > 0) attempt(left - 1); else notSent();
 });
 }
 attempt(1);
+if (window.CRMIntake) { window.CRMIntake.send({name:name, email:email, message:'הרשמה לאתגר 7 ימים', formName:'אתגר 7 ימים'}).catch(function(){}); }
 });
 })();</script>
 <script>

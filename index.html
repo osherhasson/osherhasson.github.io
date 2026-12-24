@@ -983,6 +983,7 @@ document.getElementById('heroLine2').textContent = window.HERO_LINES[window.HERO
 
 <div class="sticky-cta"><a href="#start">שיחת היכרות חינם · 30 דקות</a></div>
 
+<script src="crm-intake.js" defer></script>
 <script>var reduceMotion = window.matchMedia &&
 window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* rotating opening line: the inline script by the headline already
@@ -1473,6 +1474,7 @@ if (left > 0) attempt(left - 1); else notSent();
 });
 }
 attempt(1);
+if (window.CRMIntake) { window.CRMIntake.send({name:name, contact:contact, message:body, formName:'מבחן התאמה'}).catch(function(){}); }
 });</script>
 <!-- PWA: התקנה כאפליקציה -->
 <style>#pwa-install{position:fixed;z-index:80;inset-inline-start:50%;transform:translateX(50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:8px;background:#111110;color:#f4f3ef;border:1px solid #c9a876;border-radius:999px;padding:12px 22px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px rgba(17,17,16,.28)}#pwa-install.show{display:inline-flex}@media (min-width:761px){#pwa-install{bottom:24px}}</style>
