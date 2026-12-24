@@ -28,3 +28,5 @@
 - [איך לצאת מהמינוס בלי הלוואה](https://osherhasson.github.io/letzet-mehaminus-bli-halvaa.html)
 - [איך להפסיק לחשוב על האקס](https://osherhasson.github.io/lehafsik-lahshov-al-haex.html)
 - [איך להתחיל עסק בלי כסף](https://osherhasson.github.io/lehathil-esek-bli-kesef.html)
+
+- [שיטת NLP](https://osherhasson.github.io/shitat-nlp.html): מהי שיטת NLP, שינוי אמונות מגבילות ואימון אישי בשיטת NLP עם אושר חסון, מנטור NLP בישראל.
