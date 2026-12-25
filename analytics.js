@@ -29,11 +29,11 @@
     pagePath: location.pathname, pageTitle: document.title,
     referrerHost: refHost, utmSource: q.get('utm_source') || '',
     utmMedium: q.get('utm_medium') || '', utmCampaign: q.get('utm_campaign') || '',
-    gclid: q.has('gclid') || q.has('fbclid')
+    utmTerm: q.get('utm_term') || '', gclid: q.has('gclid'), fbclid: q.has('fbclid')
   };
   function send(type, extra) {
     if (!consent()) return;
-    var body = JSON.stringify(Object.assign({}, base, { type: type }, extra || {}));
+    var body = JSON.stringify(Object.assign({}, base, { type: type, eventId: uid() }, extra || {}));
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }))) return;
     } catch (e) {}
@@ -71,4 +71,28 @@
   document.addEventListener('submit', function () {
     send('form_submit', { target: 'lead_form' });
   }, true);
+  // משפך טופס: פתיחה (הטופס נראה/נלחץ) והתחלת מילוי (קלט ראשון), פעם אחת לעמוד
+  var formOpened = {}, formStarted = {};
+  function formKey(f) { return f.id || f.className || 'form'; }
+  document.addEventListener('focusin', function (e) {
+    var f = e.target.closest && e.target.closest('form'); if (!f) return;
+    var k = formKey(f);
+    if (!formOpened[k]) { formOpened[k] = 1; send('form_open', { target: k }); }
+  }, true);
+  document.addEventListener('input', function (e) {
+    var f = e.target.closest && e.target.closest('form'); if (!f) return;
+    var k = formKey(f);
+    if (!formOpened[k]) { formOpened[k] = 1; send('form_open', { target: k }); }
+    if (!formStarted[k]) { formStarted[k] = 1; send('form_start', { target: k }); }
+  }, true);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { var k = formKey(en.target);
+          if (!formOpened[k]) { formOpened[k] = 1; send('form_open', { target: k }); }
+          io.unobserve(en.target); }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('form').forEach(function (f) { io.observe(f); });
+  }
 })();
