@@ -59,10 +59,12 @@
 
 <section class="signup" id="signup">
 <h2>נכנסים לאתגר</h2>
-<p>שם ומייל. מחר בבוקר המשימה הראשונה אצלכם.</p>
+<p>שם, טלפון ומייל. מחר בבוקר המשימה הראשונה אצלכם.</p>
 <form id="etgarForm" novalidate>
 <label for="etgarName">השם שלכם</label>
 <input id="etgarName" name="name" type="text" autocomplete="name" placeholder="שם מלא" required />
+<label for="etgarPhone">הטלפון שלכם</label>
+<input id="etgarPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="050-0000000" dir="ltr" style="text-align:right" required />
 <label for="etgarEmail">המייל שלכם</label>
 <input id="etgarEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:right" required />
 <button id="etgarSubmit" type="submit">אני נכנס לאתגר</button>
@@ -93,6 +95,7 @@
 var form = document.getElementById('etgarForm');
 var nameEl = document.getElementById('etgarName');
 var emailEl = document.getElementById('etgarEmail');
+var phoneEl = document.getElementById('etgarPhone');
 var submit = document.getElementById('etgarSubmit');
 var status = document.getElementById('etgarStatus');
 var fallback = document.getElementById('etgarFallback');
@@ -101,10 +104,17 @@ form.addEventListener('submit', function(ev){
 ev.preventDefault();
 var name = nameEl.value.trim();
 var email = emailEl.value.trim();
+var phone = phoneEl.value.trim();
 if (!name) {
 status.className = 'form-status show';
 status.textContent = 'חסר שם. בלי שם אין אתגר.';
 nameEl.focus();
+return;
+}
+if (!/^[+0-9][0-9\s\-()]{8,19}$/.test(phone)) {
+status.className = 'form-status show';
+status.textContent = 'הטלפון לא תקין. בלי מספר אי אפשר לחזור אליכם.';
+phoneEl.focus();
 return;
 }
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -117,7 +127,7 @@ var subject = 'הרשמה לאתגר 7 ימים — ' + name;
 fallbackMail.href =
 'mailto:osherhasson997@gmail.com' +
 '?subject=' + encodeURIComponent(subject) +
-'&body=' + encodeURIComponent('אושר, אני נכנס לאתגר 7 ימים.\n\nשם: ' + name + '\nמייל: ' + email);
+'&body=' + encodeURIComponent('אושר, אני נכנס לאתגר 7 ימים.\n\nשם: ' + name + '\nטלפון: ' + phone + '\nמייל: ' + email);
 /* Immediate confirmation: FormSubmit answers slowly (~76-78s), so
 the visitor gets "נכנסת!" right away and the send continues in
 the background (keepalive lets it finish even if they leave the
@@ -140,6 +150,7 @@ _subject: subject,
 _template: 'table',
 _captcha: 'false',
 'שם': name,
+'טלפון': phone,
 'מייל': email,
 'מקור': 'דף אתגר 7 ימים (etgar.html)'
 });
@@ -172,7 +183,7 @@ if (left > 0) attempt(left - 1); else notSent();
 });
 }
 attempt(1);
-if (window.CRMIntake) { window.CRMIntake.send({name:name, email:email, message:'הרשמה לאתגר 7 ימים', formName:'אתגר 7 ימים'}).catch(function(){}); }
+if (window.CRMIntake) { window.CRMIntake.send({name:name, phone:phone, email:email, message:'הרשמה לאתגר 7 ימים', formName:'אתגר 7 ימים'}).catch(function(){}); }
 });
 })();</script>
 <script>
