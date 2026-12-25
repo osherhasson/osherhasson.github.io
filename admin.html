@@ -63,6 +63,12 @@ ol{line-height:2;color:rgba(244,243,239,.85)}
     </section>
 
     <section class="card">
+      <h2>זמן שהייה באתר</h2>
+      <div class="grid" id="times"></div>
+      <p class="note" id="time-avg">המדידה מתחילה מהיום, רק למבקרים שאישרו עוגיות. נמדד זמן שהעמוד היה פתוח וגלוי, לפי טווחים. הממוצע משוער לפי אמצע כל טווח.</p>
+    </section>
+
+    <section class="card">
       <h2>קישורים מהירים</h2>
       <div class="links">
         <a href="https://osherhasson.github.io/" target="_blank" rel="noopener">האתר הראשי</a>
@@ -83,7 +89,7 @@ ol{line-height:2;color:rgba(244,243,239,.85)}
 
     <section class="card">
       <h2>רוצה סטטיסטיקה מלאה?</h2>
-      <p class="note">המונה כאן נותן מספר מבקרים ומקורות כניסה. לסטטיסטיקה מלאה עוד יותר (זמן שהייה, מכשירים) פותחים חשבון חינמי ב-GoatCounter, דקה אחת:</p>
+      <p class="note">המונה כאן נותן מספר מבקרים ומקורות כניסה. לסטטיסטיקה מלאה עוד יותר (מכשירים) פותחים חשבון חינמי ב-GoatCounter, דקה אחת:</p>
       <ol>
         <li>נכנסים ל-goatcounter.com ולוחצים Sign up</li>
         <li>בוחרים שם אתר, למשל osherhasson</li>
@@ -126,6 +132,13 @@ ol{line-height:2;color:rgba(244,243,239,.85)}
     ['src_threads','מת׳רדס'],
     ['src_direct','ישיר / לא ידוע'],
     ['src_other','אחר']
+  ];
+  var TIMES=[
+    ['time_under10','עד 10 שניות',5],
+    ['time_10_30','10 עד 30 שניות',20],
+    ['time_30_60','30 עד 60 שניות',45],
+    ['time_60_180','דקה עד 3 דקות',120],
+    ['time_180p','מעל 3 דקות',240]
   ];
   var login=document.getElementById('login'), dash=document.getElementById('dash');
   function show(){ login.classList.add('hidden'); dash.classList.remove('hidden'); loadStats(); }
@@ -186,6 +199,24 @@ ol{line-height:2;color:rgba(244,243,239,.85)}
         var m=await getCount(NS+'_'+SOURCES[j][0]);
         var sel=document.getElementById('stat-'+SOURCES[j][0]);
         if(sel) sel.textContent=m.toLocaleString('he-IL');
+      }
+    }
+    var tbox=document.getElementById('times');
+    if(tbox){
+      tbox.innerHTML=TIMES.map(function(s){
+        return '<div class="stat"><b id="stat-'+s[0]+'">…</b><span>'+s[1]+'</span></div>';
+      }).join('');
+      var totalT=0, sumT=0;
+      for(var k=0;k<TIMES.length;k++){
+        var v=await getCount(NS+'_'+TIMES[k][0]);
+        var tel=document.getElementById('stat-'+TIMES[k][0]);
+        if(tel) tel.textContent=v.toLocaleString('he-IL');
+        totalT+=v; sumT+=v*TIMES[k][2];
+      }
+      var avgEl=document.getElementById('time-avg');
+      if(avgEl && totalT>0){
+        var avg=Math.round(sumT/totalT);
+        avgEl.textContent='נמדדו '+totalT.toLocaleString('he-IL')+' ביקורים. זמן שהייה ממוצע משוער: כ-'+avg+' שניות לביקור. המדידה רק למבקרים שאישרו עוגיות, זמן שהעמוד היה פתוח וגלוי.';
       }
     }
   }

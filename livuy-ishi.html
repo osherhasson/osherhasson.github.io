@@ -579,5 +579,6 @@ window.location.href=current[Math.max(0,activeIdx)].u;
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.href||'';if(h.includes('m.me'))gtag('event','click_messenger',{link_url:h});else if(h.includes('wa.me')||h.includes('whatsapp'))gtag('event','click_whatsapp',{link_url:h});});
 document.addEventListener('submit',function(e){if(typeof gtag==='function')gtag('event','form_submit',{form_id:e.target.id||'form'});},true);
 </script>
+<script src="time-tracking.js" defer></script>
 </body>
 </html>
