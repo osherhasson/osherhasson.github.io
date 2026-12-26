@@ -29,6 +29,11 @@
   }
   window.CRMIntake = {
     send: async function (fields) {
+      var guard = window.__osherAdminMode;
+      if (guard && guard.pending) await guard.ready;
+      if ((guard && guard.active) ||
+          (function(){ try { return localStorage.getItem('osher_admin_mode') === '1'; } catch(e){ return false; } })())
+        return { ok: true, test: true, adminMode: true };
       var payload = {
         name: fields.name || "",
         phone: fields.phone || "",

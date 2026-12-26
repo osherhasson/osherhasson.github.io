@@ -1,14 +1,8 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J89CRXDE10"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-J89CRXDE10');
-</script>
+<!-- Admin/test exclusion guard: loads GA4 only when not in signed admin mode -->
+<script src="admin-guard.js?v=1"></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="אתגר 7 ימים חינם עם אושר חסון, מאסטר NLP: כל בוקר משימה אחת שתכאב בבטן. שבעה ימים. בלי תירוצים." />
@@ -90,7 +84,7 @@
 <a href="privacy.html">פרטיות</a> ·
 <a href="accessibility.html">נגישות</a>
 </div></footer>
-<script src="crm-intake.js" defer></script>
+<script src="crm-intake.js?v=2" defer></script>
 <script>(function(){
 var form = document.getElementById('etgarForm');
 var nameEl = document.getElementById('etgarName');
@@ -121,6 +115,11 @@ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 status.className = 'form-status show';
 status.textContent = 'המייל לא תקין. בדקו אותו ונסו שוב.';
 emailEl.focus();
+return;
+}
+if (window.osherAdminModeActive && window.osherAdminModeActive()) {
+status.className = 'form-status show ok';
+status.textContent = 'מצב מנהל/בדיקות: הטופס לא נשלח ולא נספר ✓';
 return;
 }
 var subject = 'הרשמה לאתגר 7 ימים — ' + name;
@@ -190,7 +189,7 @@ if (window.CRMIntake) { window.CRMIntake.send({name:name, phone:phone, email:ema
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.href||'';if(h.includes('m.me'))gtag('event','click_messenger',{link_url:h});else if(h.includes('wa.me')||h.includes('whatsapp'))gtag('event','click_whatsapp',{link_url:h});});
 document.addEventListener('submit',function(e){if(typeof gtag==='function')gtag('event','form_submit',{form_id:e.target.id||'form'});},true);
 </script>
-<script src="time-tracking.js" defer></script>
-<script src="analytics.js" defer></script>
+<script src="time-tracking.js?v=2" defer></script>
+<script src="analytics.js?v=3" defer></script>
 </body>
 </html>

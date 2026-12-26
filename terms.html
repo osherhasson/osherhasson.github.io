@@ -1,14 +1,8 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J89CRXDE10"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-J89CRXDE10');
-</script>
+<!-- Admin/test exclusion guard: loads GA4 only when not in signed admin mode -->
+<script src="admin-guard.js?v=1"></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="תקנון האתר של אושר חסון, מנטור NLP: פרטי העוסק, השירות, מחיר ותשלום בביט, וביטול עסקה לפי חוק הגנת הצרכן." />
@@ -252,15 +246,7 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
 <script>
 (function(){
   try{
-    var q=new URLSearchParams(location.search);
-    if(q.has('no-count')||q.has('nocount')){
-      var v=q.get('no-count'); if(v===null) v=q.get('nocount');
-      try{ if(v==='0') localStorage.removeItem('osher_no_count'); else localStorage.setItem('osher_no_count','1'); }catch(e){}
-      q.delete('no-count'); q.delete('nocount');
-      var qs=q.toString();
-      try{ history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash); }catch(e){}
-    }
-    if(localStorage.getItem('osher_no_count')==='1') return;
+    if((window.__osherAdminMode&&(window.__osherAdminMode.active||window.__osherAdminMode.pending))||localStorage.getItem('osher_admin_mode')==='1') return;
   }catch(e){}
   var NS='osherhasson_buda_2026_v2';
   function pageKey(){
@@ -742,7 +728,7 @@ body.exit-popup-open{overflow:hidden}
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.href||'';if(h.includes('m.me'))gtag('event','click_messenger',{link_url:h});else if(h.includes('wa.me')||h.includes('whatsapp'))gtag('event','click_whatsapp',{link_url:h});});
 document.addEventListener('submit',function(e){if(typeof gtag==='function')gtag('event','form_submit',{form_id:e.target.id||'form'});},true);
 </script>
-<script src="time-tracking.js" defer></script>
-<script src="analytics.js" defer></script>
+<script src="time-tracking.js?v=2" defer></script>
+<script src="analytics.js?v=3" defer></script>
 </body>
 </html>

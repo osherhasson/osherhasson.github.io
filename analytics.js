@@ -1,8 +1,15 @@
 /* אנליטיקת אתר אנונימית לדשבורד ה-CRM. רק אחרי אישור עוגיות.
    שולח: צפיית עמוד, פעימת זמן-אמת, יציאה עם זמן שהייה, קליקים חשובים.
-   לא שולח IP/שם/טלפון/מייל. מכבד את דגל ההחרגה osher_no_count. */
+   לא שולח IP/שם/טלפון/מייל. מכבד מצב מנהל/בדיקות חתום (admin-guard.js).
+   GTM (GTM-TPRDCRV3) ו-Meta Pixel נטענים רק אחרי הסכמת עוגיות, ולא
+   במצב מנהל. אירועי Lead/Contact של ה-Pixel נושאים את אותו event_id
+   שנשלח ל-CRM ומועבר ל-Meta CAPI, כדי ש-Meta תבצע דדופליקציה. */
 (function () {
-  try { if (localStorage.getItem('osher_no_count') === '1') return; } catch (e) {}
+  var guard = window.__osherAdminMode;
+  if (guard && guard.pending) { guard.ready.then(function (active) { if (!active) init(); }); return; }
+  if ((guard && guard.active) || (function(){ try { return localStorage.getItem('osher_admin_mode') === '1'; } catch(e){ return false; } })()) return;
+  init();
+  function init() {
   var ENDPOINT = 'https://crm-osher.pages.dev/api/analytics/collect';
   function consent() {
     try { return localStorage.getItem('osher-cookie-consent') === 'accepted'; }
@@ -31,9 +38,47 @@
     utmMedium: q.get('utm_medium') || '', utmCampaign: q.get('utm_campaign') || '',
     utmTerm: q.get('utm_term') || '', gclid: q.has('gclid'), fbclid: q.has('fbclid')
   };
+  var tagsLoaded = false;
+  function loadTags() {
+    if (tagsLoaded || !consent()) return;
+    tagsLoaded = true;
+    // Google Tag Manager (container has no tags yet; GA4 stays direct via
+    // admin-guard.js, so nothing is double-counted).
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var g = document.createElement('script');
+    g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TPRDCRV3';
+    document.head.appendChild(g);
+    // Meta Pixel
+    if (!window.fbq) {
+      var n = window.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!window._fbq) window._fbq = n;
+      n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+      var f = document.createElement('script');
+      f.async = true;
+      f.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(f);
+    }
+    window.fbq('init', '1653249899303922');
+    window.fbq('track', 'PageView');
+  }
   function send(type, extra) {
     if (!consent()) return;
-    var body = JSON.stringify(Object.assign({}, base, { type: type, eventId: uid() }, extra || {}));
+    var eventId = uid();
+    var body = JSON.stringify(Object.assign({}, base, { type: type, eventId: eventId }, extra || {}));
+    // Mirror Lead/Contact to the Pixel with the SAME event_id the CRM
+    // forwards to Meta CAPI, so Meta deduplicates browser + server events.
+    try {
+      var target = (extra && extra.target) || '';
+      if (window.fbq && type === 'form_submit')
+        window.fbq('track', 'Lead', { target: target || 'form' }, { eventID: eventId });
+      else if (window.fbq && type === 'click' &&
+               ['whatsapp', 'messenger', 'phone', 'email', 'contact'].indexOf(target) > -1)
+        window.fbq('track', 'Contact', { target: target }, { eventID: eventId });
+    } catch (e) {}
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }))) return;
     } catch (e) {}
@@ -46,9 +91,11 @@
     else if (visibleSince !== null) { visibleMs += Date.now() - visibleSince; visibleSince = null; }
   });
   function pageview() { send('pageview'); }
-  if (consent()) pageview();
+  if (consent()) { loadTags(); pageview(); }
   var accept = document.getElementById('cookie-accept');
-  if (accept) accept.addEventListener('click', function () { setTimeout(pageview, 60); });
+  if (accept) accept.addEventListener('click', function () {
+    setTimeout(function () { loadTags(); pageview(); }, 60);
+  });
   setInterval(function () {
     if (document.visibilityState === 'visible') send('heartbeat');
   }, 30000);
@@ -94,5 +141,6 @@
       });
     }, { threshold: 0.4 });
     document.querySelectorAll('form').forEach(function (f) { io.observe(f); });
+  }
   }
 })();

@@ -1,10 +1,12 @@
 /* מדידת זמן שהייה מצטברת ואנונימית, רק אחרי אישור עוגיות.
    שולח רק טווח זמן (לא זמן מדויק ולא פרטי מבקר) למונה הקיים,
-   ואירוע זמן ל-GA4. מכבד את דגל ההחרגה osher_no_count. */
+   ואירוע זמן ל-GA4. מכבד מצב מנהל/בדיקות חתום (admin-guard.js). */
 (function () {
-  try {
-    if (localStorage.getItem('osher_no_count') === '1') return;
-  } catch (e) {}
+  var guard = window.__osherAdminMode;
+  if (guard && guard.pending) { guard.ready.then(function (active) { if (!active) init(); }); return; }
+  if ((guard && guard.active) || (function(){ try { return localStorage.getItem('osher_admin_mode') === '1'; } catch(e){ return false; } })()) return;
+  init();
+  function init() {
 
   var NS = 'osherhasson_buda_2026_v2';
   var startedAt = Date.now();
@@ -59,4 +61,5 @@
   }
 
   window.addEventListener('pagehide', send);
+  }
 })();
