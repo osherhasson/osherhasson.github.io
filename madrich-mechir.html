@@ -106,6 +106,32 @@
 })();
 </script>
 <script src="time-tracking.js?v=2"></script>
+<style>#cookie-banner{position:fixed;z-index:100;bottom:20px;inset-inline:20px;max-width:580px;margin:0 auto;background:#fdfdfc;color:#141412;border:1px solid #e5e3dc;border-top:3px solid #97784a;box-shadow:0 24px 70px rgba(17,17,16,.28);padding:26px 28px 22px;display:none;font-family:Heebo,sans-serif;transform:translateY(24px);opacity:0;transition:transform .45s cubic-bezier(.22,.9,.28,1),opacity .45s}#cookie-banner.show{display:block;transform:translateY(0);opacity:1}#cookie-banner .cookie-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}#cookie-banner .cookie-icon{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#111110;display:flex;align-items:center;justify-content:center}#cookie-banner .cookie-icon svg{width:26px;height:26px}#cookie-banner h2{margin:0;font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:1.45rem;line-height:1.2;color:#141412}#cookie-banner p{margin:0 0 6px;font-size:.98rem;font-weight:300;line-height:1.7;color:#3d3d38}#cookie-details{display:none;margin:10px 0 4px;padding:14px 16px;background:#f7f7f4;border:1px solid #e5e3dc;font-size:.9rem;line-height:1.7;color:#3d3d38}#cookie-details.open{display:block}#cookie-details strong{color:#141412;font-weight:500}#cookie-banner .cookie-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}#cookie-banner button{font:inherit;cursor:pointer;transition:.25s}#cookie-accept{background:#111110;color:#f4f3ef;border:1px solid #111110;font-size:1rem;letter-spacing:.06em;padding:13px 38px}#cookie-accept:hover{background:#97784a;border-color:#97784a;color:#111110}#cookie-decline{background:transparent;color:#3d3d38;border:1px solid #c9c6bb;font-size:.95rem;padding:12px 26px}#cookie-decline:hover{border-color:#141412;color:#141412}#cookie-more{background:none;border:0;color:#7d6238;font-size:.92rem;padding:8px 4px;border-bottom:1px solid #c9a876;margin-inline-start:auto}#cookie-more:hover{color:#141412}@media(max-width:640px){#cookie-banner{bottom:12px;inset-inline:12px;padding:22px 20px 18px}#cookie-accept{flex:1}#cookie-more{margin-inline-start:0}}</style>
+<div id="cookie-banner" role="dialog" aria-modal="false" aria-label="אישור קבצי עוגיות">
+  <div class="cookie-top">
+    <span class="cookie-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21.2 12.4A9.2 9.2 0 1 1 11.6 2.8a3.6 3.6 0 0 0 3.4 4.6 3.4 3.4 0 0 0 3 3.2c1.7.2 3.2.8 3.2 1.8Z" stroke="#c9a876" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.6" cy="9.4" r="1.15" fill="#c9a876"/><circle cx="13.8" cy="14.6" r="1.15" fill="#c9a876"/><circle cx="8.2" cy="15.8" r="1.15" fill="#c9a876"/><circle cx="15.6" cy="9.8" r=".9" fill="#c9a876"/></svg></span>
+    <h2>קבצי עוגיות</h2>
+  </div>
+  <p>האתר משתמש בקבצי עוגיות למדידת שימוש ולשיפור התוכן, רק באישורכם. בלי אישור, כלי המדידה לא נטענים.</p>
+  <div id="cookie-details">
+    <strong>מה נשמר?</strong> הבחירה שלכם כאן, ורק באישור: מזהה מבקר אקראי בדפדפן ומדידת צפיות, זמן שהייה וקליקים באמצעות Google Analytics, Meta Pixel ומערכת המדידה הפנימית. פרטי טופס נשמרים רק אם שלחתם טופס. אפשר לדחות ולהמשיך לגלוש כרגיל. <a href="privacy.html">מדיניות הפרטיות</a>
+  </div>
+  <div class="cookie-btns">
+    <button id="cookie-accept" type="button">אישור</button>
+    <button id="cookie-decline" type="button">דחייה</button>
+    <button id="cookie-more" type="button" aria-expanded="false">פרטים נוספים</button>
+  </div>
+</div>
+<script>(function(){
+var KEY='osher-cookie-consent';
+var banner=document.getElementById('cookie-banner');
+try{ if(!localStorage.getItem(KEY) && banner) setTimeout(function(){banner.classList.add('show');},600); }catch(e){ if(banner) banner.classList.add('show'); }
+function choose(v){ try{ localStorage.setItem(KEY,v); }catch(e){} if(banner) banner.classList.remove('show'); }
+var a=document.getElementById('cookie-accept'), d=document.getElementById('cookie-decline'), m=document.getElementById('cookie-more'), det=document.getElementById('cookie-details');
+if(a) a.addEventListener('click',function(){choose('accepted');});
+if(d) d.addEventListener('click',function(){choose('declined');});
+if(m&&det) m.addEventListener('click',function(){ var open=det.classList.toggle('open'); m.setAttribute('aria-expanded',open?'true':'false'); m.textContent=open?'סגירת פרטים':'פרטים נוספים'; });
+})();</script>
 <script src="analytics.js?v=3" defer></script>
 </body>
 </html>
