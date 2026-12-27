@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A/B ומפת חום | Staging</title><style>
+:root{--ink:#171a19;--cream:#f7f3ea;--bronze:#a97c50;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+.wrap{max-width:980px;margin:auto;padding:24px 18px 60px}h1{font-size:clamp(28px,6vw,48px);line-height:1.15}
+.card{background:var(--card);border:1px solid #e5dccb;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+button,.btn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:16px;cursor:pointer;display:inline-block;text-decoration:none}
+button.alt,.btn.alt{background:var(--bronze)}input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;font:inherit;margin:6px 0 14px}
+label{font-weight:700}.opt{display:block;width:100%;text-align:right;background:#fff;color:var(--ink);border:1px solid #ddd;margin:8px 0;border-radius:14px}
+.opt.sel{border-color:var(--bronze);background:#f3e9d8}.muted{color:#666}.badge{background:#f3e9d8;border-radius:999px;padding:2px 10px;font-size:13px}
+@media(max-width:760px){.wrap{padding:16px 14px 48px}button,.btn{width:100%;text-align:center}}
+</style></head><body><main class="wrap">
+<p><a href="index.html">← חזרה לאתר</a> </p>
+<h1>A/B ומפת חום</h1><div class="card"><h2 id=cta></h2><button id=btn onclick=clickBtn()>לשיחת היכרות חינם</button>
+<p id=m class=muted></p></div><div class="card"><h2>נתוני Staging מקומיים</h2><pre id=out></pre>
+<button class=alt onclick="localStorage.removeItem('osher-heat');render()">איפוס</button></div></main>
+<script>
+let v=localStorage.getItem('osher-ab')||(Math.random()<.5?'A':'B');localStorage.setItem('osher-ab',v);
+cta.textContent=v=='A'?'אתם כבר מתים. ואתם אלה שקוברים את עצמכם.':'כמה עוד שנים תדחו את החיים שלכם?';
+let heat=JSON.parse(localStorage.getItem('osher-heat')||'[]');
+document.addEventListener('click',e=>{heat.push({v,x:e.clientX,y:e.clientY+scrollY,t:Date.now()});localStorage.setItem('osher-heat',JSON.stringify(heat));render()});
+function clickBtn(){m.textContent='נרשם קליק לגרסה '+v}
+function render(){out.textContent='גרסה: '+v+'\nקליקים שנרשמו: '+heat.length+'\n'+heat.slice(-10).map(h=>`x=${h.x} y=${h.y}`).join('\n')}
+render();</script></body></html>
