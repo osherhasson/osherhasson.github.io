@@ -42,7 +42,43 @@
 <style id="visual-all">.article-hero{margin:28px auto 10px;overflow:hidden;border-radius:18px;max-width:min(980px,100%);line-height:0;background:#f1ede6}.article-hero img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}img.card-img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block;border-radius:12px;margin:0 0 16px}.visual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:1080px;margin:40px auto;padding:0 24px}.visual-grid figure{margin:0;overflow:hidden;border-radius:16px}.visual-grid img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .6s ease}.visual-grid figure:hover img{transform:scale(1.04)}@media(max-width:760px){.article-hero img{aspect-ratio:4/3}.visual-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.visual-grid img{transition:none;transform:none!important}}</style><link rel="stylesheet" href="visual-cinematic.css?v=5">
 <link rel="preload" as="image" href="assets/covers/blog.svg" fetchpriority="high">
 <link rel="stylesheet" href="visual-magazine-v4.css?v=4"><link rel="stylesheet" href="visual-fullbleed-v5.css?v=9">
-<link rel="stylesheet" href="visual-article-v12.css?v=1"><style id="blog-bg">.fp-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#2a2118}.fp-bg img{width:100%;height:140lvh;object-fit:cover;object-position:50% 38%;display:block;filter:brightness(1.02) saturate(1.05);transform:translate3d(0,var(--fp-y,0vh),0) scale(var(--fp-s,1.02));will-change:transform}.fp-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,6,4,.36),rgba(8,6,4,.44) 40%,rgba(8,6,4,.52) 75%,rgba(8,6,4,.60))}body.blog-bg{background:transparent;color:#fff}body.blog-bg header,body.blog-bg main,body.blog-bg footer{position:relative;z-index:2}body.blog-bg header{background:rgba(10,8,5,.62)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:0}body.blog-bg header .name,body.blog-bg header a{color:#fff!important}body.blog-bg header .desc{color:#f0d5a0!important}body.blog-bg .article-hero{display:none!important}body.blog-bg main .wrap>h1{color:#fff;background:rgba(10,8,5,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(232,201,143,.32);border-radius:26px;padding:28px 24px;text-shadow:0 3px 18px rgba(0,0,0,.9);box-shadow:0 18px 50px rgba(0,0,0,.45)}body.blog-bg main .wrap>.kicker{color:#f0d5a0;background:rgba(10,8,5,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(232,201,143,.35);border-radius:999px;padding:10px 18px;width:fit-content}body.blog-bg main .wrap>.lead,body.blog-bg .post-card,body.blog-bg .related{background:rgba(10,8,5,.80);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(232,201,143,.45);border-radius:18px;padding:22px 26px;color:#fff;box-shadow:0 16px 44px rgba(0,0,0,.5);margin-bottom:22px}body.blog-bg .post-card h2 a,body.blog-bg .related h2,body.blog-bg .related a{color:#fff}body.blog-bg .post-card p,body.blog-bg .lead{color:#fff}body.blog-bg .post-card .kicker{color:#f0d5a0}body.blog-bg .post-card .more{color:#f0d5a0;border-bottom-color:#f0d5a0}body.blog-bg .cta{background:rgba(10,8,5,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(232,201,143,.4);border-radius:24px}body.blog-bg footer{background:rgba(8,6,4,.90);color:rgba(255,255,255,.85);border:0}body.blog-bg footer a{color:#f0d5a0}@media(prefers-reduced-motion:reduce){.fp-bg img{transform:none!important;will-change:auto}}</style></head>
+<link rel="stylesheet" href="visual-article-v12.css?v=2"><style id="blog-fix-v13">
+/* v13: blog identical bright design. Removes dark-panel conflict that hid titles. */
+html,body{overflow-x:hidden}
+body.blog-bg{background:#fdfaf4!important;color:#14120e!important}
+body.blog-bg .fp-bg{position:relative!important;inset:auto!important;order:2;height:48svh;min-height:300px;z-index:0;background:#e9e0cf}
+body.blog-bg .fp-bg img{height:118%!important;filter:none!important}
+body.blog-bg .fp-shade{display:none!important}
+body.blog-bg header{position:relative;z-index:5;background:#fdfaf4!important;backdrop-filter:none!important;border-bottom:1px solid #e8dfcf}
+body.blog-bg header .name,body.blog-bg header a{color:#14120e!important;text-shadow:none!important}
+body.blog-bg header .desc{color:#8a6d3b!important}
+body.blog-bg main{position:relative;z-index:2;background:#fdfaf4!important;padding-top:28px}
+body.blog-bg main .wrap>h1{color:#000!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;margin:10px 0 16px}
+body.blog-bg main .wrap>.kicker{color:#8a6d3b!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;width:auto!important;backdrop-filter:none!important}
+body.blog-bg main .wrap>.lead{color:#1c1a15!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;backdrop-filter:none!important;margin-bottom:30px}
+body.blog-bg .post-card{position:relative!important;transform:none!important;background:#fff!important;color:#14120e!important;border:1px solid #e8dfcf!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(60,45,20,.08)!important;backdrop-filter:none!important;padding:22px!important;margin:0 0 26px!important;overflow:hidden}
+body.blog-bg .post-card .kicker{color:#8a6d3b!important;margin:0 0 14px}
+body.blog-bg .post-card img.card-img{position:static!important;display:block;width:100%!important;height:auto!important;aspect-ratio:1200/630;object-fit:cover;border-radius:14px;margin:0 0 18px;transform:none!important}
+body.blog-bg .post-card h2{color:#000!important;background:transparent!important;margin:0 0 12px!important;padding:0!important;font-size:clamp(1.55rem,5vw,2.1rem);line-height:1.25;text-shadow:none!important}
+body.blog-bg .post-card h2 a{color:#000!important;text-decoration:none}
+body.blog-bg .post-card p{color:#2a261e!important;margin:0 0 16px}
+body.blog-bg .post-card .more{color:#7d6238!important;border-bottom:1px solid #c9a876;font-weight:600}
+body.blog-bg .cta{background:#17130c!important;color:#fff!important;border-radius:24px;padding:44px 28px;margin:40px 0}
+body.blog-bg .cta h2,body.blog-bg .cta p{color:#fff!important;background:transparent!important;margin-top:0}
+body.blog-bg .related{background:transparent!important;color:#14120e!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:20px 0!important}
+body.blog-bg .related h2{color:#000!important;background:transparent!important}
+body.blog-bg .related-card{background:#fff!important;color:#14120e!important;border:1px solid #e8dfcf!important}
+body.blog-bg .related-card h3,body.blog-bg .related-card p,body.blog-bg .related a{color:#14120e!important}
+body.blog-bg footer{background:#f4ecdd!important;color:#14120e!important;border-top:1px solid #e8dfcf}
+body.blog-bg footer a{color:#7d6238!important}
+@media(min-width:1024px){
+ body.blog-bg .fp-bg{height:62vh}
+ body.blog-bg main .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+ body.blog-bg main .wrap>.kicker,body.blog-bg main .wrap>h1,body.blog-bg main .wrap>p,body.blog-bg main .wrap>.lead,body.blog-bg main .wrap>.cta{grid-column:1/-1}
+ body.blog-bg .post-card{margin:0!important;padding:20px!important}
+}
+@media(max-width:760px){body.blog-bg .post-card{padding:18px!important}}
+</style></head>
 <body class="blog-bg"><div class="fp-bg" aria-hidden="true"><img src="assets/covers/blog.svg" alt="" fetchpriority="high" decoding="async"></div><div class="fp-shade" aria-hidden="true"></div>
 <a class="skip-link" href="#main">דלגו לתוכן</a>
 <header><div class="wrap">
@@ -558,5 +594,5 @@ document.addEventListener('submit',function(e){if(typeof gtag==='function')gtag(
 <script src="analytics.js?v=5" defer></script>
 <script src="visual-cinematic.js?v=5" defer></script>
 <script src="visual-magazine-v4.js?v=4" defer></script><script src="visual-fullbleed-v5.js?v=9" defer></script>
-<script src="visual-article-v12.js?v=1" defer></script></body>
+<script src="visual-article-v12.js?v=2" defer></script></body>
 </html>
