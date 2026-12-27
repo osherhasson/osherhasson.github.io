@@ -1,0 +1,46 @@
+/* cinematic visual layer staging v2 — parallax, depth, reveal. No opacity on images. */
+:root{--cine-shadow:0 24px 60px rgba(23,18,12,.22);--cine-shadow-lg:0 34px 80px rgba(23,18,12,.30);--cine-radius:22px;--cine-bronze:#97784a}
+img.card-img,.article-hero img,.page-hero img,.hero-img,.visual-strip img{border-radius:var(--cine-radius);box-shadow:var(--cine-shadow);filter:saturate(1.07) contrast(1.06);object-fit:cover;object-position:center 38%;backface-visibility:hidden}
+.article-hero,.page-hero{position:relative;overflow:hidden;border-radius:var(--cine-radius);box-shadow:var(--cine-shadow-lg)}
+/* depth layer: soft vignette at edges only, image stays fully opaque/readable */
+.article-hero::after,.page-hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 -46px 60px -30px rgba(17,14,10,.38),inset 0 30px 44px -34px rgba(17,14,10,.30)}
+.card,.post-card{overflow:hidden}
+.card,.post-card,.visual-card{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.card:hover,.post-card:hover,.visual-card:hover{transform:translateY(-7px)}.card:hover img.card-img,.post-card:hover img.card-img,.visual-card:hover img{box-shadow:var(--cine-shadow-lg)}}
+/* entrance: rise + gentle scale + clip reveal, opacity stays 1 */
+.cine-reveal{opacity:1;transform:translateY(30px) scale(.985);clip-path:inset(0 0 7% 0 round var(--cine-radius));transition:transform .85s cubic-bezier(.16,.84,.3,1),clip-path .85s cubic-bezier(.16,.84,.3,1);transition-delay:var(--cine-delay,0ms)}
+.cine-reveal.cine-in{transform:none;clip-path:inset(0 0 0 0 round var(--cine-radius))}
+h2.cine-reveal,p.cine-reveal{clip-path:none;transform:translateY(20px)}
+h2.cine-reveal.cine-in,p.cine-reveal.cine-in{transform:none}
+/* parallax targets get will-change only while on screen (JS toggles .cine-live) */
+.cine-live{will-change:transform}
+@media(max-width:760px){img.card-img,.article-hero img,.page-hero img{border-radius:18px;object-position:center 35%}.cine-reveal{transform:translateY(20px) scale(.99)}}
+@media(prefers-reduced-motion:reduce){.cine-reveal{transform:none;clip-path:none;transition:none}img{will-change:auto}.card,.post-card,.visual-card{transition:none}}
+
+/* fix 2026-12-27: opaque header, brand spacing */
+header,.topbar{background:#fdfdfc!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hero-logo{gap:14px!important}
+.hero-logo .wordmark{line-height:1.35!important}
+.hero-logo .wordmark-sub{margin-top:0!important;line-height:1.35!important}
+.brand-text{gap:3px!important}
+
+/* v3 strong cinematic bands 2026-12-27 */
+.cine-band{position:relative;height:min(82vh,760px);min-height:520px;margin:0;overflow:hidden;isolation:isolate;background:#14110d}
+.cine-band-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:saturate(1.1) contrast(1.08);transform:scale(1.18);backface-visibility:hidden}
+.cine-band-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,7,.82) 0%,rgba(12,10,7,.38) 42%,rgba(12,10,7,0) 68%),linear-gradient(to bottom,rgba(12,10,7,.34),rgba(12,10,7,0) 30%);pointer-events:none}
+.cine-band-text{position:absolute;inset-inline:0;bottom:0;padding:0 24px 54px;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:14px;color:#fdfaf3}
+.cine-band-kicker{font-size:.85rem;letter-spacing:.34em;color:#d8b985;font-weight:500}
+.cine-band-title{font-family:"Frank Ruhl Libre","Heebo",serif;font-size:clamp(2.1rem,6.5vw,4.3rem);line-height:1.15;font-weight:400;max-width:16ch;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.cine-band-cta{color:#fdfaf3;text-decoration:none;border:1px solid rgba(253,250,243,.75);padding:13px 34px;min-height:48px;display:inline-flex;align-items:center;letter-spacing:.08em;transition:background .3s,color .3s}
+.cine-band-cta:hover{background:#fdfaf3;color:#14110d}
+/* section transitions: bands reveal with clip as they enter */
+.cine-band{clip-path:inset(4.5% 0 4.5% 0);transition:clip-path 1.1s cubic-bezier(.16,.84,.3,1)}
+.cine-band.cine-in{clip-path:inset(0 0 0 0)}
+.cine-band-text>*{transform:translateY(34px);transition:transform .9s cubic-bezier(.16,.84,.3,1)}
+.cine-band.cine-in .cine-band-text>*{transform:none}
+.cine-band.cine-in .cine-band-title{transition-delay:.12s}
+.cine-band.cine-in .cine-band-cta{transition-delay:.24s}
+/* bigger heroes everywhere */
+.article-hero img,.page-hero img{width:100%;aspect-ratio:21/10;min-height:340px}
+@media(max-width:760px){.cine-band{height:72svh;min-height:480px}.cine-band-text{padding:0 20px 40px}.article-hero img,.page-hero img{aspect-ratio:4/3.4;min-height:300px}}
+@media(prefers-reduced-motion:reduce){.cine-band{clip-path:none;transition:none}.cine-band-text>*{transform:none;transition:none}.cine-band-img{transform:none}}
