@@ -154,8 +154,8 @@
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   var css = [
     '#osher-a11y{position:fixed;left:0;top:42%;z-index:99998;font-family:Heebo,Arial,sans-serif;direction:rtl}',
-    '#osher-a11y-btn{display:flex;align-items:center;justify-content:center;width:48px;height:52px;border:0;cursor:pointer;background:#97784a;color:#fdfdfc;border-radius:0 14px 14px 0;box-shadow:0 6px 20px rgba(20,20,18,.28);transition:background .25s}',
-    '#osher-a11y-btn:hover,#osher-a11y-btn:focus-visible{background:#7d6238;outline:3px solid #c9a876;outline-offset:2px}',
+    '#osher-a11y-btn{display:flex;align-items:center;justify-content:center;width:48px;height:52px;border:0;cursor:pointer;background:#0066cc;color:#ffffff;border-radius:0 14px 14px 0;box-shadow:0 6px 20px rgba(20,20,18,.28);transition:background .25s}',
+    '#osher-a11y-btn:hover,#osher-a11y-btn:focus-visible{background:#0052a3;outline:3px solid #66a3ff;outline-offset:2px}',
     '#osher-a11y-btn svg{width:28px;height:28px;fill:currentColor}',
     '#osher-a11y-panel{position:absolute;left:56px;top:-90px;width:min(272px,82vw);background:#fdfdfc;color:#141412;border:1px solid #e5e3dc;border-radius:18px;box-shadow:0 18px 50px rgba(20,20,18,.25);padding:18px 18px 12px;display:none}',
     '#osher-a11y.open #osher-a11y-panel{display:block}',
