@@ -144,3 +144,101 @@
   }
   }
 })();
+
+/* לשונית נגישות — כפתור צף ותפריט כלי נגישות, בעיצוב האתר (ברונזה/שמנת).
+   עצמאי מהאנליטיקה: רץ תמיד, גם במצב מנהל. ההעדפות נשמרות מקומית. */
+(function () {
+  if (window.__osherA11y) return; window.__osherA11y = 1;
+  var KEY = 'osher_a11y_v1';
+  var state = { font: 0, gray: 0, contrast: 0, invert: 0, light: 0, links: 0, readable: 0 };
+  try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  var css = [
+    '#osher-a11y{position:fixed;left:0;top:42%;z-index:99998;font-family:Heebo,Arial,sans-serif;direction:rtl}',
+    '#osher-a11y-btn{display:flex;align-items:center;justify-content:center;width:48px;height:52px;border:0;cursor:pointer;background:#97784a;color:#fdfdfc;border-radius:0 14px 14px 0;box-shadow:0 6px 20px rgba(20,20,18,.28);transition:background .25s}',
+    '#osher-a11y-btn:hover,#osher-a11y-btn:focus-visible{background:#7d6238;outline:3px solid #c9a876;outline-offset:2px}',
+    '#osher-a11y-btn svg{width:28px;height:28px;fill:currentColor}',
+    '#osher-a11y-panel{position:absolute;left:56px;top:-90px;width:min(272px,82vw);background:#fdfdfc;color:#141412;border:1px solid #e5e3dc;border-radius:18px;box-shadow:0 18px 50px rgba(20,20,18,.25);padding:18px 18px 12px;display:none}',
+    '#osher-a11y.open #osher-a11y-panel{display:block}',
+    '#osher-a11y-panel h2{font-family:"Frank Ruhl Libre",serif;font-size:1.3rem;font-weight:500;margin:0 0 4px;color:#141412}',
+    '#osher-a11y-panel .sub{font-size:.82rem;color:#6b6a63;margin:0 0 12px}',
+    '.osher-a11y-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 10px;margin:0 0 4px;border:0;border-radius:12px;background:transparent;color:#141412;font:inherit;font-size:1rem;text-align:right;cursor:pointer;min-height:48px}',
+    '.osher-a11y-item:hover{background:#f4f3ef}',
+    '.osher-a11y-item:focus-visible{outline:3px solid #c9a876;outline-offset:1px}',
+    '.osher-a11y-item .ic{flex:0 0 26px;text-align:center;color:#97784a;font-size:1.05rem;font-weight:700}',
+    '.osher-a11y-item[aria-pressed="true"]{background:#f3efe6;box-shadow:inset 0 0 0 1px #c9a876}',
+    '.osher-a11y-item[aria-pressed="true"] .ic{color:#7d6238}',
+    '#osher-a11y-panel .foot{border-top:1px solid #e5e3dc;margin-top:8px;padding-top:8px}',
+    '#osher-a11y-panel .foot a{color:#7d6238;font-size:.88rem}',
+    'html.osher-a11y-gray body>*:not(#osher-a11y){filter:grayscale(1)}',
+    'html.osher-a11y-invert body>*:not(#osher-a11y){filter:invert(1) hue-rotate(180deg)}',
+    'html.osher-a11y-gray.osher-a11y-invert body>*:not(#osher-a11y){filter:grayscale(1) invert(1)}',
+    'html.osher-a11y-contrast body{background:#000!important;color:#fff!important}',
+    'html.osher-a11y-contrast body *:not(#osher-a11y):not(#osher-a11y *){background-color:#000!important;color:#fff!important;border-color:#fff!important}',
+    'html.osher-a11y-contrast a:not(#osher-a11y a){color:#ffd97a!important}',
+    'html.osher-a11y-light body{background:#fff!important}',
+    'html.osher-a11y-light body *:not(#osher-a11y):not(#osher-a11y *){background-color:#fff!important;color:#141412!important}',
+    'html.osher-a11y-links a:not(#osher-a11y a){text-decoration:underline!important;text-underline-offset:3px;outline:2px solid #97784a;outline-offset:2px}',
+    'html.osher-a11y-readable body,html.osher-a11y-readable body *:not(#osher-a11y):not(#osher-a11y *){font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.02em!important;line-height:1.9!important}'
+  ].join('\n');
+  function apply() {
+    var h = document.documentElement;
+    h.style.fontSize = state.font ? (100 + state.font * 12.5) + '%' : '';
+    h.classList.toggle('osher-a11y-gray', !!state.gray);
+    h.classList.toggle('osher-a11y-contrast', !!state.contrast);
+    h.classList.toggle('osher-a11y-invert', !!state.invert);
+    h.classList.toggle('osher-a11y-light', !!state.light);
+    h.classList.toggle('osher-a11y-links', !!state.links);
+    h.classList.toggle('osher-a11y-readable', !!state.readable);
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    document.querySelectorAll('.osher-a11y-item[data-k]').forEach(function (b) {
+      b.setAttribute('aria-pressed', state[b.dataset.k] ? 'true' : 'false');
+    });
+  }
+  function build() {
+    if (!document.body || document.getElementById('osher-a11y')) return;
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var wrap = document.createElement('div'); wrap.id = 'osher-a11y';
+    wrap.innerHTML =
+      '<button id="osher-a11y-btn" aria-label="כלי נגישות" aria-expanded="false" aria-controls="osher-a11y-panel">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M19 13v-2c-1.54.02-3.09-.75-4.07-1.83l-1.29-1.43c-.17-.19-.38-.34-.61-.45-.01 0-.01-.01-.02-.01H13c-.35-.2-.75-.3-1.19-.26C10.76 7.11 10 8.04 10 9.09V15c0 1.1.9 2 2 2h5v5h2v-5.5c0-1.1-.9-2-2-2h-3v-3.45c1.29 1.07 3.25 1.94 5 1.95zm-6.17 5c-.41 1.16-1.52 2-2.83 2-1.66 0-3-1.34-3-3 0-1.31.84-2.41 2-2.83V12.1c-2.28.46-4 2.47-4 4.9 0 2.76 2.24 5 5 5 2.42 0 4.44-1.72 4.9-4h-2.07z"/></svg></button>' +
+      '<div id="osher-a11y-panel" role="dialog" aria-label="כלי נגישות"><h2>כלי נגישות</h2><p class="sub">התאימו את האתר אליכם</p>' +
+      '<button class="osher-a11y-item" data-act="fontUp"><span class="ic">A+</span>הגדל טקסט</button>' +
+      '<button class="osher-a11y-item" data-act="fontDown"><span class="ic">A−</span>הקטן טקסט</button>' +
+      '<button class="osher-a11y-item" data-k="gray" aria-pressed="false"><span class="ic">◐</span>גווני אפור</button>' +
+      '<button class="osher-a11y-item" data-k="contrast" aria-pressed="false"><span class="ic">◑</span>ניגודיות גבוהה</button>' +
+      '<button class="osher-a11y-item" data-k="invert" aria-pressed="false"><span class="ic">◍</span>ניגודיות הפוכה</button>' +
+      '<button class="osher-a11y-item" data-k="light" aria-pressed="false"><span class="ic">☀</span>רקע בהיר</button>' +
+      '<button class="osher-a11y-item" data-k="links" aria-pressed="false"><span class="ic">🔗</span>הדגשת קישורים</button>' +
+      '<button class="osher-a11y-item" data-k="readable" aria-pressed="false"><span class="ic">A</span>פונט קריא</button>' +
+      '<button class="osher-a11y-item" data-act="reset"><span class="ic">↺</span>איפוס</button>' +
+      '<div class="foot"><a href="accessibility.html">הצהרת נגישות</a></div></div>';
+    document.body.appendChild(wrap);
+    var btn = document.getElementById('osher-a11y-btn');
+    btn.addEventListener('click', function () {
+      var open = wrap.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (wrap.classList.contains('open') && !wrap.contains(e.target)) {
+        wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && wrap.classList.contains('open')) {
+        wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus();
+      }
+    });
+    wrap.querySelectorAll('.osher-a11y-item').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.k) state[b.dataset.k] = state[b.dataset.k] ? 0 : 1;
+        else if (b.dataset.act === 'fontUp') state.font = Math.min(4, state.font + 1);
+        else if (b.dataset.act === 'fontDown') state.font = Math.max(-2, state.font - 1);
+        else if (b.dataset.act === 'reset') state = { font: 0, gray: 0, contrast: 0, invert: 0, light: 0, links: 0, readable: 0 };
+        apply();
+      });
+    });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
