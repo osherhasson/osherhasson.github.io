@@ -145,7 +145,7 @@
   }
 })();
 
-/* לשונית נגישות — כפתור צף ותפריט כלי נגישות, בעיצוב האתר (ברונזה/שמנת).
+/* לשונית נגישות, כפתור צף ותפריט כלי נגישות, בעיצוב האתר (ברונזה/שמנת).
    עצמאי מהאנליטיקה: רץ תמיד, גם במצב מנהל. ההעדפות נשמרות מקומית. */
 (function () {
   if (window.__osherA11y) return; window.__osherA11y = 1;
@@ -243,7 +243,7 @@
   else build();
 })();
 
-/* אנימציות עדינות v3 — אותו עיצוב, רק תנועה. נכבה בהפחתת תנועה. */
+/* אנימציות עדינות v3, אותו עיצוב, רק תנועה. נכבה בהפחתת תנועה. */
 (function () {
   if (window.__osherAnim) return; window.__osherAnim = 1;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -343,7 +343,7 @@
     wrap.appendChild(burger);
     var links = [
       ['./', 'בית'], ['magazin.html', 'מגזין המאמרים'], ['blog.html', 'בלוג'],
-      ['livuy-ishi.html', 'ליווי אישי — 90 יום'], ['etgar.html', 'אתגר 7 הימים החינמי'],
+      ['livuy-ishi.html', 'ליווי אישי, 90 יום'], ['etgar.html', 'אתגר 7 הימים החינמי'],
       ['magazin-ahava.html', 'אהבה וזוגיות'], ['magazin-kesef.html', 'כסף ועסקים'],
       ['magazin-briut.html', 'בריאות ואורח חיים'], ['magazin-nefesh.html', 'נפש ופסיכולוגיה'],
       ['terms.html', 'תקנון ותנאי שימוש'], ['privacy.html', 'מדיניות פרטיות'],
