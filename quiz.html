@@ -33,7 +33,7 @@ function result(){box.innerHTML=`<h2>התוצאה שלכם</h2><p>הכאב המ�
 <button onclick=send()>שלחו לי את הצעד הראשון</button><p id=m class=muted></p>`}
 function send(){if(!n.value||!p.value){m.textContent='חסר שם או טלפון';return}
 localStorage.setItem('osher-quiz-lead',JSON.stringify({n:n.value,p:p.value,e:e.value,ans,at:Date.now()}));
-m.textContent='ב־Staging נשמר מקומית בלבד. בייצור יישלח ל־CRM באישור.'}
+m.textContent='ב Staging נשמר מקומית בלבד. בייצור יישלח ל CRM באישור.'}
 show();</script><script src="visual-cinematic.js?v=5" defer></script>
 <script src="visual-magazine-v4.js?v=4" defer></script><script src="visual-fullbleed-v5.js?v=9" defer></script>
 </body></html>
