@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ניהול תוכן וטיוטות | Staging</title><style>
+:root{--ink:#171a19;--cream:#f7f3ea;--bronze:#a97c50;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+.wrap{max-width:980px;margin:auto;padding:24px 18px 60px}h1{font-size:clamp(28px,6vw,48px);line-height:1.15}
+.card{background:var(--card);border:1px solid #e5dccb;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+button,.btn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:16px;cursor:pointer;display:inline-block;text-decoration:none}
+button.alt,.btn.alt{background:var(--bronze)}input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;font:inherit;margin:6px 0 14px}
+label{font-weight:700}.opt{display:block;width:100%;text-align:right;background:#fff;color:var(--ink);border:1px solid #ddd;margin:8px 0;border-radius:14px}
+.opt.sel{border-color:var(--bronze);background:#f3e9d8}.muted{color:#666}.badge{background:#f3e9d8;border-radius:999px;padding:2px 10px;font-size:13px}
+@media(max-width:760px){.wrap{padding:16px 14px 48px}button,.btn{width:100%;text-align:center}}
+</style></head><body><main class="wrap">
+<p><a href="index.html">← חזרה לאתר</a> </p>
+<h1>ניהול תוכן וטיוטות</h1><p class="muted">עורך מקומי: הטיוטה נשמרת במכשיר, אפשר לייצא קובץ מאמר מוכן. פרסום לייצור רק באישור אושר.</p>
+<div class="card"><label>כותרת</label><input id=t placeholder="כותרת המאמר">
+<label>קטגוריה</label><select id=c><option>הצלחה</option><option>עסקים</option><option>כסף</option><option>אהבה</option><option>בריאות</option><option>נפש</option><option>קריירה</option></select>
+<label>תקציר</label><textarea id=d rows=2></textarea><label>גוף המאמר</label><textarea id=b rows=12 placeholder="פסקה בכל שורה ריקה"></textarea>
+<p id=msg class=muted></p><button onclick=save()>שמור טיוטה</button> <button class=alt onclick=exp()>ייצא HTML</button></div>
+<div class="card"><h2>טיוטות שמורות</h2><div id=list></div></div></main>
+<script>
+const K='osher-drafts';let drafts=JSON.parse(localStorage.getItem(K)||'[]');
+function render(){list.innerHTML=drafts.length?drafts.map((x,i)=>`<p><b>${x.t}</b> · ${x.c} · ${x.at} <button onclick="load(${i})">טען</button> <button onclick="del(${i})">מחק</button></p>`).join(''):'אין טיוטות'}
+function save(){if(!t.value.trim()){msg.textContent='חסרה כותרת';return}drafts.unshift({t:t.value,c:c.value,d:d.value,b:b.value,at:new Date().toLocaleString('he-IL')});localStorage.setItem(K,JSON.stringify(drafts));msg.textContent='נשמר ✓';render()}
+function load(i){let x=drafts[i];t.value=x.t;c.value=x.c;d.value=x.d;b.value=x.b}
+function del(i){drafts.splice(i,1);localStorage.setItem(K,JSON.stringify(drafts));render()}
+function exp(){let slug='draft-'+Date.now();let paras=b.value.split(/\n\s*\n/).map(p=>`<p>${p}</p>`).join('\n');
+let html=`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${t.value}</title><meta name="description" content="${d.value}"></head><body><h1>${t.value}</h1>${paras}</body></html>`;
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=slug+'.html';a.click()}
+render();</script></body></html>
