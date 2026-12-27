@@ -242,3 +242,44 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
 })();
+
+/* אנימציות עדינות v3 — אותו עיצוב, רק תנועה. נכבה בהפחתת תנועה. */
+(function () {
+  if (window.__osherAnim) return; window.__osherAnim = 1;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  var css = [
+    '.osher-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.61,.36,1)}',
+    '.osher-reveal.osher-in{opacity:1;transform:none}',
+    '@media (hover:hover){a[class*="btn"],button:not(#osher-a11y-btn):not(.osher-a11y-item){transition:transform .35s ease,box-shadow .35s ease}',
+    'a[class*="btn"]:hover,button:not(#osher-a11y-btn):not(.osher-a11y-item):hover{transform:translateY(-2px)}',
+    'main img{transition:transform .6s ease}main img:hover{transform:translateY(-3px)}}',
+    '@media (prefers-reduced-motion: reduce){.osher-reveal{opacity:1!important;transform:none!important;transition:none!important}}'
+  ].join('\n');
+  function build() {
+    if (!document.body) return;
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var els = document.querySelectorAll('main section, main article, body > section');
+    if (!els.length) els = document.querySelectorAll('section, article');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('osher-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el, i) {
+      if (el.closest('#osher-a11y')) return;
+      el.classList.add('osher-reveal');
+      el.style.transitionDelay = Math.min(i % 4, 3) * 70 + 'ms';
+      io.observe(el);
+    });
+    /* בטיחות: שום תוכן לא נשאר מוסתר */
+    setTimeout(function () {
+      document.querySelectorAll('.osher-reveal:not(.osher-in)').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight) el.classList.add('osher-in');
+      });
+    }, 2500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
