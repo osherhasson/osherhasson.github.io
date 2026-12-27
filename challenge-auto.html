@@ -15,8 +15,8 @@ label{font-weight:700}.opt{display:block;width:100%;text-align:right;background:
 <p><a href="index.html">← חזרה לאתר</a> </p>
 <h1>אוטומציית אתגר 7 ימים</h1><figure class="article-hero whole-img" style="--whole-bg:url('assets/covers/challenge-auto.svg')"><img loading="eager" fetchpriority="high" src="assets/covers/challenge-auto.svg" srcset="assets/covers/challenge-auto-600.svg 600w, assets/covers/challenge-auto.svg 1200w" sizes="100vw" alt="אוטומציית אתגר 7 ימים" width="1200" height="630" decoding="async"/></figure><p class="muted">סימולציה בלבד, לא נשלח מייל. בייצור: שליחה אוטומטית יומית אחרי אישור נוסח מדויק.</p>
 <div class="card"><p><b>יום 1: המשפט שאתם דוחים</b></p><p><b>יום 2: הפחד מאחורי הדחייה</b></p><p><b>יום 3: פעולה קטנה היום</b></p><p><b>יום 4: מה יגידו</b></p><p><b>יום 5: כסף בלי בושה</b></p><p><b>יום 6: גבול אחד</b></p><p><b>יום 7: החלטה ושיחת היכרות</b></p>
-<label>מייל לבדיקה</label><input id=e type=email><button onclick=sim()>הדמיית רישום</button><p id=m class=muted></p></div></main>
+<label>טלפון נייד</label><input id=ph type=tel inputmode=tel autocomplete=tel placeholder="0501234567" pattern="(?:\+972|972|0)[ \-]?5\d(?:[ \-]?\d){7}" title="הזינו מספר נייד ישראלי תקין, לדוגמה 0501234567" required><label>מייל לבדיקה</label><input id=e type=email><button onclick=sim()>הדמיית רישום</button><p id=m class=muted></p></div></main>
 <script>
-function sim(){if(!e.value.includes('@')){m.textContent='מייל לא תקין';return}
-localStorage.setItem('osher-challenge-sim',JSON.stringify({e:e.value,day:1,at:Date.now()}));
-m.textContent='נרשם לסימולציה: יום 1 מוכן, ימים 2 עד 7 בתזמון יומי. לא נשלח כלום.'}</script><script src="visual-uniform.js?v=1" defer></script></body></html>
+function sim(){if(!window.OsherPhone||!OsherPhone.isValidMobile(ph.value)){m.textContent='הטלפון הנייד לא תקין, הזינו מספר נייד ישראלי תקין, לדוגמה 0501234567.';ph.focus();return}if(!e.value.includes('@')){m.textContent='מייל לא תקין';return}
+localStorage.setItem('osher-challenge-sim',JSON.stringify({e:e.value,p:OsherPhone.normalize(ph.value),day:1,at:Date.now()}));
+m.textContent='נרשם לסימולציה: יום 1 מוכן, ימים 2 עד 7 בתזמון יומי. לא נשלח כלום.'}</script><script src="visual-uniform.js?v=1" defer></script><script src="phone-validate.js?v=1"></script></body></html>

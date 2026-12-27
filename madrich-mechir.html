@@ -56,7 +56,7 @@
 <label for="gfName">השם שלכם</label>
 <input id="gfName" name="name" type="text" autocomplete="name" placeholder="שם מלא" required />
 <label for="gfPhone">הטלפון שלכם</label>
-<input id="gfPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="050-0000000" dir="ltr" style="text-align:right" required />
+<input id="gfPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0501234567" pattern="(?:\+972|972|0)[ \-]?5\d(?:[ \-]?\d){7}" title="הזינו מספר נייד ישראלי תקין, לדוגמה 0501234567" dir="ltr" style="text-align:right" required />
 <label for="gfEmail">המייל שלכם</label>
 <input id="gfEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:right" required />
 <input name="website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
@@ -79,10 +79,12 @@
     e.preventDefault();
     var name = document.getElementById('gfName').value.trim();
     var phone = document.getElementById('gfPhone').value.trim();
+    if (window.OsherPhone && window.OsherPhone.isValidMobile(phone)) phone = window.OsherPhone.normalize(phone);
     var email = document.getElementById('gfEmail').value.trim();
     status.className = 'form-status show';
-    if (!name || phone.replace(/\D/g,'').length < 9 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      status.textContent = 'צריך שם, טלפון תקין ומייל תקין כדי לקבל את המדריך.';
+    if (!name || !window.OsherPhone || !window.OsherPhone.isValidMobile(phone) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      status.textContent = 'צריך שם, טלפון נייד ישראלי תקין ומייל תקין כדי לקבל את המדריך, לדוגמה 0501234567.';
+      if (window.OsherPhone && !window.OsherPhone.isValidMobile(phone)) document.getElementById('gfPhone').focus();
       return;
     }
     btn.disabled = true;
@@ -134,5 +136,5 @@ if(d) d.addEventListener('click',function(){choose('declined');});
 if(m&&det) m.addEventListener('click',function(){ var open=det.classList.toggle('open'); m.setAttribute('aria-expanded',open?'true':'false'); m.textContent=open?'סגירת פרטים':'פרטים נוספים'; });
 })();</script>
 <script src="analytics.js?v=5" defer></script>
-<script src="visual-uniform.js?v=1" defer></script></body>
+<script src="visual-uniform.js?v=1" defer></script><script src="phone-validate.js?v=1"></script></body>
 </html>

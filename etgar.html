@@ -64,7 +64,7 @@
 <label for="etgarName">השם שלכם</label>
 <input id="etgarName" name="name" type="text" autocomplete="name" placeholder="שם מלא" required />
 <label for="etgarPhone">הטלפון שלכם</label>
-<input id="etgarPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="050-0000000" dir="ltr" style="text-align:right" required />
+<input id="etgarPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0501234567" pattern="(?:\+972|972|0)[ \-]?5\d(?:[ \-]?\d){7}" title="הזינו מספר נייד ישראלי תקין, לדוגמה 0501234567" dir="ltr" style="text-align:right" required />
 <label for="etgarEmail">המייל שלכם</label>
 <input id="etgarEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:right" required />
 <button id="etgarSubmit" type="submit">אני נכנס לאתגר</button>
@@ -113,15 +113,16 @@ ev.preventDefault();
 var name = nameEl.value.trim();
 var email = emailEl.value.trim();
 var phone = phoneEl.value.trim();
+if (window.OsherPhone && window.OsherPhone.isValidMobile(phone)) phone = window.OsherPhone.normalize(phone);
 if (!name) {
 status.className = 'form-status show';
 status.textContent = 'חסר שם. בלי שם אין אתגר.';
 nameEl.focus();
 return;
 }
-if (!/^[+0-9][0-9\s\-()]{8,19}$/.test(phone)) {
+if (!window.OsherPhone || !window.OsherPhone.isValidMobile(phone)) {
 status.className = 'form-status show';
-status.textContent = 'הטלפון לא תקין. בלי מספר אי אפשר לחזור אליכם.';
+status.textContent = 'הטלפון הנייד לא תקין, הזינו מספר נייד ישראלי תקין, לדוגמה 0501234567.';
 phoneEl.focus();
 return;
 }
@@ -231,5 +232,5 @@ if(d) d.addEventListener('click',function(){choose('declined');});
 if(m&&det) m.addEventListener('click',function(){ var open=det.classList.toggle('open'); m.setAttribute('aria-expanded',open?'true':'false'); m.textContent=open?'סגירת פרטים':'פרטים נוספים'; });
 })();</script>
 <script src="analytics.js?v=5" defer></script>
-<script src="visual-uniform.js?v=1" defer></script></body>
+<script src="visual-uniform.js?v=1" defer></script><script src="phone-validate.js?v=1"></script></body>
 </html>

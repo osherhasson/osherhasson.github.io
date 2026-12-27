@@ -812,8 +812,8 @@ document.getElementById('heroLine2').textContent = window.HERO_LINES[window.HERO
           <input type="text" id="tName" name="name" autocomplete="name" placeholder="איך קוראים לכם?" required>
         </div>
         <div class="field">
-          <label for="tContact">טלפון או מייל לחזרה</label>
-          <input type="text" id="tContact" name="contact" autocomplete="email" placeholder="לאן לחזור אליכם?" required>
+          <label for="tContact">טלפון נייד לחזרה</label>
+          <input type="tel" id="tContact" name="contact" autocomplete="tel" inputmode="tel" placeholder="0501234567" pattern="(?:\+972|972|0)[ \-]?5\d(?:[ \-]?\d){7}" title="הזינו מספר נייד ישראלי תקין, לדוגמה 0501234567" required>
         </div>
         <fieldset class="field full">
           <legend>איפה אתם היום?</legend>
@@ -875,7 +875,7 @@ document.getElementById('heroLine2').textContent = window.HERO_LINES[window.HERO
 
       <div class="test-actions">
         <button class="btn btn-dark" type="submit" id="testSubmit">שליחת המבחן לאושר במייל</button>
-        <span class="test-error" id="testError">חסר משהו: מלאו שם, פרטי חזרה, ובחרו תשובה בכל שאלה.</span>
+        <span class="test-error" id="testError">חסר משהו: מלאו שם, טלפון נייד תקין, ובחרו תשובה בכל שאלה.</span>
       </div>
       <p class="test-note">בלחיצה המבחן נשלח ישירות למייל שלי, בלי לפתוח את המייל שלכם. כשהוא מגיע, תקבלו כאן אישור על המסך, ואני חוזר אליכם אישית.</p>
     </form>
@@ -1351,6 +1351,7 @@ var nameEl = document.getElementById('tName');
 var contactEl = document.getElementById('tContact');
 var name = nameEl.value.trim();
 var contact = contactEl.value.trim();
+if (window.OsherPhone && window.OsherPhone.isValidMobile(contact)) contact = window.OsherPhone.normalize(contact);
 var goal = document.getElementById('tGoal').value.trim();
 var status = picked('status'), block = picked('block'),
 hours = picked('hours'), ready = picked('ready');
@@ -1360,7 +1361,8 @@ f.classList.remove('invalid');
 });
 var missing = [];
 if (!name) missing.push(nameEl);
-if (!contact) missing.push(contactEl);
+var phoneOk = window.OsherPhone && window.OsherPhone.isValidMobile(contact);
+if (!phoneOk) missing.push(contactEl);
 [['status', status], ['block', block], ['hours', hours], ['ready', ready]]
 .forEach(function(pair){
 if (!pair[1]) {
@@ -1368,6 +1370,7 @@ missing.push(testForm.querySelector('input[name="' + pair[0] + '"]'));
 }
 });
 if (missing.length) {
+error.textContent = !phoneOk ? 'הטלפון הנייד לא תקין, הזינו מספר נייד ישראלי תקין, לדוגמה 0501234567.' : 'חסר משהו: מלאו שם, טלפון נייד תקין, ובחרו תשובה בכל שאלה.';
 error.classList.add('show');
 missing.forEach(function(el){
 var field = el.closest('.field');
@@ -1905,5 +1908,5 @@ document.addEventListener('submit',function(e){if(typeof gtag==='function')gtag(
 <script src="analytics.js?v=5" defer></script>
 <section class="visual-band" aria-label="אהבה. כסף. בריאות."><figure class="fb-mid whole-img" style="--whole-bg:url('assets/covers/letzet-mehaminus-bli-halvaa.svg')"><img width="1200" height="630" loading="lazy" decoding="async" src="assets/covers/letzet-mehaminus-bli-halvaa.svg" srcset="assets/covers/letzet-mehaminus-bli-halvaa-600.svg 600w, assets/covers/letzet-mehaminus-bli-halvaa.svg 1200w" sizes="100vw" alt="איך לצאת מהמינוס בלי הלוואה: המינוס מתחיל בראש"></figure><h2>אהבה. כסף. בריאות.</h2><div class="visual-grid"><a class="visual-card" href="magazin-ahava.html"><img loading="lazy" decoding="async" src="assets/covers/magazin-ahava.svg" srcset="assets/covers/magazin-ahava-600.svg 600w, assets/covers/magazin-ahava.svg 1200w" sizes="(max-width:760px) 100vw, 33vw" alt="זוגיות ואהבה"><span>אהבה וזוגיות</span></a><a class="visual-card" href="magazin-kesef.html"><img loading="lazy" decoding="async" src="assets/covers/magazin-kesef.svg" srcset="assets/covers/magazin-kesef-600.svg 600w, assets/covers/magazin-kesef.svg 1200w" sizes="(max-width:760px) 100vw, 33vw" alt="כסף וביטחון כלכלי"><span>כסף</span></a><a class="visual-card" href="magazin-briut.html"><img loading="lazy" decoding="async" src="assets/covers/magazin-briut.svg" srcset="assets/covers/magazin-briut-600.svg 600w, assets/covers/magazin-briut.svg 1200w" sizes="(max-width:760px) 100vw, 33vw" alt="בריאות ואורח חיים"><span>בריאות</span></a></div></section><script src="visual-cinematic.js?v=5" defer></script>
 <script src="visual-magazine-v4.js?v=4" defer></script><script src="visual-fullbleed-v5.js?v=9" defer></script>
-<section class="related"><h2>לקריאה נוספת</h2><div class="related-grid"><a class="related-card" href="lehafsik-lidhot.html"><img loading="lazy" decoding="async" src="assets/covers/lehafsik-lidhot.svg" srcset="assets/covers/lehafsik-lidhot-600.svg 600w, assets/covers/lehafsik-lidhot.svg 1200w" sizes="(max-width:760px) 92vw, 360px" alt="איך להפסיק לדחות דברים חשובים: מחר לא יבוא"><span>איך להפסיק לדחות דברים חשובים: מחר לא יבוא</span></a><a class="related-card" href="letzet-mehaminus-bli-halvaa.html"><img loading="lazy" decoding="async" src="assets/covers/letzet-mehaminus-bli-halvaa.svg" srcset="assets/covers/letzet-mehaminus-bli-halvaa-600.svg 600w, assets/covers/letzet-mehaminus-bli-halvaa.svg 1200w" sizes="(max-width:760px) 92vw, 360px" alt="איך לצאת מהמינוס בלי הלוואה: המינוס מתחיל בראש"><span>איך לצאת מהמינוס בלי הלוואה: המינוס מתחיל בראש</span></a><a class="related-card" href="pahad-meintimiyut.html"><img loading="lazy" decoding="async" src="assets/covers/pahad-meintimiyut.svg" srcset="assets/covers/pahad-meintimiyut-600.svg 600w, assets/covers/pahad-meintimiyut.svg 1200w" sizes="(max-width:760px) 92vw, 360px" alt="פחד מאינטימיות: למה מתרחקים דווקא כשמתקרבים?"><span>פחד מאינטימיות: למה מתרחקים דווקא כשמתקרבים?</span></a></div></section></body>
+<section class="related"><h2>לקריאה נוספת</h2><div class="related-grid"><a class="related-card" href="lehafsik-lidhot.html"><img loading="lazy" decoding="async" src="assets/covers/lehafsik-lidhot.svg" srcset="assets/covers/lehafsik-lidhot-600.svg 600w, assets/covers/lehafsik-lidhot.svg 1200w" sizes="(max-width:760px) 92vw, 360px" alt="איך להפסיק לדחות דברים חשובים: מחר לא יבוא"><span>איך להפסיק לדחות דברים חשובים: מחר לא יבוא</span></a><a class="related-card" href="letzet-mehaminus-bli-halvaa.html"><img loading="lazy" decoding="async" src="assets/covers/letzet-mehaminus-bli-halvaa.svg" srcset="assets/covers/letzet-mehaminus-bli-halvaa-600.svg 600w, assets/covers/letzet-mehaminus-bli-halvaa.svg 1200w" sizes="(max-width:760px) 92vw, 360px" alt="איך לצאת מהמינוס בלי הלוואה: המינוס מתחיל בראש"><span>איך לצאת מהמינוס בלי הלוואה: המינוס מתחיל בראש</span></a><a class="related-card" href="pahad-meintimiyut.html"><img loading="lazy" decoding="async" src="assets/covers/pahad-meintimiyut.svg" srcset="assets/covers/pahad-meintimiyut-600.svg 600w, assets/covers/pahad-meintimiyut.svg 1200w" sizes="(max-width:760px) 92vw, 360px" alt="פחד מאינטימיות: למה מתרחקים דווקא כשמתקרבים?"><span>פחד מאינטימיות: למה מתרחקים דווקא כשמתקרבים?</span></a></div></section><script src="phone-validate.js?v=1"></script></body>
 </html>

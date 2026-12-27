@@ -26,9 +26,9 @@ function show(){if(i>=Q.length){result();return}
 box.innerHTML=`<p class=muted>שאלה ${i+1} מתוך ${Q.length}</p><h2>${Q[i][0]}</h2>`+Q[i][1].map(o=>`<button class=opt onclick="pick('${o}')">${o}</button>`).join('')}
 function pick(o){ans.push(o);i++;show()}
 function result(){box.innerHTML=`<h2>התוצאה שלכם</h2><p>הכאב המרכזי: <b>${ans[0]}</b>. זה לא חוסר יכולת, זה דפוס שחוזר ${ans[1]}. מה שעוצר: ${ans[3]}. היעד: ${ans[4]}.</p>
-<label>שם</label><input id=n><label>טלפון</label><input id=p inputmode=tel><label>מייל</label><input id=e type=email>
+<label>שם</label><input id=n><label>טלפון נייד</label><input id=p type=tel inputmode=tel autocomplete=tel placeholder="0501234567" pattern="(?:\+972|972|0)[ \-]?5\d(?:[ \-]?\d){7}" title="הזינו מספר נייד ישראלי תקין, לדוגמה 0501234567" required><label>מייל</label><input id=e type=email>
 <button onclick=send()>שלחו לי את הצעד הראשון</button><p id=m class=muted></p>`}
-function send(){if(!n.value||!p.value){m.textContent='חסר שם או טלפון';return}
-localStorage.setItem('osher-quiz-lead',JSON.stringify({n:n.value,p:p.value,e:e.value,ans,at:Date.now()}));
+function send(){if(!n.value){m.textContent='חסר שם';n.focus();return}if(!window.OsherPhone||!OsherPhone.isValidMobile(p.value)){m.textContent='הטלפון הנייד לא תקין, הזינו מספר נייד ישראלי תקין, לדוגמה 0501234567.';p.focus();return}
+localStorage.setItem('osher-quiz-lead',JSON.stringify({n:n.value,p:OsherPhone.normalize(p.value),e:e.value,ans,at:Date.now()}));
 m.textContent='ב Staging נשמר מקומית בלבד. בייצור יישלח ל CRM באישור.'}
-show();</script><script src="visual-uniform.js?v=1" defer></script></body></html>
+show();</script><script src="visual-uniform.js?v=1" defer></script><script src="phone-validate.js?v=1"></script></body></html>
