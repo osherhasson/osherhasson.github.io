@@ -1,5 +1,5 @@
 /* אושר חסון | מאסטר NLP — service worker */
-const CACHE = 'osher-hasson-root-v19';
+const CACHE = 'osher-hasson-root-v22';
 const CORE = [
   '/',
   '/index.html',
@@ -49,6 +49,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   event.respondWith(
     caches.match(req).then((cached) => {
+      const freshFirst = req.mode === 'navigate' || /\.(?:html|css|js)$/.test(url.pathname);
       const network = fetch(req).then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
@@ -56,7 +57,7 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       }).catch(() => cached);
-      return cached || network;
+      return freshFirst ? network : (cached || network);
     })
   );
 });
