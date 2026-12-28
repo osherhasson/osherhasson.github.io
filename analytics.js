@@ -12,7 +12,7 @@
   function init() {
   var ENDPOINT = 'https://crm-osher.pages.dev/api/analytics/collect';
   function consent() {
-    try { return localStorage.getItem('osher-cookie-consent') === 'accepted'; }
+    try { var v=localStorage.getItem('osher-cookie-consent');if(v==='accepted')return true;try{var o=JSON.parse(v||'null');return !!(o&&o.analytics);}catch(e){return false;} }
     catch (e) { return false; }
   }
   function uid() {
@@ -40,7 +40,7 @@
   };
   var tagsLoaded = false;
   function loadTags() {
-    if (tagsLoaded || !consent()) return;
+    var mv=null;try{mv=localStorage.getItem('osher-cookie-consent');}catch(e){} var marketing=(mv==='accepted');try{var mo=JSON.parse(mv||'null');marketing=marketing||!!(mo&&mo.marketing);}catch(e){} if (tagsLoaded || !marketing) return;
     tagsLoaded = true;
     // Google Tag Manager (container has no tags yet; GA4 stays direct via
     // admin-guard.js, so nothing is double-counted).
@@ -200,7 +200,7 @@
     var wrap = document.createElement('div'); wrap.id = 'osher-a11y';
     wrap.innerHTML =
       '<button id="osher-a11y-btn" aria-label="כלי נגישות" aria-expanded="false" aria-controls="osher-a11y-panel">' +
-      '<img src="assets/a11y-blue.svg" alt="" aria-hidden="true"></button>' +
+      '<img src="assets/a11y-blue.png" alt="" aria-hidden="true"></button>' +
       '<div id="osher-a11y-panel" role="dialog" aria-label="כלי נגישות"><h2>כלי נגישות</h2><p class="sub">התאימו את האתר אליכם</p>' +
       '<button class="osher-a11y-item" data-act="fontUp"><span class="ic">A+</span>הגדל טקסט</button>' +
       '<button class="osher-a11y-item" data-act="fontDown"><span class="ic">A−</span>הקטן טקסט</button>' +
