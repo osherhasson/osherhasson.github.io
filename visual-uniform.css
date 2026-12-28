@@ -354,3 +354,17 @@ html body.fp-uniform #search-results .sr-cat,html body.fp-uniform #search-result
 html body.fp-uniform #search-results mark{color:#fff!important}
 html body.fp-uniform #search-box p,html body.fp-uniform #search-box span,html body.fp-uniform #search-box div{color:inherit!important;text-shadow:0 1px 10px rgba(0,0,0,.45)!important}
 html body.fp-uniform #search-close{color:rgba(255,255,255,.92)!important;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important}
+
+/* search tablet clean glass v20: no gold box/block at any width */
+html body #search-overlay{background:rgba(10,9,8,.22)!important;-webkit-backdrop-filter:blur(6px) saturate(1.1)!important;backdrop-filter:blur(6px) saturate(1.1)!important}
+html body #search-box{position:fixed!important;top:14px!important;bottom:14px!important;inset-inline-end:14px!important;inset-inline-start:auto!important;width:min(420px,calc(100vw - 28px))!important;max-width:420px!important;height:auto!important;max-height:none!important;margin:0!important;border-radius:28px!important;background:linear-gradient(165deg,rgba(26,24,22,.38),rgba(15,14,13,.48))!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 24px 64px rgba(0,0,0,.38)!important;-webkit-backdrop-filter:blur(28px) saturate(1.25)!important;backdrop-filter:blur(28px) saturate(1.25)!important;color:#fff!important}
+html body #search-head{border-bottom:1px solid rgba(255,255,255,.08)!important;background:transparent!important}
+html body #search-head svg{color:rgba(255,255,255,.55)!important}
+html body #search-input,html body #search-input:focus,html body #search-input:focus-visible{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;outline:none!important;color:#fff!important}
+html body #search-input::placeholder{color:rgba(255,255,255,.45)!important}
+html body #search-results a,html body #search-results a:hover,html body #search-results a.active,html body #search-results a:focus-visible{background:transparent!important;border:none!important;border-bottom:1px solid rgba(255,255,255,.07)!important;border-radius:0!important;box-shadow:none!important;outline:none!important;color:rgba(255,255,255,.94)!important}
+html body #search-results .sr-cat,html body #search-results .sr-desc,html body #search-empty,html body #search-hint{color:rgba(255,255,255,.58)!important;background:transparent!important}
+html body #search-results mark{color:#fff!important;background:transparent!important}
+html body #search-close,html body #search-close:hover{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:rgba(255,255,255,.92)!important}
+html body #search-hint{border-top:1px solid rgba(255,255,255,.08)!important}
+@media(min-width:561px){html body #search-box{width:420px!important}}
