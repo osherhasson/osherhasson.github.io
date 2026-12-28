@@ -7,6 +7,8 @@
 - [עמוד הבית](https://osherhasson.github.io/)
 - [ליווי אישי 90 יום](https://osherhasson.github.io/livuy-ishi.html)
 - [אתגר 7 ימים חינם](https://osherhasson.github.io/etgar.html)
+- [אבחון תקיעות אישי חינם](https://osherhasson.github.io/quiz.html)
+- [שיחת היכרות חינם](https://osherhasson.github.io/schedule.html)
 - [בלוג](https://osherhasson.github.io/blog.html)
 
 ## נושאים
