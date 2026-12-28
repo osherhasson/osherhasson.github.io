@@ -190,3 +190,83 @@ body.fp-uniform .fp-shade{background:rgba(10,8,6,.18)!important}
 body.fp-uniform h1{background:rgba(13,11,9,.34)!important}
 body.fp-uniform main .wrap>p,body.fp-uniform .answer,body.fp-uniform .card,body.fp-uniform .post-card,body.fp-uniform .cat-card{background:rgba(13,11,9,.48)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 }
+
+/* Responsive v10: mobile + tablet readability, all articles/blogs/magazine.
+   Text column uses the screen, larger type, background image full screen. */
+@media(max-width:760px){
+body.fp-uniform main .wrap{width:calc(100% - 28px)!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important}
+body.fp-uniform main p,body.fp-uniform main li{font-size:18.5px!important;line-height:1.92!important}
+body.fp-uniform .lead{font-size:19.5px!important;line-height:1.85!important}
+body.fp-uniform h1{font-size:clamp(2.15rem,10.5vw,2.9rem)!important;line-height:1.18!important}
+body.fp-uniform h2{font-size:1.62rem!important;line-height:1.3!important}
+body.fp-uniform h3{font-size:1.28rem!important}
+body.fp-uniform main .wrap>p,body.fp-uniform .answer,body.fp-uniform details,body.fp-uniform blockquote{padding:20px 20px!important}
+}
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
+body.fp-uniform{font-size:20px!important}
+body.fp-uniform main .wrap{width:min(900px,calc(100% - 64px))!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important}
+body.fp-uniform main p,body.fp-uniform main li{font-size:21px!important;line-height:1.92!important}
+body.fp-uniform .lead{font-size:23px!important;line-height:1.85!important}
+body.fp-uniform h1{font-size:3.55rem!important;line-height:1.16!important;padding:34px 40px!important}
+body.fp-uniform h2{font-size:2.3rem!important;padding:24px 34px!important}
+body.fp-uniform h3{font-size:1.55rem!important}
+body.fp-uniform main .wrap>p,body.fp-uniform .answer,body.fp-uniform .lead-cta,body.fp-uniform main ul,body.fp-uniform main ol,body.fp-uniform details,body.fp-uniform blockquote,body.fp-uniform .faq-item,body.fp-uniform .box,body.fp-uniform .price-box{padding:30px 38px!important}
+body.fp-uniform main{padding-top:5svh!important}
+body.fp-uniform .fp-bg img,body.fp-uniform .bfs-bg img{top:-3lvh!important;height:106lvh!important;width:100%!important;object-fit:cover!important;object-position:50% 50%!important}
+body.fp-uniform .fp-shade{background:rgba(10,8,6,.20)!important}
+body.fp-uniform .card,body.fp-uniform .post-card,body.fp-uniform .cat-card{font-size:1.02rem!important}
+}
+@media(min-width:761px) and (max-width:1400px) and (orientation:landscape) and (max-height:1100px){
+body.fp-uniform{font-size:20px!important}
+body.fp-uniform main .wrap{width:min(1040px,calc(100% - 96px))!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important}
+body.fp-uniform main p,body.fp-uniform main li{font-size:21px!important;line-height:1.9!important}
+body.fp-uniform .lead{font-size:23px!important;line-height:1.85!important}
+body.fp-uniform h1{font-size:3.5rem!important;line-height:1.16!important;padding:32px 42px!important}
+body.fp-uniform h2{font-size:2.25rem!important;padding:22px 34px!important}
+body.fp-uniform h3{font-size:1.5rem!important}
+body.fp-uniform main .wrap>p,body.fp-uniform .answer,body.fp-uniform .lead-cta,body.fp-uniform main ul,body.fp-uniform main ol,body.fp-uniform details,body.fp-uniform blockquote,body.fp-uniform .faq-item,body.fp-uniform .box,body.fp-uniform .price-box{padding:28px 40px!important}
+body.fp-uniform main{padding-top:4svh!important}
+body.fp-uniform .fp-bg img,body.fp-uniform .bfs-bg img{top:-4lvh!important;height:108lvh!important;width:100%!important;object-fit:cover!important;object-position:var(--fp-focal,50% 38%)!important}
+body.fp-uniform .fp-shade{background:linear-gradient(180deg,rgba(10,8,6,.12),rgba(10,8,6,.20) 45%,rgba(10,8,6,.34))!important}
+body.fp-uniform .card,body.fp-uniform .post-card,body.fp-uniform .cat-card{font-size:1.02rem!important}
+}
+
+/* Hamburger menu clean glass: quiet panel, typography rows, minimal gold. All pages. */
+#burger-btn{border-radius:0!important;background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:transform .25s!important}
+#burger-btn:active{transform:scale(.94)}
+#menu-overlay{background:rgba(8,7,6,.32)!important;backdrop-filter:blur(6px) saturate(1.15)!important;-webkit-backdrop-filter:blur(6px) saturate(1.15)!important}
+#side-menu{top:14px!important;bottom:14px!important;inset-inline-end:14px!important;width:min(372px,calc(100vw - 28px))!important;border-radius:28px!important;background:linear-gradient(165deg,rgba(26,24,22,.60),rgba(15,14,13,.68))!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:0 24px 64px rgba(0,0,0,.38)!important;backdrop-filter:blur(28px) saturate(1.25)!important;-webkit-backdrop-filter:blur(28px) saturate(1.25)!important;color:#fff!important;padding-bottom:env(safe-area-inset-bottom)}
+#side-menu .menu-head{border-bottom:none!important;padding:30px 32px 6px!important}
+#side-menu .menu-head .m-name{font-size:1.38rem!important;font-weight:500!important;letter-spacing:.01em!important;line-height:1.25!important}
+#side-menu .menu-head .m-desc{font-size:.68rem!important;letter-spacing:.22em!important;color:rgba(255,255,255,.52)!important;margin-top:5px!important}
+#menu-close{width:44px!important;height:44px!important;border-radius:50%!important;background:rgba(255,255,255,.07)!important;border:none!important;color:rgba(255,255,255,.9)!important;box-shadow:none!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .25s,background .25s!important}
+#menu-close:hover,#menu-close:focus-visible{background:rgba(255,255,255,.15)!important;color:#fff!important;transform:rotate(90deg)}
+#side-menu nav{padding:16px 32px 8px!important}
+#side-menu .menu-label{padding:28px 0 8px!important;font-size:.68rem!important;letter-spacing:.28em!important;color:rgba(255,255,255,.42)!important}
+#side-menu nav a{border:none!important;border-bottom:1px solid rgba(255,255,255,.06)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:14px 0!important;margin:0!important;color:rgba(255,255,255,.92)!important;font-size:1.12rem!important;font-weight:300!important;letter-spacing:.01em!important;line-height:1.4!important;transition:color .25s,padding-inline-start .25s!important}
+#side-menu nav a:hover,#side-menu nav a:focus-visible{background:transparent!important;color:#fff!important;padding-inline-start:6px!important}
+#side-menu nav a::after{opacity:.32!important;color:#fff!important;font-size:.9rem!important}
+#side-menu nav a:hover::after,#side-menu nav a:focus-visible::after{opacity:.75!important}
+#side-menu .menu-foot{border-top:none!important;padding:26px 32px 32px!important;gap:10px!important}
+#side-menu .menu-foot a{border-radius:999px!important;min-height:52px;display:flex!important;align-items:center;justify-content:center;box-shadow:none!important;font-size:.98rem!important;font-weight:500!important;letter-spacing:.02em!important;transition:transform .25s,background .25s!important}
+#side-menu .menu-foot a:active{transform:scale(.98)}
+#side-menu .menu-wa{background:#f4f1ea!important;color:#171512!important}
+#side-menu .menu-wa:hover{background:#fff!important}
+#side-menu .menu-msgr{background:transparent!important;border:1px solid rgba(255,255,255,.20)!important;color:#fff!important}
+#side-menu .menu-msgr:hover{background:rgba(255,255,255,.08)!important}
+#side-menu a:focus-visible,#menu-close:focus-visible{outline:2px solid rgba(232,201,143,.85)!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#side-menu,#menu-close,#side-menu nav a{transition:none!important}}
+
+/* Adaptive transparent hamburger 2026-12-28: header fully transparent, no blur,
+   lines white on dark / black on light according to what is on screen beneath.
+   Floating CTA untouched. */
+header:has(#burger-btn){background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}
+#burger-btn{background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#111110!important}
+#burger-btn span{background:currentColor!important;transition:transform .3s,opacity .3s,background-color .25s!important}
+#burger-btn:hover span,#burger-btn:focus-visible span{background:currentColor!important}
+#burger-btn.burger-on-dark{color:#ffffff!important;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45))}
+header:has(#burger-btn) .name,header:has(#burger-btn) .name a,header:has(#burger-btn) .topnav a,header:has(#burger-btn) #search-btn{color:#111110!important;text-shadow:none!important;transition:color .25s}
+header:has(#burger-btn) .desc{color:rgba(17,17,16,.62)!important;text-shadow:none!important;transition:color .25s}
+header.hdr-name-dark:has(#burger-btn) .name,header.hdr-name-dark:has(#burger-btn) .name a,header.hdr-name-dark:has(#burger-btn) .topnav a,header.hdr-on-dark:has(#burger-btn) #search-btn{color:#ffffff!important;text-shadow:0 1px 10px rgba(0,0,0,.55)!important}
+header.hdr-name-dark:has(#burger-btn) .desc{color:rgba(255,255,255,.78)!important;text-shadow:0 1px 8px rgba(0,0,0,.55)!important}
+body.fp-uniform header:has(#burger-btn){background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:transparent!important}
