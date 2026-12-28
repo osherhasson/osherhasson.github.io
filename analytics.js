@@ -112,7 +112,7 @@
     else if (h.indexOf('m.me') > -1 || h.indexOf('messenger') > -1) target = 'messenger';
     else if (h.indexOf('tel:') === 0) target = 'phone';
     else if (h.indexOf('mailto:') === 0) target = 'email';
-    else if (/livuy-ishi|etgar|#test/.test(h)) target = 'contact';
+    else if (/livuy-ishi|etgar|schedule|quiz|#test/.test(h)) target = 'contact';
     if (target) send('click', { target: target });
   }, true);
   document.addEventListener('submit', function () {
