@@ -10,11 +10,10 @@ const heads=[...document.querySelectorAll('main h2,section h2')].slice(0,40);
 cards.forEach((e,i)=>{e.classList.add('cine-reveal');e.style.setProperty('--cine-delay',((i%3)*90)+'ms')});
 heads.forEach(e=>e.classList.add('cine-reveal'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('cine-in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
-[...cards,...heads,...bands].forEach(e=>io.observe(e));
+[...cards,...heads].forEach(e=>io.observe(e));/* bands: no reveal/parallax */
 /* parallax: hero stronger, cards subtle. scale headroom prevents edge gaps. */
 const layers=[
  ...heroes.map(img=>{const fig=img.closest('.whole-img');return{img,fig,amp:fig?(mobile?12:18):(mobile?18:34),scale:fig?1:1.18}}),
- ...bands.map(b=>({img:b.querySelector('.cine-band-img'),fig:b,amp:mobile?12:18,scale:1})).filter(x=>x.img),
  /* cards: no parallax crop, whole image */
 ];
 let tick=false;
