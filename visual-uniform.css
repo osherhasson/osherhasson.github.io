@@ -105,3 +105,23 @@ body.fp-uniform #search-box h2,body.fp-uniform #search-box strong{color:#141412!
 body.fp-uniform #search-results a{color:#111110!important}
 body.fp-uniform #search-results .sr-cat,body.fp-uniform #search-results mark{color:#7d6238!important}
 body.fp-uniform #search-results .sr-desc,body.fp-uniform #search-empty,body.fp-uniform #search-hint{color:#57534a!important}
+
+/* Dark inputs v4: search and form fields match the dark design, never white */
+body.fp-uniform{color-scheme:dark}
+body.fp-uniform input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+body.fp-uniform textarea,body.fp-uniform select{background:rgba(13,11,9,.88)!important;color:#fff!important;border:1px solid rgba(201,168,118,.65)!important;border-radius:12px!important;caret-color:#e8c98f!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important}
+body.fp-uniform input::placeholder,body.fp-uniform textarea::placeholder{color:#d8c9a8!important;opacity:1!important}
+body.fp-uniform input:focus-visible,body.fp-uniform textarea:focus-visible,body.fp-uniform select:focus-visible{outline:3px solid #e8c98f!important;outline-offset:2px!important;border-color:#e8c98f!important}
+body.fp-uniform select option{background:#17130e!important;color:#fff!important}
+body.fp-uniform input:-webkit-autofill,body.fp-uniform textarea:-webkit-autofill,body.fp-uniform select:-webkit-autofill{-webkit-text-fill-color:#fff!important;box-shadow:0 0 0 1000px #17130e inset!important;caret-color:#e8c98f!important}
+body.fp-uniform #search-box{background:rgba(13,11,9,.96)!important;color:#fff!important;border:1px solid rgba(201,168,118,.55)!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important}
+body.fp-uniform #search-head{border-bottom:1px solid rgba(201,168,118,.35)!important}
+body.fp-uniform #search-input{background:rgba(255,255,255,.06)!important;color:#fff!important;border:1px solid rgba(201,168,118,.45)!important;border-radius:12px!important;padding:10px 14px!important}
+body.fp-uniform #search-input::placeholder{color:#d8c9a8!important;opacity:1!important}
+body.fp-uniform #search-close{color:#e8c98f!important;background:transparent!important}
+body.fp-uniform #search-close:hover{color:#fff!important;background:rgba(201,168,118,.18)!important}
+body.fp-uniform #search-results a{color:#fff!important}
+body.fp-uniform #search-results a:hover,body.fp-uniform #search-results a.active{background:rgba(201,168,118,.16)!important}
+body.fp-uniform #search-results .sr-title{color:#fff!important}
+body.fp-uniform #search-results .sr-desc,body.fp-uniform #search-empty,body.fp-uniform #search-hint{color:#d8c9a8!important}
+body.fp-uniform #search-results .sr-cat,body.fp-uniform #search-results mark{color:#e8c98f!important;background:transparent!important}
