@@ -399,3 +399,47 @@ header.hdr-name-dark:has(#burger-btn) .desc{color:rgba(255,255,255,.78)!importan
 /* share icon only, no circle/background/border */
 .share-btn,body.fp-uniform .page-head .share-btn{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .share-btn:hover,body.fp-uniform .page-head .share-btn:hover{background:transparent!important}
+
+/* Search panel = clean hamburger menu design: glass side panel, typography rows, X icon only */
+#search-overlay{background:rgba(10,9,8,.38)!important;-webkit-backdrop-filter:blur(10px) saturate(1.15)!important;backdrop-filter:blur(10px) saturate(1.15)!important}
+#search-box{position:fixed!important;top:14px!important;bottom:14px!important;inset-inline-end:14px!important;width:min(420px,calc(100vw - 28px))!important;max-width:none!important;margin:0!important;display:flex!important;flex-direction:column!important;border-radius:28px!important;background:linear-gradient(165deg,rgba(26,24,22,.60),rgba(15,14,13,.68))!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:0 24px 64px rgba(0,0,0,.38)!important;-webkit-backdrop-filter:blur(28px) saturate(1.25)!important;backdrop-filter:blur(28px) saturate(1.25)!important;color:#fff!important;overflow:hidden!important;transform:translateX(-18px)!important;transition:transform .3s,opacity .3s!important;padding-bottom:env(safe-area-inset-bottom)}
+[dir="rtl"] #search-box{transform:translateX(18px)!important}
+#search-overlay.open #search-box{transform:none!important}
+#search-head{gap:12px!important;padding:30px 32px 18px!important;border-bottom:1px solid rgba(255,255,255,.06)!important}
+#search-head svg{color:rgba(255,255,255,.55)!important}
+#search-input{font-size:1.22rem!important;font-weight:300!important;letter-spacing:.01em!important;color:#fff!important;caret-color:#fff!important}
+#search-input::placeholder{color:rgba(255,255,255,.42)!important}
+#search-close{width:44px!important;height:44px!important;border-radius:0!important;background:transparent!important;border:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:rgba(255,255,255,.9)!important;font-size:26px!important;font-weight:300!important;transition:transform .25s,color .25s!important}
+#search-close:hover,#search-close:focus-visible{background:transparent!important;color:#fff!important;transform:rotate(90deg)}
+#search-results{flex:1!important;max-height:none!important;overflow-y:auto!important;padding:8px 32px!important;scrollbar-width:thin}
+#search-results a{padding:14px 0!important;margin:0!important;border:none!important;border-bottom:1px solid rgba(255,255,255,.06)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:rgba(255,255,255,.92)!important;transition:color .25s,padding-inline-start .25s!important}
+#search-results a:hover,#search-results a.active{background:transparent!important;color:#fff!important;padding-inline-start:6px!important}
+#search-results .sr-cat{font-size:.68rem!important;font-weight:500!important;letter-spacing:.28em!important;color:rgba(255,255,255,.42)!important;margin-bottom:5px!important}
+#search-results .sr-title{font-size:1.12rem!important;font-weight:300!important;letter-spacing:.01em!important;line-height:1.4!important}
+#search-results .sr-desc{font-size:.92rem!important;color:rgba(255,255,255,.58)!important;line-height:1.55!important;margin-top:3px!important}
+#search-results mark{background:transparent!important;color:#fff!important;font-weight:600!important}
+#search-empty{padding:30px 0!important;text-align:start!important;color:rgba(255,255,255,.58)!important;font-size:1rem!important;font-weight:300!important;line-height:1.7!important}
+#search-hint{padding:16px 32px 26px!important;font-size:.72rem!important;letter-spacing:.04em!important;color:rgba(255,255,255,.42)!important;border-top:1px solid rgba(255,255,255,.06)!important}
+#search-close:focus-visible,#search-results a:focus-visible{outline:2px solid rgba(232,201,143,.85)!important;outline-offset:3px}
+@media(max-width:560px){#search-box{width:calc(100vw - 28px)!important}#search-head{padding:26px 26px 16px!important}#search-results{padding:8px 26px!important}#search-hint{padding:14px 26px 22px!important}#search-input{font-size:1.12rem!important}}
+@media(prefers-reduced-motion:reduce){#search-box,#search-close,#search-results a{transition:none!important}}
+
+/* Search glass transparent adaptive override: background shows through, no gold frames/blocks */
+body #search-overlay{background:rgba(10,9,8,.22)!important;-webkit-backdrop-filter:blur(6px) saturate(1.1)!important;backdrop-filter:blur(6px) saturate(1.1)!important}
+body #search-box{background:linear-gradient(165deg,rgba(26,24,22,.38),rgba(15,14,13,.48))!important;border:1px solid rgba(255,255,255,.14)!important;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+body #search-head{border-bottom:1px solid rgba(255,255,255,.08)!important;background:transparent!important}
+body #search-input{background:transparent!important;border:none!important;box-shadow:none!important;outline:none!important;color:#fff!important;-webkit-appearance:none!important;appearance:none!important}
+body #search-input::-webkit-search-cancel-button,body #search-input::-webkit-search-decoration{-webkit-appearance:none!important;appearance:none!important;display:none!important}
+body #search-results a,body #search-results a:hover,body #search-results a.active{background:transparent!important;border:none!important;border-bottom:1px solid rgba(255,255,255,.07)!important;border-radius:0!important;box-shadow:none!important;color:rgba(255,255,255,.94)!important}
+body #search-results .sr-cat{color:rgba(255,255,255,.48)!important}
+body #search-results .sr-desc{color:rgba(255,255,255,.64)!important}
+body #search-results mark{color:#fff!important;background:transparent!important}
+body #search-close{color:rgba(255,255,255,.92)!important;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important}
+html body.fp-uniform #search-box,html body #search-box{background:linear-gradient(165deg,rgba(26,24,22,.38),rgba(15,14,13,.48))!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 24px 64px rgba(0,0,0,.38)!important;color:#fff!important}
+html body.fp-uniform #search-input,html body #search-input{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;outline:none!important;padding:6px 0!important;color:#fff!important}
+html body.fp-uniform #search-input::placeholder{color:rgba(255,255,255,.45)!important}
+html body.fp-uniform #search-results a,html body.fp-uniform #search-results a:hover,html body.fp-uniform #search-results a.active{background:transparent!important;color:rgba(255,255,255,.94)!important}
+html body.fp-uniform #search-results .sr-cat,html body.fp-uniform #search-results mark{color:rgba(255,255,255,.5)!important;background:transparent!important}
+html body.fp-uniform #search-results mark{color:#fff!important}
+html body.fp-uniform #search-box p,html body.fp-uniform #search-box span,html body.fp-uniform #search-box div{color:inherit!important;text-shadow:0 1px 10px rgba(0,0,0,.45)!important}
+html body.fp-uniform #search-close{color:rgba(255,255,255,.92)!important;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important}
