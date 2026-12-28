@@ -1,5 +1,5 @@
 /* אושר חסון | מאסטר NLP, service worker */
-const CACHE = 'osher-hasson-root-v61';
+const CACHE = 'osher-hasson-root-v62';
 const CORE = [
   '/',
   '/index.html',
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(req).then((cached) => {
       const freshFirst = req.mode === 'navigate' || /\.(?:html|css|js)$/.test(url.pathname);
-      const network = fetch(req).then((res) => {
+      const network = fetch(req, freshFirst ? {cache:'no-store'} : undefined).then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((cache) => cache.put(req, copy));
