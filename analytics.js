@@ -154,9 +154,9 @@
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   var css = [
     '#osher-a11y{position:fixed;left:0;top:42%;z-index:99998;font-family:Heebo,Arial,sans-serif;direction:rtl}',
-    '#osher-a11y-btn{display:flex;align-items:center;justify-content:center;width:48px;height:52px;border:0;cursor:pointer;background:#0066cc;color:#ffffff;border-radius:0 14px 14px 0;box-shadow:0 6px 20px rgba(20,20,18,.28);transition:background .25s}',
-    '#osher-a11y-btn:hover,#osher-a11y-btn:focus-visible{background:#0052a3;outline:3px solid #66a3ff;outline-offset:2px}',
-    '#osher-a11y-btn svg{width:28px;height:28px;fill:currentColor}',
+    '#osher-a11y-btn{display:flex;align-items:center;justify-content:center;width:48px;height:52px;border:0;cursor:pointer;background:transparent;color:#ffffff;border-radius:0;padding:0;box-shadow:none;transition:background .25s}',
+    '#osher-a11y-btn:hover,#osher-a11y-btn:focus-visible{background:transparent;outline:3px solid #66a3ff;outline-offset:2px}',
+    '#osher-a11y-btn img{width:48px;height:52px;display:block}',
     '#osher-a11y-panel{position:absolute;left:56px;top:-90px;width:min(272px,82vw);background:#fdfdfc;color:#141412;border:1px solid #e5e3dc;border-radius:18px;box-shadow:0 18px 50px rgba(20,20,18,.25);padding:18px 18px 12px;display:none}',
     '#osher-a11y.open #osher-a11y-panel{display:block}',
     '#osher-a11y-panel h2{font-family:"Frank Ruhl Libre",serif;font-size:1.3rem;font-weight:500;margin:0 0 4px;color:#141412}',
@@ -200,7 +200,7 @@
     var wrap = document.createElement('div'); wrap.id = 'osher-a11y';
     wrap.innerHTML =
       '<button id="osher-a11y-btn" aria-label="כלי נגישות" aria-expanded="false" aria-controls="osher-a11y-panel">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M19 13v-2c-1.54.02-3.09-.75-4.07-1.83l-1.29-1.43c-.17-.19-.38-.34-.61-.45-.01 0-.01-.01-.02-.01H13c-.35-.2-.75-.3-1.19-.26C10.76 7.11 10 8.04 10 9.09V15c0 1.1.9 2 2 2h5v5h2v-5.5c0-1.1-.9-2-2-2h-3v-3.45c1.29 1.07 3.25 1.94 5 1.95zm-6.17 5c-.41 1.16-1.52 2-2.83 2-1.66 0-3-1.34-3-3 0-1.31.84-2.41 2-2.83V12.1c-2.28.46-4 2.47-4 4.9 0 2.76 2.24 5 5 5 2.42 0 4.44-1.72 4.9-4h-2.07z"/></svg></button>' +
+      '<img src="assets/a11y-blue.svg" alt="" aria-hidden="true"></button>' +
       '<div id="osher-a11y-panel" role="dialog" aria-label="כלי נגישות"><h2>כלי נגישות</h2><p class="sub">התאימו את האתר אליכם</p>' +
       '<button class="osher-a11y-item" data-act="fontUp"><span class="ic">A+</span>הגדל טקסט</button>' +
       '<button class="osher-a11y-item" data-act="fontDown"><span class="ic">A−</span>הקטן טקסט</button>' +
