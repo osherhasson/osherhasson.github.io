@@ -151,3 +151,27 @@
  check();setTimeout(check,400);setTimeout(check,1200);setTimeout(check,2500);
  setInterval(check,500);
 })();
+
+/* One clean head field: wrap kicker/breadcrumbs + h1 + lead/meta into one field.
+   Homepage Hero and system pages untouched. Content preserved as-is. */
+(function(){
+ var path=location.pathname;
+ if(path==='/'||/index\.html$/.test(path))return;
+ var main=document.querySelector('main');if(!main)return;
+ var h1=main.querySelector('h1');if(!h1||h1.closest('.page-head'))return;
+ var wrap=h1.parentElement;
+ var nodes=[],el=h1.previousElementSibling,pre=[];
+ while(el&&(el.classList.contains('kicker')||el.classList.contains('breadcrumbs')||(el.tagName==='P'&&el.querySelector('a[href="index.html"]')))){pre.unshift(el);el=el.previousElementSibling;}
+ nodes=nodes.concat(pre,[h1]);
+ var hasDesc=false,n=h1.nextElementSibling,guard=0;
+ while(n&&guard++<6){
+  if(n.classList.contains('share-btn')||n.classList.contains('article-hero')){nodes.push(n);n=n.nextElementSibling;continue;}
+  if(n.classList.contains('lead')||n.classList.contains('meta')||n.classList.contains('muted')){nodes.push(n);hasDesc=true;n=n.nextElementSibling;continue;}
+  if(n.tagName==='P'&&n.children.length===1&&n.querySelector('a[href="magazin.html"]')){nodes.push(n);n=n.nextElementSibling;continue;}
+  break;
+ }
+ if(!pre.length&&!hasDesc)return;
+ var box=document.createElement('div');box.className='page-head';
+ wrap.insertBefore(box,nodes[0]);
+ nodes.forEach(function(x){box.appendChild(x);});
+})();

@@ -383,3 +383,19 @@ header:has(#burger-btn) .name,header:has(#burger-btn) .name a,header:has(#burger
 header:has(#burger-btn) .desc{color:rgba(17,17,16,.62)!important;text-shadow:none!important;transition:color .25s}
 header.hdr-name-dark:has(#burger-btn) .name,header.hdr-name-dark:has(#burger-btn) .name a,header.hdr-name-dark:has(#burger-btn) .topnav a,header.hdr-on-dark:has(#burger-btn) #search-btn{color:#ffffff!important;text-shadow:0 1px 10px rgba(0,0,0,.55)!important}
 header.hdr-name-dark:has(#burger-btn) .desc{color:rgba(255,255,255,.78)!important;text-shadow:0 1px 8px rgba(0,0,0,.55)!important}
+
+/* Menu X only, no circle (like hamburger lines) */
+#menu-close{border-radius:0!important;background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#menu-close:hover,#menu-close:focus-visible{background:transparent!important}
+.growth-cta,.growth-cta.osher-reveal{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;visibility:visible!important}
+/* growth CTA visible stable on every content page */
+.growth-cta{position:relative;z-index:2;display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;animation:none!important;background:rgba(17,17,16,.88);color:#f4f3ef;padding:44px 24px;margin:56px auto 0;text-align:center;border:1px solid rgba(201,168,118,.45);border-radius:24px;max-width:min(1040px,calc(100% - 32px));box-sizing:border-box}
+.growth-cta h2{font-family:"Frank Ruhl Libre",serif;font-weight:500;color:#fff!important;margin:0 0 10px;font-size:1.8rem;line-height:1.35;opacity:1!important;visibility:visible!important;transform:none!important}
+.growth-cta p{color:rgba(244,243,239,.85)!important;margin:0 auto;max-width:560px;opacity:1!important;visibility:visible!important}
+.growth-cta .gc-btn{display:inline-block;background:#fff;color:#141412!important;padding:14px 32px;margin:18px 6px 0;text-decoration:none;letter-spacing:.06em;border-radius:999px;opacity:1!important;visibility:visible!important}
+.growth-cta .gc-btn.gc-ghost{background:transparent;color:#f4f3ef!important;border:1px solid rgba(201,168,118,.7)}
+@media(max-width:640px){.growth-cta{padding:34px 20px}.growth-cta .gc-btn{display:block;margin:12px auto 0;max-width:340px}}
+
+/* share icon only, no circle/background/border */
+.share-btn,body.fp-uniform .page-head .share-btn{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.share-btn:hover,body.fp-uniform .page-head .share-btn:hover{background:transparent!important}
