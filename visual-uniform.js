@@ -175,3 +175,22 @@
  wrap.insertBefore(box,nodes[0]);
  nodes.forEach(function(x){box.appendChild(x);});
 })();
+
+/* One clean body field per article/blog 2026-12-28: everything after the
+   page-head field, up to related cards, becomes a single field.
+   Headings, lists, FAQ and CTA live inside it. Content preserved as-is.
+   Service/landing pages (livuy, mentor) untouched. */
+(function(){
+ var path=location.pathname;
+ if(/\/(livuy-ishi|mentor-[^/]*)\.html$/.test(path))return;
+ if(!document.querySelector('.share-btn'))return;
+ var head=document.querySelector('main .page-head');if(!head||document.querySelector('.article-body'))return;
+ var nodes=[],n=head.nextElementSibling;
+ while(n&&!n.classList.contains('related')&&!n.classList.contains('growth-cta')){
+  nodes.push(n);n=n.nextElementSibling;
+ }
+ if(nodes.length<2)return;
+ var box=document.createElement('div');box.className='article-body';
+ head.parentElement.insertBefore(box,nodes[0]);
+ nodes.forEach(function(x){box.appendChild(x);});
+})();

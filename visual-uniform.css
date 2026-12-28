@@ -368,3 +368,35 @@ html body #search-results mark{color:#fff!important;background:transparent!impor
 html body #search-close,html body #search-close:hover{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:rgba(255,255,255,.92)!important}
 html body #search-hint{border-top:1px solid rgba(255,255,255,.08)!important}
 @media(min-width:561px){html body #search-box{width:420px!important}}
+
+/* One clean body field per article/blog + full visible background on tablet.
+   Single semi-transparent glass field; inner headings/lists/FAQ/CTA have no
+   boxes of their own, so the background image shows through and around it. */
+body.fp-uniform .article-body{position:relative;background:rgba(13,11,9,.48)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:28px!important;padding:40px 44px 34px!important;margin:0 0 26px!important;box-shadow:0 24px 60px rgba(0,0,0,.35)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.fp-uniform .article-body p,body.fp-uniform .article-body h2,body.fp-uniform .article-body h3,body.fp-uniform .article-body h4,body.fp-uniform .article-body ul,body.fp-uniform .article-body ol,body.fp-uniform .article-body details,body.fp-uniform .article-body blockquote,body.fp-uniform .article-body .answer,body.fp-uniform .article-body .lead-cta,body.fp-uniform .article-body .punch,body.fp-uniform .article-body .cta,body.fp-uniform .article-body .box,body.fp-uniform .article-body .price-box,body.fp-uniform .article-body .faq-item,body.fp-uniform .article-body table,body.fp-uniform .article-body .steps li,body.fp-uniform .article-body .card,body.fp-uniform .article-body section{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.fp-uniform .article-body>p{padding:0!important;margin:0 0 18px!important}
+body.fp-uniform .article-body h2{padding:0!important;margin:46px 0 16px!important}
+body.fp-uniform .article-body h3{padding:0!important;margin:34px 0 12px!important}
+body.fp-uniform .article-body>:first-child{margin-top:0!important}
+body.fp-uniform .article-body ul,body.fp-uniform .article-body ol{padding:0 1.4em 0 0!important;margin:0 0 20px!important}
+body.fp-uniform .article-body .answer,body.fp-uniform .article-body .lead-cta,body.fp-uniform .article-body blockquote{padding:0!important;margin:0 0 20px!important}
+body.fp-uniform .article-body .punch{padding:14px 6px!important;margin:30px 0!important;border-top:1px solid rgba(255,255,255,.16)!important;border-bottom:1px solid rgba(255,255,255,.16)!important}
+body.fp-uniform .article-body details{padding:16px 0!important;margin:0!important;border-bottom:1px solid rgba(255,255,255,.09)!important}
+body.fp-uniform .article-body .cta{padding:30px 0 4px!important;margin:42px 0 0!important;border-top:1px solid rgba(255,255,255,.16)!important}
+body.fp-uniform .article-body .cta h2{margin-top:0!important}
+body.fp-uniform .article-body hr.rule{border:0!important;border-top:1px solid rgba(255,255,255,.12)!important;margin:34px 0!important}
+body.fp-uniform .article-body .fb-mid,body.fp-uniform .article-body .visual-grid{display:none!important}
+@media(max-width:760px){
+body.fp-uniform .article-body{padding:26px 22px 22px!important;border-radius:24px!important}
+body.fp-uniform .article-body h2{margin:36px 0 14px!important}
+}
+/* Tablet: background image full screen and visible behind the one field,
+   portrait and landscape. Portrait source also covers large tablets. */
+@media(min-width:761px) and (max-width:1400px){
+body.fp-uniform .fp-bg img,body.fp-uniform .bfs-bg img{top:-3lvh!important;height:106lvh!important;width:100%!important;object-fit:cover!important}
+body.fp-uniform .fp-shade{background:rgba(10,8,6,.18)!important}
+body.fp-uniform .page-head,body.fp-uniform .article-body{background:rgba(13,11,9,.46)!important}
+}
+@media(min-width:761px) and (orientation:portrait){
+body.fp-uniform .fp-bg img,body.fp-uniform .bfs-bg img{object-position:50% 50%!important}
+}
