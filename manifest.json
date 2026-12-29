@@ -1,5 +1,5 @@
 {
-  "name": "אושר חסון | מאסטר NLP",
+  "name": "אושר חסון",
   "short_name": "אושר חסון",
   "start_url": "/",
   "scope": "/",
@@ -10,15 +10,27 @@
   "theme_color": "#111110",
   "icons": [
     {
-      "src": "assets/logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "https://osher-site-staging.pages.dev/assets/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://osherhasson.github.io/Buda-/assets/apple-touch-icon.png",
+      "src": "https://osher-site-staging.pages.dev/assets/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://osher-site-staging.pages.dev/assets/apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
