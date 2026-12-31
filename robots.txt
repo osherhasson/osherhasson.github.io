@@ -1,10 +1,2 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /cms.html
-Disallow: /wp-level.html
-Disallow: /ab-heat.html
-Disallow: /challenge-auto.html
-Disallow: /madrich-mechir-toda.html
-
-Sitemap: https://osherhasson.github.io/sitemap.xml
